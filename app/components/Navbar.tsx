@@ -1,0 +1,253 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
+import { apiGet } from "../../lib/api";
+import { Search } from "lucide-react";
+
+
+interface Product {
+  productId: string;
+  name: string;
+  category: string;
+  subCategory: string;
+  specification?: string;
+  description?: string;
+  quantity: number;
+  quantityUnit: string;
+  price: number;
+}
+
+interface SubCategory {
+  name: string;
+  href: string;
+}
+
+interface Category {
+  name: string;
+  subcategories: SubCategory[];
+}
+
+const categories: Category[] = [
+  {
+    name: "steel",
+    subcategories: [
+      { name: "Alloy Steel", href: "/products/category/steel/alloy" },
+      { name: "Carbon Steel", href: "/products/category/steel/carbon" },
+      { name: "Stainless Steel", href: "/products/category/steel/stainless" },
+    ],
+  },
+  {
+    name: "cement",
+    subcategories: [
+      { name: "Portland Cement", href: "/products/category/cement/portland" },
+      { name: "White Cement", href: "/products/category/cement/white" },
+    ],
+  },
+  {
+    name: "electrical",
+    subcategories: [
+      { name: "Wires", href: "/products/category/electrical/wires" },
+      { name: "Cables", href: "/products/category/electrical/cables" },
+      { name: "Connectors", href: "/products/category/electrical/connectors" },
+    ],
+  },
+];
+
+
+const Navbar = () => {
+  const [query, setQuery] = useState("");
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [location, setLocation] = useState("");
+  const [coords, setCoords] = useState({ lat: 0, lng: 0 });
+  const [products, setProducts] = useState<Product[]>([]);
+  const [hoverCategory, setHoverCategory] = useState<string | null>(null);
+  const searchBoxRef = useRef<google.maps.places.SearchBox | null>(null);
+
+  // Fetch products
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        let url = `/products?page=1&limit=10`;
+        if (query) url += `&q=${encodeURIComponent(query)}`;
+        if (coords.lat && coords.lng)
+          url += `&lat=${coords.lat}&lng=${coords.lng}`;
+
+        const data = await apiGet<{ items: Product[] }>(url);
+        setProducts(data.items || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    const timeout = setTimeout(fetchProducts, 300);
+    return () => clearTimeout(timeout);
+  }, [query, coords]);
+
+  // Google Places selection
+  const handlePlacesChanged = () => {
+    const places = searchBoxRef.current?.getPlaces();
+    if (places && places.length > 0) {
+      const place = places[0];
+      const lat = place.geometry?.location?.lat() || 0;
+      const lng = place.geometry?.location?.lng() || 0;
+      setLocation(place.formatted_address || "");
+      setCoords({ lat, lng });
+    }
+  };
+
+  return (
+    <LoadScript
+      googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""}
+      libraries={["places"]}
+    >
+      <motion.nav
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="w-full bg-gray-100 shadow-md sticky top-0 z-50 "
+      >
+        <div className="max-w-full flex items-center justify-between px-6 py-4">
+          {/* Logo */}
+          <div>
+            <Link href="/" className="text-2xl font-bold text-gray-800">
+              MyStore
+            </Link>
+          </div>
+           
+          {/* Menu */}
+          <div className="hidden md:flex items-center justify-center gap-8">
+            <div
+              className="relative group"
+              onMouseLeave={() => setHoverCategory(null)}
+            >
+              <button className="cursor-pointer text-gray-800 hover:text-gray-600 transition">
+                Products
+              </button>
+              <div className="absolute top-full left-1/2 -translate-x-1/2 bg-white text-gray-800 rounded-md shadow-lg group-hover:block hidden min-w-[250px]">
+                <div className="flex gap-2 px-2 py-1 overflow-x-auto whitespace-nowrap">
+                  {categories.map((category) => (
+                    <div
+                      key={category.name}
+                      className="flex gap-2 overflow-hidden whitespace-nowrap hover:bg-gray-100 cursor-pointer"
+                      onMouseEnter={() => setHoverCategory(category.name)}
+                    >
+                      <Link
+                        href={`/products/category/${category.name}`}
+                        className="px-3 py-2 hover:text-gray-500 whitespace-nowrap"
+                      >
+                        {category.name}
+                      </Link>
+
+                      {/* Subcategories */}
+                      {hoverCategory === category.name && (
+                        <div className="absolute top-full left-0 ml-1 bg-white shadow-lg rounded min-w-[350px] z-50">
+                          {category.subcategories.map((subcategory) => (
+                            <Link
+                              key={`${category.name}-${subcategory.name}`}
+                              href={subcategory.href}
+                              className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
+                            >
+                              {subcategory.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <Link
+              href="/about"
+              className="text-gray-800 hover:text-gray-600 transition"
+            >
+              About
+            </Link>
+            <Link
+              href="/contact"
+              className="text-gray-800 hover:text-gray-600 transition"
+            >
+              Contact
+            </Link>
+          </div>
+
+          {/* Search & Location */}
+          <div className="flex items-center gap-4 justify-end">
+            {/* Search with suggestions */}
+
+            <div className="relative flex-1">
+              {/* Input with search icon */}
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type="text"
+                  placeholder="Search product..."
+                  value={query}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setQuery(value);
+
+                    // Filter products dynamically for suggestions
+                    if (value.trim() === "") {
+                      setFilteredProducts([]);
+                    } else {
+                      const filtered = products.filter((p) =>
+                        p.name.toLowerCase().includes(value.toLowerCase())
+                      );
+                      setFilteredProducts(filtered.slice(0, 5)); // show top 5 suggestions
+                    }
+                  }}
+                  className="w-full border pl-10 pr-3 py-2 rounded-lg text-gray-800 focus:ring-blue-500"
+                />
+              </div>
+
+              {/* Suggestions dropdown */}
+              {filteredProducts.length > 0 && (
+                <ul className="absolute z-50 top-full left-0 w-full bg-white border rounded-md shadow-lg mt-1 max-h-60 overflow-y-auto">
+                  {filteredProducts.map((p) => (
+                    <li
+                      key={p.productId}
+                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                      onClick={() => {
+                        setQuery(p.name);
+                        setFilteredProducts([]);
+                      }}
+                    >
+                      {p.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Google Places Autocomplete */}
+            <div className="relative w-40">
+              <StandaloneSearchBox
+                onLoad={(ref) => (searchBoxRef.current = ref)}
+                onPlacesChanged={handlePlacesChanged}
+              >
+                <input
+                  type="text"
+                  placeholder="Enter location..."
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full rounded-xl border border-gray-600 text-gray-800 placeholder-gray-400 px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </StandaloneSearchBox>
+              <MapPin
+                className="absolute left-3 top-2.5 text-gray-400"
+                size={18}
+              />
+            </div>
+          </div>
+        </div>
+      </motion.nav>
+    </LoadScript>
+  );
+};
+
+export default Navbar;

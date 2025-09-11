@@ -3,7 +3,10 @@ import Loading from "@/app/components/Loading/loading";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import { apiGet } from "../../../lib/api";
+// import { apiGet } from "../../../lib/api";
+import EnquireForm from "@/app/components/EnquireForm"
+import EditDeleteActions from "@/app/components/EditDeleteActions";
+
 
 interface Product {
   id: string;
@@ -31,7 +34,10 @@ export default function ProductDetailPage() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const data = await apiGet<Product>(`/products/${id}`);
+        // const data = await apiGet<Product>(`/products/${id}`);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${id}`, { cache: "no-store" });
+        const data = await res.json();
+
         setProduct(data);
       } catch (err) {
         console.error(err);
@@ -45,8 +51,13 @@ export default function ProductDetailPage() {
   if (loading) return <Loading />;
   if (!product) return <p className="text-center py-10">Product not found</p>;
 
+  //  Agar "edit=true" query hai, to sirf EnquireForm show karo
+
   return (
     <div className="bg-gray-100 min-h-screen py-10 px-4">
+      <div className="absolute  right-4">
+      <EditDeleteActions productId={id as string} />
+    </div>
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-8 grid md:grid-cols-2 gap-10">
         {/* Left: Image */}
         <div className="flex flex-col items-center justify-center">
@@ -67,35 +78,6 @@ export default function ProductDetailPage() {
           <p className="text-gray-700 mb-2 text-2xl font-bold uppercase tracking-wide">
             {product.category} → {product.subCategory}
           </p>
-
-          <div className="flex flex-wrap items-center justify-between gap-6 mb-6">
-            {/* Quantity Selector */}
-            <div className="flex items-center gap-3">
-              <span className="font-semibold text-gray-700">Quantity:</span>
-
-              {/* - Button */}
-              <button
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-500 hover:bg-gray-300 text-lg font-bold shadow-sm transition"
-              >
-                -
-              </button>
-
-              {/* Qty Display */}
-              <span className="px-4 py-2 border rounded-md bg-white text-gray-800 font-semibold shadow-sm">
-                {qty}
-              </span>
-
-              {/* + Button */}
-              <button
-                onClick={() => setQty((q) => q + 1)}
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-500 hover:bg-gray-300 text-lg font-bold shadow-sm transition"
-              >
-                +
-              </button>
-              <span className="ml-2 text-gray-600">{product.quantityUnit}</span>
-            </div>
-          </div>
 
           {/* Price */}
           <p className="text-2xl font-bold text-green-700 mb-8">
@@ -130,10 +112,10 @@ export default function ProductDetailPage() {
                     {product.quantity} {product.quantityUnit}
                   </td>
                 </tr>
-                <tr className="hover:bg-gray-50">
+                {/* <tr className="hover:bg-gray-50">
                   <td className="border px-4 py-2">Address</td>
                   <td className="border px-4 py-2">{product.address || "-"}</td>
-                </tr>
+                </tr> */}
                 <tr className="hover:bg-gray-50">
                   <td className="border px-4 py-2">City</td>
                   <td className="border px-4 py-2">{product.city || "-"}</td>
@@ -164,17 +146,17 @@ export default function ProductDetailPage() {
             </div>
           )}
           {/* Price Calculation */}
-          <div className="mt-6 bg-white p-4 rounded-lg shadow-sm border text-center">
+          {/* <div className="mt-6 bg-white p-4 rounded-lg shadow-sm border text-center">
             <p className="text-lg font-semibold text-gray-800">
               ₹{product.price.toLocaleString()} × {qty} {product.quantityUnit} ={" "}
               <span className="text-green-700">
                 ₹{(product.price * qty).toLocaleString()}
               </span>
             </p>
-          </div>
+          </div> */}
 
           {/* Add to Cart Button */}
-          <div className="mt-4">
+          {/* <div className="mt-4">
             <button
               onClick={() =>
                 alert(`Added ${qty} ${product.quantityUnit} to cart`)
@@ -183,9 +165,11 @@ export default function ProductDetailPage() {
             >
               Add to Cart
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
+      {/* Actions (Edit/Delete) */}   
+      <EnquireForm productId={id as string} />
     </div>
   );
 }

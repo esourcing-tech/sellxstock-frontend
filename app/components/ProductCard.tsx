@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import axios from "axios";
+import { useRouter } from "next/navigation";
 
 interface Product {
   id: string;
@@ -34,6 +36,8 @@ const ProductCard = () => {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+
+  const router = useRouter();
 
   async function fetchProducts() {
     setLoading(true);
@@ -67,13 +71,13 @@ const ProductCard = () => {
   };
 
   return (
-    <main className="p-6 min-h-screen bg-gray-50">
+    <main className="p-4 sm:p-6 min-h-screen bg-gray-50">
       {/* Page Heading */}
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-3xl font-bold mb-6 text-gray-800"
+        className="text-2xl sm:text-3xl font-bold mb-6 text-gray-800 text-center sm:text-left"
       >
         Products
       </motion.h1>
@@ -81,7 +85,7 @@ const ProductCard = () => {
       {/* Search Bar */}
       <motion.form
         onSubmit={handleSearch}
-        className="flex items-center gap-2 mb-8 max-w-lg"
+        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-8 max-w-xl mx-auto sm:mx-0"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
@@ -91,12 +95,12 @@ const ProductCard = () => {
           placeholder="Search by name or location..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="flex-1 border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm"
+          className="flex-1 border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm text-sm sm:text-base"
         />
         <motion.button
           type="submit"
           whileTap={{ scale: 0.95 }}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium shadow"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium shadow text-sm sm:text-base"
         >
           Search
         </motion.button>
@@ -104,11 +108,11 @@ const ProductCard = () => {
 
       {/* Product List */}
       {loading ? (
-        <p className="text-gray-600">Loading...</p>
+        <p className="text-gray-600 text-center">Loading...</p>
       ) : products.length === 0 ? (
-        <p className="text-gray-600">No products found</p>
+        <p className="text-gray-600 text-center">No products found</p>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {products.map((p, index) => (
             <motion.li
               key={p.id}
@@ -120,40 +124,40 @@ const ProductCard = () => {
             >
               {/* Image */}
               {p.imageUrl && (
-                <div className="relative w-full h-48">
+                <div className="relative w-full h-40 sm:h-48 md:h-56">
                   <Image
                     src={p.imageUrl}
                     alt={p.name}
                     fill
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
               )}
 
               {/* Details */}
-              <div className="p-4 flex flex-col flex-grow">
-                <h2 className="font-semibold text-lg text-gray-800">
+              <div className="p-3 sm:p-4 flex flex-col flex-grow">
+                <h2 className="font-semibold text-base sm:text-lg text-gray-800">
                   {p.name}
                 </h2>
-                <p className="text-sm text-gray-500 mb-2">
+                <p className="text-xs sm:text-sm text-gray-500 mb-2">
                   {p.category} → {p.subCategory}
                 </p>
-                <p className="text-sm text-gray-700 mb-1">
+                <p className="text-sm sm:text-base text-gray-700 mb-1">
                   <span className="font-medium">Price:</span> ₹{p.price} /{" "}
                   {p.quantityUnit}
                 </p>
-                <p className="text-sm text-gray-600 line-clamp-2 flex-grow">
+                <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 flex-grow">
                   {p.description}
                 </p>
                 <p className="text-xs text-gray-500 mt-2">
-                  📍 {p.address || p.city}
+                  {p.address || p.city}
                 </p>
 
                 {/* Action */}
                 <motion.div whileTap={{ scale: 0.95 }}>
                   <Link
                     href={`/products/${p.id}`}
-                    className="mt-4 inline-block text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition"
+                    className="mt-4 inline-block text-center bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition text-sm sm:text-base"
                   >
                     View Details
                   </Link>
@@ -166,7 +170,7 @@ const ProductCard = () => {
 
       {/* Pagination */}
       <motion.div
-        className="flex items-center justify-center gap-4 mt-10"
+        className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.3 }}
@@ -175,23 +179,24 @@ const ProductCard = () => {
           disabled={page === 1}
           onClick={() => setPage((p) => p - 1)}
           whileTap={{ scale: 0.9 }}
-          className="px-4 py-2 border rounded-lg bg-white shadow disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100"
+          className="px-4 py-2 border rounded-lg bg-white shadow disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 w-full sm:w-auto"
         >
           Prev
         </motion.button>
-        <span className="text-gray-700 font-medium">
+        <span className="text-gray-700 font-medium text-sm sm:text-base">
           Page {page} of {totalPages}
         </span>
         <motion.button
           disabled={page === totalPages}
           onClick={() => setPage((p) => p + 1)}
           whileTap={{ scale: 0.9 }}
-          className="px-4 py-2 border rounded-lg bg-white shadow disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100"
+          className="px-4 py-2 border rounded-lg bg-white shadow disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 w-full sm:w-auto"
         >
           Next
         </motion.button>
       </motion.div>
     </main>
   );
-}
-export default ProductCard
+};
+
+export default ProductCard;

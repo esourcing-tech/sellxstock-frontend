@@ -23,13 +23,20 @@ const ProductSearch = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
+      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}`, {
         params: {
           q: search || undefined,
           city: location || undefined,
+          page: 1,
+          limit: 10,
         },
       });
+      console.log(res ,"ishaqueee")
       setProducts(res.data.items || []); //  backend "items" return karta hai
+      console.log(res.data ,"ishaqueee")
+      console.log("API Response =>", res.data);
+console.log("Products =>", res.data.items);
+
     } catch (error) {
       console.error("Error fetching products:", error);
     } finally {

@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import Link from "next/link";
 import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
-import { apiGet } from "../../lib/api";
+// import { apiGet } from "../../lib/api";
 import { Search } from "lucide-react";
-
+import { useSearch } from "./context/SearchContext";
+import { locationDataIndiaCity } from "@/utils/locationData";
 
 interface Product {
   productId: string;
@@ -33,22 +34,25 @@ interface Category {
 
 const categories: Category[] = [
   {
-    name: "steel",
+    name: "Steel",
     subcategories: [
-      { name: "Alloy Steel", href: "/products/category/steel/alloy" },
-      { name: "Carbon Steel", href: "/products/category/steel/carbon" },
-      { name: "Stainless Steel", href: "/products/category/steel/stainless" },
+      { name: "Alloy Steel", href: "/products/category/steel/Alloy-Steel" },
+      { name: "Carbon Steel", href: "/products/category/steel/Carbon-Steel" },
+      {
+        name: "Stainless Steel",
+        href: "/products/category/steel/Stainless-Steel",
+      },
     ],
   },
   {
-    name: "cement",
+    name: "Cement",
     subcategories: [
       { name: "Portland Cement", href: "/products/category/cement/portland" },
       { name: "White Cement", href: "/products/category/cement/white" },
     ],
   },
   {
-    name: "electrical",
+    name: "Electrical",
     subcategories: [
       { name: "Wires", href: "/products/category/electrical/wires" },
       { name: "Cables", href: "/products/category/electrical/cables" },
@@ -56,7 +60,6 @@ const categories: Category[] = [
     ],
   },
 ];
-
 
 const Navbar = () => {
   const [query, setQuery] = useState("");
@@ -66,8 +69,24 @@ const Navbar = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [hoverCategory, setHoverCategory] = useState<string | null>(null);
   const searchBoxRef = useRef<google.maps.places.SearchBox | null>(null);
+  const [locationSuggestions, setLocationSuggestions] = useState<
+    typeof locationDataIndiaCity
+  >([]);
+  const { setSearchQuery, setLocation: setGlobalLocation } = useSearch();
+  const [input, setInput] = useState("");
+  console.log(locationSuggestions, "LocationSuggestions");
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSearchQuery(input); // apply search globally
+    setFilteredProducts([]); // hide suggestions after click
+  };
 
-  // Fetch products
+  const handleSuggestionClick = (productName: string) => {
+    setInput(productName); // update input value
+    setSearchQuery(productName); // update global search
+    setFilteredProducts([]); // hide suggestions
+  };
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -76,8 +95,21 @@ const Navbar = () => {
         if (coords.lat && coords.lng)
           url += `&lat=${coords.lat}&lng=${coords.lng}`;
 
-        const data = await apiGet<{ items: Product[] }>(url);
+        // const data = await apiGet<{ items: Product[] }>(url);
+        const data = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${url}`, {
+          cache: "no-store",
+        }).then((res) => res.json());
         setProducts(data.items || []);
+
+        // agar query likha hai toh top 5 products suggestion dikhana
+        if (query.trim() !== "") {
+          const filtered = data.items.filter((p: Product) =>
+            p.name.toLowerCase().includes(query.toLowerCase())
+          );
+          setFilteredProducts(filtered.slice(0, 5));
+        } else {
+          setFilteredProducts([]);
+        }
       } catch (err) {
         console.error(err);
       }
@@ -85,7 +117,34 @@ const Navbar = () => {
 
     const timeout = setTimeout(fetchProducts, 300);
     return () => clearTimeout(timeout);
-  }, [query, coords]);
+  }, [coords]);
+
+  const handleInputChange = (value: string) => {
+    setInput(value);
+
+    if (value.trim() === "") {
+      setFilteredProducts([]);
+      setSearchQuery(""); // reset global search
+    } else {
+      const filtered = products.filter((p) =>
+        p.name.toLowerCase().includes(value.toLowerCase())
+      );
+      setFilteredProducts(filtered.slice(0, 5));
+    }
+  };
+
+  const handleInputChangeLocation = (value: string) => {
+    setLocation(value);
+
+    if (value.trim() === "") {
+      setLocationSuggestions([]);
+    } else {
+      const filtered = locationDataIndiaCity.filter((loc) =>
+        loc.name.toLowerCase().includes(value.toLowerCase())
+      );
+      setLocationSuggestions(filtered); // show matches
+    }
+  };
 
   // Google Places selection
   const handlePlacesChanged = () => {
@@ -97,6 +156,11 @@ const Navbar = () => {
       setLocation(place.formatted_address || "");
       setCoords({ lat, lng });
     }
+  };
+
+  const handleLogoClick = () => {
+    setSearchQuery(""); // reset query
+    setLocation(""); // reset location
   };
 
   return (
@@ -113,11 +177,15 @@ const Navbar = () => {
         <div className="max-w-full flex items-center justify-between px-6 py-4">
           {/* Logo */}
           <div>
-            <Link href="/" className="text-2xl font-bold text-gray-800">
+            <Link
+              href="/"
+              onClick={handleLogoClick}
+              className="text-2xl font-bold text-gray-800"
+            >
               MyStore
             </Link>
           </div>
-           
+
           {/* Menu */}
           <div className="hidden md:flex items-center justify-center gap-8">
             <div
@@ -183,48 +251,56 @@ const Navbar = () => {
               {/* Input with search icon */}
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                <input
+                {/* <input
                   type="text"
                   placeholder="Search product..."
                   value={query}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setQuery(value);
+                  // onChange={(e) => {
+                  //   const value = e.target.value;
+                  //   setQuery(value);
 
-                    // Filter products dynamically for suggestions
-                    if (value.trim() === "") {
-                      setFilteredProducts([]);
-                    } else {
-                      const filtered = products.filter((p) =>
-                        p.name.toLowerCase().includes(value.toLowerCase())
-                      );
-                      setFilteredProducts(filtered.slice(0, 5)); // show top 5 suggestions
-                    }
-                  }}
+                  //   // Filter products dynamically for suggestions
+                  //   if (value.trim() === "") {
+                  //     setFilteredProducts([]);
+                  //   } else {
+                  //     const filtered = products.filter((p) =>
+                  //       p.name.toLowerCase().includes(value.toLowerCase())
+                  //     );
+                  //     setFilteredProducts(filtered.slice(0, 5)); // show top 5 suggestions
+                  //   }
+                  // }}
+
+                        onChange={(e) => setInput(e.target.value)}
                   className="w-full border pl-10 pr-3 py-2 rounded-lg text-gray-800 focus:ring-blue-500"
-                />
-              </div>
+                /> */}
 
-              {/* Suggestions dropdown */}
-              {filteredProducts.length > 0 && (
-                <ul className="absolute z-50 top-full left-0 w-full bg-white border rounded-md shadow-lg mt-1 max-h-60 overflow-y-auto">
-                  {filteredProducts.map((p) => (
-                    <li
-                      key={p.productId}
-                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                      onClick={() => {
-                        setQuery(p.name);
-                        setFilteredProducts([]);
-                      }}
-                    >
-                      {p.name}
-                    </li>
-                  ))}
-                </ul>
-              )}
+                <form onSubmit={handleSubmit}>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      placeholder="Search product..."
+                      value={input}
+                      onChange={(e) => handleInputChange(e.target.value)}
+                      className="w-full border pl-10 pr-3 py-2 rounded-lg text-gray-800 focus:ring-blue-500"
+                    />
+                    {filteredProducts.length > 0 && (
+                      <ul className="absolute z-50 top-full left-0 w-full bg-white border rounded-md shadow-lg mt-1 max-h-60 overflow-y-auto">
+                        {filteredProducts.map((p) => (
+                          <li
+                            key={p.productId}
+                            className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => handleSuggestionClick(p.name)}
+                          >
+                            {p.name}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </form>
+              </div>
             </div>
 
-            {/* Google Places Autocomplete */}
             <div className="relative w-40">
               <StandaloneSearchBox
                 onLoad={(ref) => (searchBoxRef.current = ref)}
@@ -234,7 +310,7 @@ const Navbar = () => {
                   type="text"
                   placeholder="Enter location..."
                   value={location}
-                  onChange={(e) => setLocation(e.target.value)}
+                  onChange={(e) => handleInputChangeLocation(e.target.value)}
                   className="w-full rounded-xl border border-gray-600 text-gray-800 placeholder-gray-400 px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </StandaloneSearchBox>
@@ -242,6 +318,24 @@ const Navbar = () => {
                 className="absolute left-3 top-2.5 text-gray-400"
                 size={18}
               />
+
+              {locationSuggestions.length > 0 && (
+                <ul className="absolute z-50 top-full left-0 w-full bg-white border rounded-md shadow-lg mt-1 max-h-60 overflow-y-auto">
+                  {locationSuggestions.map((loc) => (
+                    <li
+                      key={loc.id}
+                      className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                      onClick={() => {
+                        setLocation(loc.name); // local input
+                        setGlobalLocation(loc.name); // global context
+                        setLocationSuggestions([]); // hide dropdown
+                      }}
+                    >
+                      {loc.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>

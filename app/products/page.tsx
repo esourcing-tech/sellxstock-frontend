@@ -10,18 +10,12 @@ export default function ProductsPage() {
 
       {/*  Sirf admin ko form dikhega */}
       <AdminOnly>
-  {isFormOpen && (
-    <ProductForm
-      productId={editingProductId ?? undefined} // agar edit karna hai toh pass karna
-      onSuccess={() => {
-        setIsFormOpen(true);
-        setEditingProductId(ProductIp);
-        fetchProducts(); // refresh after add/update
-      }}
-    />
-  )}
-</AdminOnly>
-
+        <ProductForm
+          onSuccess={() => {
+            console.log("Product added successfully!");
+          }}
+        />
+      </AdminOnly>
     </div>
   );
 }

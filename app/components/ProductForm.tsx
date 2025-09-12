@@ -2,12 +2,20 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
-import { FiPackage, FiImage } from "react-icons/fi";
+import { FiPackage, FiTag, FiImage } from "react-icons/fi";
 import Image from "next/image";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { categoryMap } from "../utils/categoryMap";
 import toast from "react-hot-toast";
+import { locationDataIndiaCity } from "@/utils/locationData";
+
+type City = {
+  id: number;
+  name: string;
+  lat: number;
+  lng: number;
+};
 
 const validationSchema = Yup.object({
   companyName: Yup.string().required("Company name is required"),
@@ -16,47 +24,24 @@ const validationSchema = Yup.object({
   subCategory: Yup.string().required("Sub-category is required"),
   specification: Yup.string().notRequired(),
   description: Yup.string().notRequired(),
-  quantity: Yup.number().typeError("Quantity must be a number").required("Quantity is required"),
+  quantity: Yup.number()
+    .typeError("Quantity must be a number")
+    .required("Quantity is required"),
   quantityUnit: Yup.string().required("Quantity unit is required"),
-  price: Yup.number().typeError("Price must be a number").required("Price is required"),
+  price: Yup.number()
+    .typeError("Price must be a number")
+    .required("Price is required"),
   city: Yup.string().required("City is required"),
   address: Yup.string().required("Address is required"),
   latitude: Yup.number().notRequired(),
   longitude: Yup.number().notRequired(),
 });
 
-const ProductForm = ({
-  productId,
-  onSuccess,
-}: {
-  productId?: string;
-  onSuccess: () => void;
-}) => {
+
+const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
   const [preview, setPreview] = useState<string | null>(null);
   const [message, setMessage] = useState("");
-
-  //  Edit mode: Load product data by id
-  useEffect(() => {
-    if (productId) {
-      axios
-        .get(`${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`)
-        .then((res) => {
-          formik.setValues({
-            ...formik.values,
-            ...res.data,
-            quantity: res.data.quantity || "",
-            price: res.data.price || "",
-            latitude: res.data.latitude || "",
-            longitude: res.data.longitude || "",
-            image: null,
-          });
-          if (res.data.imageUrl) setPreview(res.data.imageUrl);
-        })
-        .catch((err) => console.error("Error loading product:", err));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productId]);
-
+ 
   const formik = useFormik({
     initialValues: {
       companyName: "",
@@ -81,7 +66,7 @@ const ProductForm = ({
         let imageKey = "";
 
         if (values.image) {
-          // Step 1: Get presigned URL
+          // Step 1: Get presigned S3 URL from backend
           const presignedRes = await axios.post(
             `${process.env.NEXT_PUBLIC_API_URL}/products/upload-url`,
             {
@@ -92,7 +77,7 @@ const ProductForm = ({
 
           const { uploadUrl, key, publicUrl } = presignedRes.data;
 
-          // Step 2: Upload to S3
+          // Step 2: Upload image to S3
           await axios.put(uploadUrl, values.image, {
             headers: { "Content-Type": values.image.type },
           });
@@ -101,48 +86,57 @@ const ProductForm = ({
           imageKey = key;
         }
 
-        if (productId) {
-          // ✅ Edit product
-          const res = await axios.put(
-            `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`,
-            {
-              ...values,
-              quantity: Number(values.quantity),
-              price: Number(values.price),
-              latitude: Number(values.latitude),
-              longitude: Number(values.longitude),
-              ...(imageUrl && { imageUrl, imageKey }),
-            }
-          );
-          toast.success("✏️ Product updated successfully!");
-          console.log("Updated Product:", res.data);
-        } else {
-          // ✅ Create product
-          const res = await axios.post(
-            `${process.env.NEXT_PUBLIC_API_URL}/products`,
-            {
-              ...values,
-              quantity: Number(values.quantity),
-              price: Number(values.price),
-              latitude: Number(values.latitude),
-              longitude: Number(values.longitude),
-              imageUrl,
-              imageKey,
-            }
-          );
-          toast.success("😊 Product added successfully!");
-          console.log("New Product:", res.data);
-        }
+        // Step 3: Send product data to backend
+        const res = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_URL}/products`,
+          {
+            ...values,
+            quantity: Number(values.quantity),
+            price: Number(values.price),
+            latitude: Number(values.latitude),
+            longitude: Number(values.longitude),
+            imageUrl,
+            imageKey,
+          }
+        );
 
-        onSuccess(); // refresh list
+        if(res.status === 201) {
+          onSuccess(); // Notify parent to refresh product list
+        }
+        toast.success("😊Product added successfully!");
+        console.log("Product Response:", res.data);
         resetForm();
         setPreview(null);
       } catch (err) {
         console.error("Error:", err);
-        setMessage("Failed to save product. Check server logs.");
+        setMessage("Failed to add product. Check server logs.");
       }
     },
   });
+// 🔹 Auto-fetch latitude & longitude when city or address changes
+// useEffect(() => {
+//   const fetchCoordinates = async () => {
+//     if (formik.values.city && formik.values.address) {
+//       try {
+//         const fullAddress = `${formik.values.address}, ${formik.values.city}`;
+//         const response = await fetch(
+//           `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(fullAddress)}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`
+//         );
+//         const data = await response.json();
+//         if (data.results.length > 0) {
+//           const coords = data.results[0].geometry.location;
+//           formik.setFieldValue("latitude", coords.lat);
+//           formik.setFieldValue("longitude", coords.lng);
+//         }
+//       } catch (err) {
+//         console.error("Failed to fetch coordinates:", err);
+//       }
+//     }
+//   };
+
+//   fetchCoordinates();
+// }, [formik.values.city, formik.values.address]);
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-10 font-sans">
@@ -154,10 +148,308 @@ const ProductForm = ({
         className="w-full max-w-3xl bg-white rounded-2xl shadow-lg p-10 space-y-6"
       >
         <h2 className="text-3xl font-bold text-center text-gray-900 mb-6 tracking-wide">
-          {productId ? "✏️ Edit Product" : "🛒 Add New Product"}
+          🛒 Add New Product
         </h2>
 
-        {/* --- form fields (same as tere code me hai) --- */}
+        {/* Product Info */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-800">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Product Name
+            </label>
+            <div className="relative">
+              <FiPackage className="absolute left-3 top-3 text-gray-500" />
+              <input
+                name="name"
+                value={formik.values.name}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                placeholder="Enter product name"
+                className="w-full pl-10 pr-3 py-2 border border-blue-400 rounded-lg text-gray-800"
+              />
+            </div>
+            {formik.touched.name && formik.errors.name && (
+              <p className="text-red-500 text-sm">{formik.errors.name}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Company Name
+            </label>
+            <input
+              name="companyName"
+              value={formik.values.companyName}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              placeholder="Enter company name"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            />
+            {formik.touched.companyName && formik.errors.companyName && (
+              <p className="text-red-500 text-sm">
+                {formik.errors.companyName}
+              </p>
+            )}
+          </div>
+
+          {/* Category Field */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Category
+            </label>
+            <select
+              name="category"
+              value={formik.values.category}
+              onChange={(e) => {
+                formik.setFieldValue("category", e.target.value);
+                formik.setFieldValue("subCategory", ""); // reset subCategory jab category change ho
+              }}
+              onBlur={formik.handleBlur}
+              className="w-full border border-blue-400 p-2 rounded-lg"
+            >
+              <option value="">Select Category</option>
+              {Object.keys(categoryMap).map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+            {formik.touched.category && formik.errors.category && (
+              <p className="text-red-500 text-sm">{formik.errors.category}</p>
+            )}
+          </div>
+
+          {/* SubCategory Field */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Sub Category
+            </label>
+            <select
+              name="subCategory"
+              value={formik.values.subCategory}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              className="w-full border border-blue-400 p-2 rounded-lg"
+              disabled={!formik.values.category} // jab tak category select na ho tab disable
+            >
+              <option value="">Select Sub Category</option>
+              {formik.values.category &&
+                categoryMap[formik.values.category]?.map((sub: string) => (
+                  <option key={sub} value={sub}>
+                    {sub}
+                  </option>
+                ))}
+            </select>
+            {formik.touched.subCategory && formik.errors.subCategory && (
+              <p className="text-red-500 text-sm">
+                {formik.errors.subCategory}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Description */}
+        <div>
+          <label className="block text-sm font-semibold text-gray-700 mb-2">
+            Description
+          </label>
+          <textarea
+            name="description"
+            value={formik.values.description}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            placeholder="Product Description"
+            className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            rows={3}
+          />
+          {formik.touched.description && formik.errors.description && (
+            <p className="text-red-500 text-sm">{formik.errors.description}</p>
+          )}
+        </div>
+
+        {/* Quantity, Unit, Price */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Quantity
+            </label>
+            <input
+              name="quantity"
+              type="number"
+              value={formik.values.quantity}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              placeholder="Quantity"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            />
+            {formik.touched.quantity && formik.errors.quantity && (
+              <p className="text-red-500 text-sm">{formik.errors.quantity}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Unit
+            </label>
+            <select
+              name="quantityUnit"
+              value={formik.values.quantityUnit}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            >
+              <option value="">Select Unit</option>
+              <option value="kg">kg</option>
+              <option value="pcs">pcs</option>
+              <option value="liters">liters</option>
+              <option value="meters">meters</option>
+            </select>
+            {formik.touched.quantityUnit && formik.errors.quantityUnit && (
+              <p className="text-red-500 text-sm">
+                {formik.errors.quantityUnit}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Price (₹)
+            </label>
+            <input
+              name="price"
+              type="number"
+              value={formik.values.price}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              placeholder="Price"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            />
+            {formik.touched.price && formik.errors.price && (
+              <p className="text-red-500 text-sm">{formik.errors.price}</p>
+            )}
+          </div>
+        </div>
+
+        {/* City, Address */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              City
+            </label>
+            <input
+    name="city"
+    value={formik.values.city}
+    onChange={(e) => {
+      const cityName = e.target.value;
+      formik.setFieldValue("city", cityName);
+
+      // Maharashtra city list se find karo
+      const cityData = locationDataIndiaCity.find(
+        (c: City) => c.name.toLowerCase() === cityName.toLowerCase()
+      );
+
+      if (cityData) {
+        formik.setFieldValue("latitude", cityData.lat);
+        formik.setFieldValue("longitude", cityData.lng);
+      }
+    }}
+    onBlur={formik.handleBlur}
+    placeholder="City"
+    className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+  />
+            {formik.touched.city && formik.errors.city && (
+              <p className="text-red-500 text-sm">{formik.errors.city}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Address
+            </label>
+            <input
+              name="address"
+              value={formik.values.address}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              placeholder="Full Address"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            />
+            {formik.touched.address && formik.errors.address && (
+              <p className="text-red-500 text-sm">{formik.errors.address}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Latitude & Longitude */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Latitude
+            </label>
+            <input
+              name="latitude"
+              type="number"
+              value={formik.values.latitude}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              placeholder="Enter latitude"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            />
+            {formik.touched.latitude && formik.errors.latitude && (
+              <p className="text-red-500 text-sm">{formik.errors.latitude}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Longitude
+            </label>
+            <input
+              name="longitude"
+              type="number"
+              value={formik.values.longitude}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              placeholder="Enter longitude"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            />
+            {formik.touched.longitude && formik.errors.longitude && (
+              <p className="text-red-500 text-sm">{formik.errors.longitude}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Image Upload */}
+        <div>
+          <label className="block text-sm font-semibold text-gray-700 mb-2">
+            Upload Image
+          </label>
+          <div className="flex items-center gap-2">
+            <FiImage className="text-2xl text-gray-600 hover:text-gray-800" />
+            <input
+              type="file"
+              name="image"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.currentTarget.files?.[0] || null;
+                formik.setFieldValue("image", file);
+                if (file) setPreview(URL.createObjectURL(file));
+              }}
+              className="border border-blue-400 p-2 rounded-lg text-gray-700 cursor-pointer"
+            />
+          </div>
+          {preview && (
+            <div className="mt-3">
+              <Image
+                src={preview}
+                alt="Preview"
+                width={150}
+                height={150}
+                className="rounded-lg shadow"
+              />
+            </div>
+          )}
+        </div>
 
         {/* Submit Button */}
         <motion.button
@@ -165,7 +457,7 @@ const ProductForm = ({
           type="submit"
           className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md cursor-pointer"
         >
-          {productId ? "Update" : "Submit"}
+          Submit
         </motion.button>
 
         {message && (

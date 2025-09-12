@@ -63,16 +63,14 @@ console.log("Products =>", res.data.items);
           className="w-72 rounded-xl border border-gray-600 bg-gray-700 text-white placeholder-gray-400 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
 
-        <select
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          className="w-52 rounded-xl border border-gray-600 bg-gray-700 text-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-        >
-          <option value="">All Locations</option>
-          <option value="mumbai">Mumbai</option>
-          <option value="thane">Thane</option>
-          <option value="pune">Pune</option>
-        </select>
+        <input
+  type="text"
+  placeholder="Enter city or address..."
+  value={location}
+  onChange={(e) => setLocation(e.target.value)}
+  className="w-52 rounded-xl border border-gray-600 bg-gray-700 text-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+/>
+
       </div>
 
       {/* Product results */}

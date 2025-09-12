@@ -74,6 +74,8 @@ const Navbar = () => {
   >([]);
   const { setSearchQuery, setLocation: setGlobalLocation } = useSearch();
   const [input, setInput] = useState("");
+
+  
   console.log(locationSuggestions, "LocationSuggestions");
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,7 +119,7 @@ const Navbar = () => {
 
     const timeout = setTimeout(fetchProducts, 300);
     return () => clearTimeout(timeout);
-  }, [coords]);
+  }, [coords,query]);
 
   const handleInputChange = (value: string) => {
     setInput(value);
@@ -138,11 +140,21 @@ const Navbar = () => {
 
     if (value.trim() === "") {
       setLocationSuggestions([]);
+      setCoords({lat:0, lng:0})
+      setGlobalLocation('');
     } else {
       const filtered = locationDataIndiaCity.filter((loc) =>
         loc.name.toLowerCase().includes(value.toLowerCase())
       );
       setLocationSuggestions(filtered); // show matches
+
+       const match = filtered.find(
+      (loc) => loc.name.toLowerCase() === value.toLowerCase()
+    );
+    if (match) {
+      setCoords({ lat: match.lat, lng: match.lng });
+      setGlobalLocation(match.name); // global filter me set karo
+    }
     }
   };
 
@@ -255,20 +267,20 @@ const Navbar = () => {
                   type="text"
                   placeholder="Search product..."
                   value={query}
-                  // onChange={(e) => {
-                  //   const value = e.target.value;
-                  //   setQuery(value);
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setQuery(value);
 
-                  //   // Filter products dynamically for suggestions
-                  //   if (value.trim() === "") {
-                  //     setFilteredProducts([]);
-                  //   } else {
-                  //     const filtered = products.filter((p) =>
-                  //       p.name.toLowerCase().includes(value.toLowerCase())
-                  //     );
-                  //     setFilteredProducts(filtered.slice(0, 5)); // show top 5 suggestions
-                  //   }
-                  // }}
+                    // Filter products dynamically for suggestions
+                    if (value.trim() === "") {
+                      setFilteredProducts([]);
+                    } else {
+                      const filtered = products.filter((p) =>
+                        p.name.toLowerCase().includes(value.toLowerCase())
+                      );
+                      setFilteredProducts(filtered.slice(0, 5)); // show top 5 suggestions
+                    }
+                  }}
 
                         onChange={(e) => setInput(e.target.value)}
                   className="w-full border pl-10 pr-3 py-2 rounded-lg text-gray-800 focus:ring-blue-500"

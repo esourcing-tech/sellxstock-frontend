@@ -1,20 +1,18 @@
-// components/AdminOnly.tsx
 "use client";
 
-import React from "react";
+import { useEffect, useState } from "react";
 
 export default function AdminOnly({ children }: { children: React.ReactNode }) {
-  const adminEmail = process.env.NEXT_PUBLIC_ADMIN_FORM;
+  const [isClient, setIsClient] = useState(false);
 
-  //  Sirf admin ko form dikhega
-  if (typeof window !== "undefined") {
-    // Agar aapka browser ka user (admin) email match kare
-    const userEmail = "ishaque9812@gmail.com";
-    if (userEmail === adminEmail ) {
-      return <>{children}</>; // form dikhao
-    }
-  }
+  useEffect(() => {
+    setIsClient(true); // Client pe hi render hoga
+  }, []);
 
-  // Baaki sabko kuch bhi mat dikhao (form hidden)
-  return null;
+  if (!isClient) return null; // Server side kuch render mat karo
+
+  // ✅ Yaha apna role/permission check add karo
+  const isAdmin = true; // ya localStorage/session se lao
+
+  return isAdmin ? <>{children}</> : null;
 }

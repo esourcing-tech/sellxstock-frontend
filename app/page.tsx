@@ -1,9 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import ProductList from "./components/ProductList";
-import ProductForm from "./components/ProductForm";
 import { useSearch } from "./components/context/SearchContext";
-import AdminOnly  from "./components/AdminOnly";
+
 
 interface Product {
   id: string;

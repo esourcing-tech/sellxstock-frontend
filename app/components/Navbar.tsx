@@ -74,9 +74,10 @@ const Navbar = () => {
   >([]);
   const { setSearchQuery, setLocation: setGlobalLocation } = useSearch();
   const [input, setInput] = useState("");
+  // const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   
-  console.log(locationSuggestions, "LocationSuggestions");
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSearchQuery(input); // apply search globally
@@ -349,6 +350,8 @@ const Navbar = () => {
                 </ul>
               )}
             </div>
+             
+
           </div>
         </div>
       </motion.nav>

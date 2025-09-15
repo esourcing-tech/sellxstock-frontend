@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Loading from "@/app/components/Loading/loading";
-import { apiGet } from "@/lib/api";
+
 import { Minus } from "lucide-react";
 
 interface Product {
@@ -28,8 +28,8 @@ const CategoryPage = () => {
 
     const fetchProducts = async () => {
       try {
-        const res = await apiGet<Product[]>(`/products/category/${category}`);
-        // const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/category/${category}`, { cache: "no-store" }).then(r => r.json());
+        // const res = await apiGet<Product[]>(`/products/category/${category}`);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/category/${category}`, { cache: "no-store" }).then(r => r.json());
         console.log("Fetched products:", res);
         setProducts(res);
       } catch (err) {

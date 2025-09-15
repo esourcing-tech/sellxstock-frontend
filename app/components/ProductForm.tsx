@@ -35,6 +35,16 @@ const validationSchema = Yup.object({
   address: Yup.string().required("Address is required"),
   latitude: Yup.number().notRequired(),
   longitude: Yup.number().notRequired(),
+image: Yup.mixed()
+  .required("Image is required")
+  .test("fileType", "Only image files are allowed", (value) => {
+    if (!value) return false;
+
+    const file = value as File; //  type narrowing
+    return ["image/jpeg", "image/png", "image/jpg", "image/webp"].includes(file.type);
+  }),
+
+
 });
 
 
@@ -100,6 +110,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           }
         );
 
+        
+
         if(res.status === 201) {
           onSuccess(); // Notify parent to refresh product list
         }
@@ -113,29 +125,44 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
       }
     },
   });
-// 🔹 Auto-fetch latitude & longitude when city or address changes
-// useEffect(() => {
-//   const fetchCoordinates = async () => {
-//     if (formik.values.city && formik.values.address) {
-//       try {
-//         const fullAddress = `${formik.values.address}, ${formik.values.city}`;
-//         const response = await fetch(
-//           `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(fullAddress)}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`
-//         );
-//         const data = await response.json();
-//         if (data.results.length > 0) {
-//           const coords = data.results[0].geometry.location;
-//           formik.setFieldValue("latitude", coords.lat);
-//           formik.setFieldValue("longitude", coords.lng);
-//         }
-//       } catch (err) {
-//         console.error("Failed to fetch coordinates:", err);
-//       }
-//     }
-//   };
+  
+  //  Product details load karna
+  // useEffect(() => {
+  //   const fetchProduct = async () => {
+  //     try {
+  //       const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`);
+  //       const data = res.data;
 
-//   fetchCoordinates();
-// }, [formik.values.city, formik.values.address]);
+  //       formik.setValues({
+  //         companyName: data.companyName || "",
+  //         name: data.name || "",
+  //         category: data.category || "",
+  //         subCategory: data.subCategory || "",
+  //         specification: data.specification || "",
+  //         description: data.description || "",
+  //         quantity: data.quantity || "",
+  //         quantityUnit: data.quantityUnit || "",
+  //         price: data.price || "",
+  //         city: data.city || "",
+  //         address: data.address || "",
+  //         latitude: data.latitude || "",
+  //         longitude: data.longitude || "",
+  //         image: null,
+  //       });
+
+  //       if (data.imageUrl) {
+  //         setPreview(data.imageUrl);
+  //       }
+  //     } catch (err) {
+  //       console.error("Failed to fetch product:", err);
+  //     }
+  //   };
+
+  //   fetchProduct();
+  // }, [productId]);
+
+        
+
 
 
   return (
@@ -194,7 +221,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
 
           {/* Category Field */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2 ">
               Category
             </label>
             <select
@@ -205,7 +232,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
                 formik.setFieldValue("subCategory", ""); // reset subCategory jab category change ho
               }}
               onBlur={formik.handleBlur}
-              className="w-full border border-blue-400 p-2 rounded-lg"
+              className="w-full border border-blue-400 p-2 rounded-lg cursor-pointer"
             >
               <option value="">Select Category</option>
               {Object.keys(categoryMap).map((cat) => (
@@ -229,7 +256,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               value={formik.values.subCategory}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className="w-full border border-blue-400 p-2 rounded-lg"
+              className="w-full border border-blue-400 p-2 rounded-lg cursor-pointer"
               disabled={!formik.values.category} // jab tak category select na ho tab disable
             >
               <option value="">Select Sub Category</option>
@@ -296,7 +323,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               value={formik.values.quantityUnit}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700 cursor-pointer"
             >
               <option value="">Select Unit</option>
               <option value="kg">kg</option>
@@ -437,6 +464,9 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               }}
               className="border border-blue-400 p-2 rounded-lg text-gray-700 cursor-pointer"
             />
+             {formik.touched.image && formik.errors.image && (
+              <p className="text-red-500 text-sm">{formik.errors.image}</p>
+            )}
           </div>
           {preview && (
             <div className="mt-3">

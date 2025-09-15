@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function AdminOnly({ children }: { children: React.ReactNode }) {
+const AdminOnly = ({ children }: { children: React.ReactNode }) => {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -11,8 +11,9 @@ export default function AdminOnly({ children }: { children: React.ReactNode }) {
 
   if (!isClient) return null; // Server side kuch render mat karo
 
-  // ✅ Yaha apna role/permission check add karo
+  //  Yaha apna role/permission check add karo
   const isAdmin = true; // ya localStorage/session se lao
 
   return isAdmin ? <>{children}</> : null;
 }
+export default AdminOnly

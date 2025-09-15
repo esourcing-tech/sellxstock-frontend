@@ -120,10 +120,10 @@ export default function ProductDetailPage() {
                   <td className="border px-4 py-2">City</td>
                   <td className="border px-4 py-2">{product.city || "-"}</td>
                 </tr>
-                <tr className="hover:bg-gray-50">
+                {/* <tr className="hover:bg-gray-50">
                   <td className="border px-4 py-2">State</td>
                   <td className="border px-4 py-2">{product.state || "-"}</td>
-                </tr>
+                </tr> */}
                 <tr className="hover:bg-gray-50">
                   <td className="border px-4 py-2">Country</td>
                   <td className="border px-4 py-2">

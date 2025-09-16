@@ -23,9 +23,9 @@ export const categoryMap: Record<string, string[]> = {
     "Motors",
   ],
 
-  "Pipes & Tubes": ["MS Pipes", "SS Pipes", "PVC Pipes", "HDPE Pipes", "Copper Tubes", "Aluminium Tubes"],
+  "Pipes": ["MS Pipes", "SS Pipes", "PVC Pipes", "HDPE Pipes", "Copper Tubes", "Aluminium Tubes"],
 
-  "Pipe Fittings & Flanges": ["Elbows", "Reducers", "Tees", "Couplings", "Flanges", "Caps", "Nipples"],
+  "Pipe_Fittings_Flanges": ["Elbows", "Reducers", "Tees", "Couplings", "Flanges", "Caps", "Nipples"],
 
   Machinery: [
     "Construction Machinery",

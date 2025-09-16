@@ -36,30 +36,53 @@ const categories: Category[] = [
   {
     name: "Steel",
     subcategories: [
-      { name: "Alloy Steel", href: "/products/category/steel/Alloy-Steel" },
+      { name: "Mild Steel", href: "/products/category/steel/Mild-Steel" },
+      { name: "Stainless Steel", href: "/products/category/steel/Stainless-Steel" },
       { name: "Carbon Steel", href: "/products/category/steel/Carbon-Steel" },
-      {
-        name: "Stainless Steel",
-        href: "/products/category/steel/Stainless-Steel",
-      },
+      { name: "Alloy Steel", href: "/products/category/steel/Alloy-Steel" },
+      { name: "Steel Rods", href: "/products/category/steel/Steel-Rods" },
+      { name: "Steel Sheets", href: "/products/category/steel/Steel-Sheets" },
+      { name: "Steel Coils", href: "/products/category/steel/Steel-Coils" },
+      { name: "Steel Beams", href: "/products/category/steel/Steel-Beams" },
+      { name: "Steel Channels", href: "/products/category/steel/Steel-Channels" },
     ],
   },
   {
     name: "Cement",
     subcategories: [
-      { name: "Portland Cement", href: "/products/category/cement/portland" },
-      { name: "White Cement", href: "/products/category/cement/white" },
+      { name: "OPC Cement", href: "/products/category/cement/OPC-Cement" },
+      { name: "PPC Cement", href: "/products/category/cement/PPC-Cement" },
+      { name: "White Cement", href: "/products/category/cement/White-Cement" },
+      { name: "Ready Mix Concrete", href: "/products/category/cement/Ready-Mix-Concrete" },
+      { name: "Clinker", href: "/products/category/cement/Clinker" },
     ],
   },
   {
     name: "Electrical",
     subcategories: [
-      { name: "Wires", href: "/products/category/electrical/wires" },
-      { name: "Cables", href: "/products/category/electrical/cables" },
-      { name: "Connectors", href: "/products/category/electrical/connectors" },
+      { name: "Wires", href: "/products/category/electrical/Wires" },
+      { name: "Cables", href: "/products/category/electrical/Cables" },
+      { name: "Switches", href: "/products/category/electrical/Switches" },
+      { name: "Transformers", href: "/products/category/electrical/Transformers" },
+      { name: "Circuit Breakers", href: "/products/category/electrical/Circuit-Breakers" },
+      { name: "Panels", href: "/products/category/electrical/Panels" },
+      { name: "Motors", href: "/products/category/electrical/Motors" },
     ],
   },
+  {
+    name: "Pipes",
+    subcategories: [
+      { name: "MS Pipes", href: "/products/category/pipes/MS-Pipes" },
+      { name: "SS Pipes", href: "/products/category/pipes/SS-Pipes" },
+      { name: "PVC Pipes", href: "/products/category/pipes/PVC-Pipes" },
+      { name: "HDPE Pipes", href: "/products/category/pipes/HDPE-Pipes" },
+      { name: "Copper", href: "/products/category/pipes/Copper" },
+      { name: "Aluminium", href: "/products/category/pipes/Aluminium" },
+    ],
+  },
+  
 ];
+
 
 const Navbar = () => {
   const [query, setQuery] = useState("");

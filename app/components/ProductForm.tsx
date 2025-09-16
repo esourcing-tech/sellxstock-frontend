@@ -330,6 +330,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               <option value="pcs">pcs</option>
               <option value="liters">liters</option>
               <option value="meters">meters</option>
+              <option value="tons">tons</option>
             </select>
             {formik.touched.quantityUnit && formik.errors.quantityUnit && (
               <p className="text-red-500 text-sm">

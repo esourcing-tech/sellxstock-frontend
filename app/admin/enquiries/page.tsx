@@ -60,7 +60,7 @@ export default function AdminEnquiriesPage() {
         📩 User Enquiries
       </h1>
 
-      {/* Search and Action Bar */}
+      {/* Search */}
       <div className="flex flex-col md:flex-row gap-2 mb-6">
         <input
           type="text"
@@ -71,7 +71,7 @@ export default function AdminEnquiriesPage() {
         />
       </div>
 
-      {/* Conditional Rendering */}
+      {/* Loading & Empty */}
       {loading ? (
         <div className="flex items-center justify-center h-64">
           <p className="text-lg text-gray-500">Loading enquiries...</p>
@@ -81,22 +81,25 @@ export default function AdminEnquiriesPage() {
           <p className="text-lg text-gray-500">No enquiries found.</p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {enquiries.map((enquiry) => (
-            <div
-              key={enquiry.id}
-              className="bg-white shadow-lg rounded-2xl p-5 border border-gray-200 hover:shadow-xl transition"
-            >
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-                {/* Enquiry Details */}
-                <div className="flex-1">
+        <>
+          {/* Grid of Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {enquiries.map((enquiry) => (
+              <div
+                key={enquiry.id}
+                className="bg-white rounded-2xl shadow-lg border border-gray-200 hover:shadow-xl transition flex flex-col justify-between p-5"
+              >
+                {/* Card Content */}
+                <div className="space-y-2">
                   <h2 className="text-lg md:text-xl font-semibold text-gray-800">
                     {enquiry.name}
                     <span className="text-xs md:text-sm text-gray-500 ml-2">
                       ({new Date(enquiry.createdAt).toLocaleDateString()})
                     </span>
                   </h2>
-                  <p className="text-sm text-gray-600 break-words">
+
+                  <p className="text-[14.5px] text-gray-600 break-words">
+                    Email:{" "}
                     <a
                       href={`mailto:${enquiry.email}`}
                       className="text-blue-500 hover:underline"
@@ -105,43 +108,52 @@ export default function AdminEnquiriesPage() {
                     </a>
                   </p>
 
-                  <p className="text-md text-gray-700">
-                    Phone: {enquiry.phone}
+                  <p className="text-[14.5px] text-gray-700">
+                    Phone:{" "}
+                    <a
+                      href={`tel:${enquiry.phone}`}
+                      className="text-blue-600 hover:underline"
+                    >
+                      {enquiry.phone}
+                    </a>
                   </p>
+
                   {enquiry.message && (
-                    <div className="mt-3 p-3 bg-gray-100 rounded-lg border-l-4 border-gray-300">
-                      <p className="text-sm text-gray-700">{enquiry.message}</p>
+                    <div className="mt-2 p-3 sm:p-4 bg-gray-100 rounded-lg border-l-4 border-gray-300 max-h-40 overflow-auto">
+                      <p className="text-sm sm:text-base text-gray-700 break-words whitespace-pre-line">
+                        {enquiry.message}
+                      </p>
                     </div>
                   )}
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap md:flex-nowrap gap-2 mt-4 md:mt-0">
+                <div className="flex flex-col sm:flex-row gap-2 mt-4">
                   <a
                     href={`/products/${enquiry.productId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center md:justify-start gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-md text-sm whitespace-nowrap"
+                    className="flex items-center justify-center gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-md text-sm w-full sm:w-auto whitespace-nowrap"
                   >
                     <FiExternalLink /> View Product
                   </a>
                   <button
                     onClick={() => handleDelete(enquiry.id)}
-                    className="flex items-center justify-center md:justify-start gap-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition shadow-md text-sm whitespace-nowrap"
+                    className="flex items-center justify-center gap-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition shadow-md text-sm w-full sm:w-auto whitespace-nowrap"
                   >
                     <FiTrash2 /> Delete
                   </button>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
 
           {/* Pagination */}
-          <div className="flex justify-between items-center mt-6">
+          <div className="flex flex-col sm:flex-row justify-between items-center mt-6 gap-2">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="px-4 py-2 bg-gray-200 rounded-lg disabled:opacity-50 hover:bg-gray-300 transition"
+              className="px-4 py-2 bg-gray-900 rounded-lg disabled:opacity-50 hover:bg-gray-800 transition"
             >
               Prev
             </button>
@@ -151,12 +163,12 @@ export default function AdminEnquiriesPage() {
             <button
               onClick={() => setPage((p) => p + 1)}
               disabled={page >= Math.ceil(total / limit)}
-              className="px-4 py-2 bg-gray-200 rounded-lg disabled:opacity-50 hover:bg-gray-300 transition"
+              className="px-4 py-2 bg-gray-900 rounded-lg disabled:opacity-50 hover:bg-gray-800 transition"
             >
               Next
             </button>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

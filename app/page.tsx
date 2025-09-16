@@ -19,8 +19,9 @@ const Page = () => {
 
   const fetchProducts = async () => {
     setLoading(true);
+    const limit = 10;
     try {
-      let url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=10`;
+      let url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=${limit}`;
 
       if (searchQuery && searchQuery.trim() !== "") url += `&q=${encodeURIComponent(searchQuery)}`;
       if (location && location.trim() !== "") url += `&location=${encodeURIComponent(location)}`;

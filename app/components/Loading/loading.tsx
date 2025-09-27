@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function Loader() {
   return (
     <motion.div
-      className="flex justify-center items-center py-4"
+      className="bg-white flex justify-center items-center py-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}

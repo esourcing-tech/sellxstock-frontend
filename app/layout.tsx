@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import { SearchProvider } from "./components/context/SearchContext";
 import { Toaster } from 'react-hot-toast';
+import Footer from "./components/Footer";
 
 
 const geistSans = Geist({
@@ -35,8 +36,9 @@ export default function RootLayout({
           <SearchProvider>
 
          <Navbar />
-        {children}
+        {children} 
           </SearchProvider>
+          <Footer />
       </body>
     </html>
   );

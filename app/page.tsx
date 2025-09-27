@@ -22,10 +22,13 @@ const Page = () => {
     const limit = 10;
     try {
       let url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=${limit}`;
-
+       // Search query filter
       if (searchQuery && searchQuery.trim() !== "") url += `&q=${encodeURIComponent(searchQuery)}`;
+       // Location filter (city name)
       if (location && location.trim() !== "") url += `&location=${encodeURIComponent(location)}`;
-      if (coords.lat !== 0 && coords.lng !== 0) url += `&lat=${coords.lat}&lng=${coords.lng}`;
+      if (coords) {
+        url += `&lat=${coords.lat}&lng=${coords.lng}&radiusKm=50`; // example 50 km radius
+      }
 
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to fetch products");
@@ -45,7 +48,7 @@ const Page = () => {
   useEffect(() => {
     setCoords({ lat: 0, lng: 0 });
     setPage(1);
-  }, [searchQuery]);
+  }, [searchQuery,location, coords]);
 
   useEffect(() => {
     fetchProducts();

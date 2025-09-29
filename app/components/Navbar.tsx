@@ -118,6 +118,7 @@ const Navbar = () => {
       try {
         let url = `/products?page=1&limit=10`;
         if (query) url += `&q=${encodeURIComponent(query)}`;
+        if (location) url += `&location=${encodeURIComponent(location)}`;
         if (coords.lat && coords.lng)
           url += `&lat=${coords.lat}&lng=${coords.lng}`;
 
@@ -143,7 +144,7 @@ const Navbar = () => {
 
     const timeout = setTimeout(fetchProducts, 300);
     return () => clearTimeout(timeout);
-  }, [coords,query]);
+  }, [coords,query, location]);
 
   const handleInputChange = (value: string) => {
     setInput(value);

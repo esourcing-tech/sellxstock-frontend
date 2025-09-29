@@ -6,7 +6,10 @@ import { Product } from "./components/product";
 
 interface ApiResponse {
   items: Product[];
-  pages: number;
+  total: number;      // total number of products
+  page: number;       // current page
+  limit: number;      // items per page
+  pages: number;      // total number of pages
 }
 
 const Page = () => {
@@ -21,19 +24,20 @@ const Page = () => {
     setLoading(true);
     const limit = 10;
     try {
+      // Backend URL
       let url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=${limit}`;
-       // Search query filter
-      if (searchQuery && searchQuery.trim() !== "") url += `&q=${encodeURIComponent(searchQuery)}`;
-       // Location filter (city name)
-      if (location && location.trim() !== "") url += `&location=${encodeURIComponent(location)}`;
-      if (coords) {
-        url += `&lat=${coords.lat}&lng=${coords.lng}&radiusKm=50`; // example 50 km radius
-      }
+      if (searchQuery) url += `&q=${encodeURIComponent(searchQuery)}`;
+      if (location) url += `&location=${encodeURIComponent(location)}`;
+      
+      
 
       const res = await fetch(url, { cache: "no-store" });
+      console.log("Response:", res);
+      console.log("Fetching products from:", url);
       if (!res.ok) throw new Error("Failed to fetch products");
 
       const data: ApiResponse = await res.json();
+      console.log('Fetched data:', data);
       setProducts(data.items);
       setTotalPages(data.pages);
     } catch (err) {
@@ -48,7 +52,7 @@ const Page = () => {
   useEffect(() => {
     setCoords({ lat: 0, lng: 0 });
     setPage(1);
-  }, [searchQuery,location, coords]);
+  }, [searchQuery,location]);
 
   useEffect(() => {
     fetchProducts();

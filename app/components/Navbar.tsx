@@ -191,7 +191,19 @@ const Navbar = () => {
       const lat = place.geometry?.location?.lat() || 0;
       const lng = place.geometry?.location?.lng() || 0;
       setLocation(place.formatted_address || "");
-      setCoords({ lat, lng });
+      let city = "";
+    const cityComponent = place.address_components?.find((c) =>
+      c.types.includes("locality")
+    );
+    if (cityComponent) {
+      city = cityComponent.long_name;
+    } else {
+      // fallback -> full formatted address
+      city = place.formatted_address || "";
+    }
+      setLocation(city); // input me city dikhao
+      setCoords({ lat, lng }); // coords set karo
+      setGlobalLocation(city); // context me bhi store karo
     }
   };
 

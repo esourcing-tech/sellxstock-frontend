@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { MoreVertical, Trash2, Pencil } from "lucide-react";
+import axios from "axios";
 
 interface Props {
   productId: string;
@@ -27,12 +28,11 @@ const EditDeleteActions = ({ productId, onEdit, onSuccess }: Props) => {
   const handleDelete = async () => {
     if (!confirm("Are you sure you want to delete this product?")) return;
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`,
-        { method: "DELETE" }
+      const res = await axios.delete(
+        `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`
       );
 
-      if (!res.ok) throw new Error("Failed to delete product");
+      if (res.status !== 200) throw new Error("Failed to delete product");
 
       if (onSuccess) {
         onSuccess(); // parent list ko refresh karne do

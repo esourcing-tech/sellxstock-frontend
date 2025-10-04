@@ -41,23 +41,30 @@ const ProductCard = () => {
 
   async function fetchProducts() {
     setLoading(true);
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/products?q=${query}&page=${page}&limit=10`,
-        { cache: "no-store" }
-      );
-      if (!res.ok) throw new Error("Failed to fetch products");
 
-      const data: ApiResponse = await res.json();
-      setProducts(data.items);
-      setTotalPages(data.pages);
-    } catch (err) {
-      console.error(err);
-      setProducts([]);
-      setTotalPages(1);
-    } finally {
-      setLoading(false);
-    }
+try {
+  const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
+    params: {
+      q: query,
+      page: page,
+      limit: 10,
+    },
+    headers: {
+      "Cache-Control": "no-store", // optional: cache prevent karne ke liye
+    },
+  });
+
+  const data: ApiResponse = res.data; // axios automatically parses JSON
+  setProducts(data.items);
+  setTotalPages(data.pages);
+} catch (err) {
+  console.error(err);
+  setProducts([]);
+  setTotalPages(1);
+} finally {
+  setLoading(false);
+}
+
   }
 
   useEffect(() => {

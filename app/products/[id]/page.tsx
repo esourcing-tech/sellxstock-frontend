@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 // import { apiGet } from "../../../lib/api";
-import EnquireForm from "@/app/components/EnquireForm"
+import EnquireForm from "@/app/components/EnquireForm";
 import EditDeleteActions from "@/app/components/EditDeleteActions";
-
+import axios from "axios";
 
 interface Product {
   id: string;
@@ -34,17 +34,23 @@ export default function ProductDetailPage() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        // const data = await apiGet<Product>(`/products/${id}`);
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${id}`, { cache: "no-store" });
-        const data = await res.json();
+        const res = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`,
+          {
+            headers: {
+              "Cache-Control": "no-store", // optional: cache prevent karne ke liye
+            },
+          }
+        );
 
-        setProduct(data);
+        setProduct(res.data); // axios automatically parses JSON
       } catch (err) {
         console.error(err);
       } finally {
         setLoading(false);
       }
     };
+
     if (id) fetchProduct();
   }, [id]);
 
@@ -56,8 +62,8 @@ export default function ProductDetailPage() {
   return (
     <div className="bg-gray-100 min-h-screen py-6 sm:py-10 px-3 sm:px-6">
       <div className="absolute  right-4">
-      <EditDeleteActions productId={id as string} />
-    </div>
+        <EditDeleteActions productId={id as string} />
+      </div>
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
         {/* Left: Image */}
         <div className="flex  items-center justify-center">
@@ -93,7 +99,7 @@ export default function ProductDetailPage() {
                   <th className="text-left px-3 sm:px-4 py-2">Details</th>
                 </tr>
               </thead>
-                <tbody className="text-gray-700">
+              <tbody className="text-gray-700">
                 <tr className="hover:bg-gray-50">
                   <td className="border px-3 sm:px-4 py-2">Category</td>
                   <td className="border px-3 sm:px-4 py-2">
@@ -115,7 +121,7 @@ export default function ProductDetailPage() {
                 <tr className="hover:bg-gray-50">
                   <td className="border px-3 sm:px-4 py-2">Price</td>
                   <td className="border px-3 sm:px-4 py-2">
-                    {product.price || " "} 
+                    {product.price || " "}
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50">
@@ -169,7 +175,7 @@ export default function ProductDetailPage() {
           </div> */}
         </div>
       </div>
-      {/* Enquiry Form */}   
+      {/* Enquiry Form */}
       <div className="max-w-6xl mx-auto mt-6 sm:mt-10">
         <EnquireForm productId={id as string} />
       </div>

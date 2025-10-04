@@ -9,27 +9,44 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-800 text-gray-200 py-12">
-      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+    <footer className="bg-gradient-to-b from-gray-900 to-gray-800 text-gray-200 py-10 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-0 left-1/4 w-32 h-32 bg-blue-500 rounded-full blur-xl"></div>
+        <div className="absolute bottom-0 right-1/4 w-40 h-40 bg-indigo-500 rounded-full blur-xl"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 relative z-10">
         {/* Quick Links */}
-        <div>
-          <h3 className="font-bold text-xl mb-4">Quick Links</h3>
-          <ul className="text-gray-400 text-sm space-y-2">
+        <div className="space-y-5">
+          <h3 className="font-bold text-2xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            Quick Links
+          </h3>
+          <ul className="text-gray-400 text-base space-y-3">
             <li>
-              <Link href="/" className="hover:text-white transition-colors">
+              <Link 
+                href="/" 
+                className="hover:text-white transition-all duration-300 flex items-center group"
+              >
+                <span className="w-2 h-2 bg-blue-500 rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
                 Home
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-white transition-colors">
+              <Link 
+                href="/about" 
+                className="hover:text-white transition-all duration-300 flex items-center group"
+              >
+                <span className="w-2 h-2 bg-blue-500 rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
                 About
               </Link>
             </li>
             <li>
               <Link
                 href="/contact"
-                className="hover:text-white transition-colors"
+                className="hover:text-white transition-all duration-300 flex items-center group"
               >
+                <span className="w-2 h-2 bg-blue-500 rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
                 Contact
               </Link>
             </li>
@@ -37,58 +54,69 @@ const Footer = () => {
         </div>
 
         {/* Contact */}
-        <div>
-          <h3 className="font-bold text-xl mb-4">Contact</h3>
-          <p className="text-gray-400 text-sm font-semibold">Head Office:</p>
-          <p className="text-gray-400 text-sm">
-            S-33/S-46, 2nd Floor,
-            <br />
-            Fantasia Business Park Premises,
-            <br />
-            Plot no. 47, Sec-30A,
-            <br />
-            Vashi, Navi Mumbai – 400 703, Maharashtra, India
-          </p>
-          <p className="text-gray-400 text-sm mt-2">Phone: 7021980864</p>
-          <p className="text-gray-400 text-sm">Email: stocksell2025@gmail.com</p>
+        <div className="space-y-5">
+          <h3 className="font-bold text-2xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            Contact
+          </h3>
+          <div className="text-gray-400 text-base space-y-1">
+            <p className="font-semibold text-gray-300">Head Office:</p>
+            <p className="leading-relaxed">
+              S-33/S-46, 2nd Floor,
+              <br />
+              Fantasia Business Park Premises,
+              <br />
+              Plot no. 47, Sec-30A,
+              <br />
+              Vashi, Navi Mumbai – 400 703, Maharashtra, India
+            </p>
+            <div className="space-y-1">
+              <p className="text-gray-300">
+                <span className="font-semibold">Phone:</span> 7021980864
+              </p>
+              <p className="text-gray-300">
+                <span className="font-semibold">Email:</span> stocksell2025@gmail.com
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* About & Social */}
-        <div>
-          <h3 className="font-bold text-xl mb-4">Excess Materials</h3>
-          <p className="text-gray-400 text-sm">
+        <div className="space-y-5">
+          <h3 className="font-bold text-2xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            Excess Materials
+          </h3>
+          <p className="text-gray-400 text-base leading-relaxed">
             A secure platform for buyers to browse and purchase mechanical,
             electrical, and plumbing excess materials.
           </p>
-          <div className="flex space-x-3 mt-4">
+          <div className="flex space-x-4 pt-2">
             <a
               href="#"
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-700 hover:bg-blue-600 transition-colors"
+              className="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-700 hover:bg-blue-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
             >
-              <FaFacebookF />
+              <FaFacebookF className="group-hover:scale-110 transition-transform" />
             </a>
             <a
               href="#"
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-700 hover:bg-pink-500 transition-colors"
+              className="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-700 hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
             >
-              <FaInstagram />
+              <FaInstagram className="group-hover:scale-110 transition-transform" />
             </a>
             <a
               href="#"
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-700 hover:bg-blue-700 transition-colors"
+              className="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-700 hover:bg-blue-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
             >
-              <FaLinkedinIn />
+              <FaLinkedinIn className="group-hover:scale-110 transition-transform" />
             </a>
             <a
               href="#"
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-700 hover:bg-blue-400 transition-colors"
+              className="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-700 hover:bg-blue-400 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
             >
-              <FaTwitter />
+              <FaTwitter className="group-hover:scale-110 transition-transform" />
             </a>
           </div>
         </div>
       </div>
-
     </footer>
   );
 };

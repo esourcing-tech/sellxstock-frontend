@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Loading from "@/app/components/Loading/loading";
 import { Minus } from "lucide-react";
+import axios from "axios";
 
 interface Product {
   id: string;
@@ -44,9 +45,9 @@ const SubCategoryPage = () => {
         // const res = await apiGet<Product[]>(
         //   `/products/category/${category}/${subCategoryName}`
         // );
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/category/${category}/${subCategoryName}`, { cache: "no-store" }).then(r => r.json());
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products/category/${category}/${subCategoryName}`, { headers: { "Cache-Control": "no-store" } });
 
-        setProducts(res);
+        setProducts(res.data);
       } catch (err) {
         console.error("Error fetching products:", err);
         setProducts([]);

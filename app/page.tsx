@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import ProductList from "./components/ProductList";
 import { useSearch } from "./components/context/SearchContext";
 import { Product } from "./components/product"; 
+import axios from "axios";
 
 interface ApiResponse {
   items: Product[];
@@ -31,12 +32,12 @@ const Page = () => {
       
       
 
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await axios.get(url, { headers: { "Cache-Control": "no-store" } });
       console.log("Response:", res);
       console.log("Fetching products from:", url);
-      if (!res.ok) throw new Error("Failed to fetch products");
+      if (res.status !== 200) throw new Error("Failed to fetch products");
 
-      const data: ApiResponse = await res.json();
+      const data: ApiResponse = res.data;
       console.log('Fetched data:', data);
       setProducts(data.items);
       setTotalPages(data.pages);

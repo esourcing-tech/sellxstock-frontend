@@ -265,119 +265,131 @@ const Navbar = () => {
                 </Link>
               </div>
 
-             {/* Location Input - Desktop */}
-<div className="hidden lg:block relative w-64">
-  <StandaloneSearchBox
-    onLoad={(ref) => (searchBoxRef.current = ref)}
-    onPlacesChanged={handlePlacesChanged}
-  >
-    <div className="relative">
-      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-      <input
-        type="text"
-        placeholder="Enter location..."
-        value={location}
-        onChange={(e) => handleInputChangeLocation(e.target.value)}
-        onFocus={() => setIsLocationFocused(true)}
-        onBlur={() => setTimeout(() => setIsLocationFocused(false), 200)}
-        className="w-[80%] border border-gray-300 rounded-xl pl-10 pr-4 py-3 text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400"
-      />
-
-      <AnimatePresence>
-        {isLocationFocused && locationSuggestions.length > 0 && (
-          <motion.ul
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="absolute z-50 top-full left-0 w-full bg-white border border-gray-200 rounded-xl shadow-lg mt-2 max-h-60 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
-          >
-            <div className="[&::-webkit-scrollbar]:hidden">
-              {locationSuggestions.map((loc) => (
-                <motion.li
-                  key={loc.id}
-                  whileHover={{
-                    scale: 1.02,
-                    backgroundColor: "#f8fafc",
-                  }}
-                  className="px-4 py-3 text-gray-600 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200"
-                  onClick={() => {
-                    setLocation(loc.name);
-                    setGlobalLocation(loc.name);
-                    setLocationSuggestions([]);
-                  }}
+              {/* Location Input - Desktop */}
+              <div className="hidden lg:block relative w-64">
+                <StandaloneSearchBox
+                  onLoad={(ref) => (searchBoxRef.current = ref)}
+                  onPlacesChanged={handlePlacesChanged}
                 >
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-blue-500" />
-                    {loc.name}
-                  </div>
-                </motion.li>
-              ))}
-            </div>
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </div>
-  </StandaloneSearchBox>
-</div>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                    <input
+                      type="text"
+                      placeholder="Enter location..."
+                      value={location}
+                      onChange={(e) =>
+                        handleInputChangeLocation(e.target.value)
+                      }
+                      onFocus={() => setIsLocationFocused(true)}
+                      onBlur={() =>
+                        setTimeout(() => setIsLocationFocused(false), 200)
+                      }
+                      className="w-[80%] border border-gray-300 rounded-xl pl-10 pr-4 py-3 text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400"
+                    />
 
-{/* Middle: Search Bar */}
-<div className="hidden lg:flex items-center justify-center flex-1 max-w-2xl mx-8">
-  <div className="relative w-full max-w-xl">
-    <form onSubmit={handleSubmit} className="relative">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-      <input
-        type="text"
-        placeholder="Search for products..."
-        value={input}
-        onChange={(e) => handleInputChange(e.target.value)}
-        onFocus={() => setIsSearchFocused(true)}
-        onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
-        className="w-lg border border-gray-300 rounded-xl pl-12 pr-4 py-3 text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400 shadow-sm"
-      />
+                    <AnimatePresence>
+                      {isLocationFocused && locationSuggestions.length > 0 && (
+                        <motion.ul
+                          initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                          transition={{ duration: 0.2 }}
+                          className="absolute z-50 top-full left-0 w-full bg-white border border-gray-200 rounded-xl shadow-lg mt-2 max-h-60 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
+                        >
+                          <div className="[&::-webkit-scrollbar]:hidden">
+                            {locationSuggestions.map((loc) => (
+                              <motion.li
+                                key={loc.id}
+                                whileHover={{
+                                  scale: 1.02,
+                                  backgroundColor: "#f8fafc",
+                                }}
+                                className="px-4 py-3 text-gray-600 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200"
+                                onClick={() => {
+                                  setLocation(loc.name);
+                                  setGlobalLocation(loc.name);
+                                  setLocationSuggestions([]);
+                                }}
+                              >
+                                <div className="flex items-center gap-2">
+                                  <MapPin className="w-4 h-4 text-blue-500" />
+                                  {loc.name}
+                                </div>
+                              </motion.li>
+                            ))}
+                          </div>
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </StandaloneSearchBox>
+              </div>
 
-      <AnimatePresence>
-        {isSearchFocused && filteredProducts.length > 0 && (
-          <motion.ul
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="absolute z-50 top-full left-0 w-full bg-white border border-gray-200 rounded-xl shadow-xl mt-2 max-h-60 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
-          >
-            <div className="[&::-webkit-scrollbar]:hidden">
-              {filteredProducts.map((p, index) => (
-                <motion.li
-                  key={p.productId}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{
-                    scale: 1.02,
-                    backgroundColor: "#f0f9ff",
-                  }}
-                  className="px-4 py-3 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200 group"
-                  onClick={() => handleSuggestionClick(p.name)}
-                >
-                  <div className="font-medium text-gray-800 group-hover:text-blue-600 transition-colors">
-                    {p.name}
-                  </div>
-                  <div className="text-sm text-gray-500 capitalize mt-1">
-                    {p.category} • {p.subCategory}
-                  </div>
-                </motion.li>
-              ))}
+              {/* Middle: Search Bar */}
+              <div className="hidden lg:flex items-center justify-center flex-1 max-w-2xl mx-8">
+                <div className="relative w-full max-w-xl">
+                  <form onSubmit={handleSubmit} className="relative">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                    <input
+                      type="text"
+                      placeholder="Search for products..."
+                      value={input}
+                      onChange={(e) => handleInputChange(e.target.value)}
+                      onFocus={() => setIsSearchFocused(true)}
+                      onBlur={() =>
+                        setTimeout(() => setIsSearchFocused(false), 200)
+                      }
+                      className="w-lg border border-gray-300 rounded-xl pl-12 pr-4 py-3 text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400 shadow-sm"
+                    />
+
+                    <AnimatePresence>
+                      {isSearchFocused && filteredProducts.length > 0 && (
+                        <motion.ul
+                          initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                          transition={{ duration: 0.2 }}
+                          className="absolute z-50 top-full left-0 w-full bg-white border border-gray-200 rounded-xl shadow-xl mt-2 max-h-60 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
+                        >
+                          <div className="[&::-webkit-scrollbar]:hidden">
+                            {filteredProducts.map((p, index) => (
+                              <motion.li
+                                key={p.productId}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: index * 0.05 }}
+                                whileHover={{
+                                  scale: 1.02,
+                                  backgroundColor: "#f0f9ff",
+                                }}
+                                className="px-4 py-3 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200 group"
+                                onClick={() => handleSuggestionClick(p.name)}
+                              >
+                                <div className="font-medium text-gray-800 group-hover:text-blue-600 transition-colors">
+                                  {p.name}
+                                </div>
+                                <div className="text-sm text-gray-500 capitalize mt-1">
+                                  {p.category} • {p.subCategory}
+                                </div>
+                              </motion.li>
+                            ))}
+                          </div>
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </form>
+                </div>
+              </div>
             </div>
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </form>
-  </div>
-</div>
-</div>
 
             {/* Right Side: Navigation Menu */}
             <div className="hidden lg:flex items-center justify-end gap-6 flex-1">
+              <Link
+                  href="/"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium "
+                >
+                  Home
+              </Link>
               {/* Products Dropdown */}
               <motion.div
                 className="relative group"
@@ -492,127 +504,137 @@ const Navbar = () => {
             </motion.button>
           </div>
 
-       {/* Mobile Search & Location Bar - Enhanced */}
-<div className="lg:hidden px-4 pb-3">
-  <motion.div
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    className="flex flex-row gap-3 items-stretch"
-  >
-    {/* Search Input with Independent Suggestions */}
-    <div className="relative flex-1">
-      <div className="bg-white rounded-xl border border-gray-300 shadow-sm">
-        <form onSubmit={handleSubmit}>
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-500 w-4 h-4" />
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={input}
-              onChange={(e) => handleInputChange(e.target.value)}
-              onFocus={() => {
-                setIsSearchFocused(true);
-                setIsLocationFocused(false);
-              }}
-              onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
-              className="w-full bg-transparent pl-10 pr-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none text-sm rounded-xl"
-            />
-          </div>
-        </form>
-
-        {/* Product Search Suggestions */}
-        <AnimatePresence>
-          {isSearchFocused && filteredProducts.length > 0 && (
+          {/* Mobile Search & Location Bar - Enhanced */}
+          <div className="lg:hidden px-4 pb-3">
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-row gap-3 items-stretch"
             >
-              {filteredProducts.slice(0, 3).map((product, index) => (
-                <motion.div
-                  key={product.productId}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="px-4 py-3 border-b border-gray-100 last:border-b-0 hover:bg-blue-50 cursor-pointer"
-                  onClick={() => handleSuggestionClick(product.name)}
-                >
-                  <div className="font-medium text-sm text-gray-800">{product.name}</div>
-                  <div className="text-xs text-gray-500 capitalize mt-1">
-                    {product.category} • {product.subCategory}
-                  </div>
-                </motion.div>
-              ))}
+              {/* Search Input with Independent Suggestions */}
+              <div className="relative flex-1">
+                <div className="bg-white rounded-xl border border-gray-300 shadow-sm">
+                  <form onSubmit={handleSubmit}>
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-500 w-4 h-4" />
+                      <input
+                        type="text"
+                        placeholder="Search products..."
+                        value={input}
+                        onChange={(e) => handleInputChange(e.target.value)}
+                        onFocus={() => {
+                          setIsSearchFocused(true);
+                          setIsLocationFocused(false);
+                        }}
+                        onBlur={() =>
+                          setTimeout(() => setIsSearchFocused(false), 200)
+                        }
+                        className="w-full bg-transparent pl-10 pr-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none text-sm rounded-xl"
+                      />
+                    </div>
+                  </form>
+
+                  {/* Product Search Suggestions */}
+                  <AnimatePresence>
+                    {isSearchFocused && filteredProducts.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden"
+                      >
+                        {filteredProducts.slice(0, 3).map((product, index) => (
+                          <motion.div
+                            key={product.productId}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="px-4 py-3 border-b border-gray-100 last:border-b-0 hover:bg-blue-50 cursor-pointer"
+                            onClick={() => handleSuggestionClick(product.name)}
+                          >
+                            <div className="font-medium text-sm text-gray-800">
+                              {product.name}
+                            </div>
+                            <div className="text-xs text-gray-500 capitalize mt-1">
+                              {product.category} • {product.subCategory}
+                            </div>
+                          </motion.div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              {/* Location Input with Independent Suggestions */}
+              <div className="relative w-28">
+                <div className="bg-white rounded-xl border border-gray-300 shadow-sm">
+                  <StandaloneSearchBox
+                    onLoad={(ref) => (searchBoxRef.current = ref)}
+                    onPlacesChanged={handlePlacesChanged}
+                  >
+                    <div className="relative">
+                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-500 w-4 h-4" />
+                      <input
+                        type="text"
+                        placeholder="Location"
+                        value={location}
+                        onChange={(e) =>
+                          handleInputChangeLocation(e.target.value)
+                        }
+                        onFocus={() => {
+                          setIsLocationFocused(true);
+                          setIsSearchFocused(false);
+                        }}
+                        onBlur={() =>
+                          setTimeout(() => setIsLocationFocused(false), 200)
+                        }
+                        className="w-full bg-transparent pl-10 pr-3 py-3 text-gray-800 placeholder-gray-500 focus:outline-none text-sm rounded-xl"
+                      />
+                    </div>
+                  </StandaloneSearchBox>
+
+                  {/* Location Suggestions */}
+                  <AnimatePresence>
+                    {isLocationFocused && locationSuggestions.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        className="absolute top-full left-1/2 -translate-x-1/2 mt-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 overflow-hidden w-[280px]"
+                      >
+                        <div className="p-2">
+                          {locationSuggestions
+                            .slice(0, 4)
+                            .map((locationItem, index) => (
+                              <motion.div
+                                key={locationItem.id}
+                                initial={{ opacity: 0, y: 5 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: index * 0.05 }}
+                                className="px-2 py-1 rounded-lg hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors duration-200"
+                                onClick={() => {
+                                  setLocation(locationItem.name);
+                                  setGlobalLocation(locationItem.name);
+                                  setLocationSuggestions([]);
+                                }}
+                              >
+                                <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                  <MapPin className="w-4 h-4 text-blue-600" />
+                                </div>
+                                <span className="text-sm font-medium text-gray-800 flex-1">
+                                  {locationItem.name}
+                                </span>
+                              </motion.div>
+                            ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
-
-    {/* Location Input with Independent Suggestions */}
-    <div className="relative w-28">
-      <div className="bg-white rounded-xl border border-gray-300 shadow-sm">
-        <StandaloneSearchBox
-          onLoad={(ref) => (searchBoxRef.current = ref)}
-          onPlacesChanged={handlePlacesChanged}
-        >
-          <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-500 w-4 h-4" />
-            <input
-              type="text"
-              placeholder="Location"
-              value={location}
-              onChange={(e) => handleInputChangeLocation(e.target.value)}
-              onFocus={() => {
-                setIsLocationFocused(true);
-                setIsSearchFocused(false);
-              }}
-              onBlur={() => setTimeout(() => setIsLocationFocused(false), 200)}
-              className="w-full bg-transparent pl-10 pr-3 py-3 text-gray-800 placeholder-gray-500 focus:outline-none text-sm rounded-xl"
-            />
           </div>
-        </StandaloneSearchBox>
-
-        {/* Location Suggestions */}
-        <AnimatePresence>
-  {isLocationFocused && locationSuggestions.length > 0 && (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 overflow-hidden w-[280px]"
-    >
-      <div className="p-2">
-        {locationSuggestions.slice(0, 4).map((locationItem, index) => (
-          <motion.div
-            key={locationItem.id}
-            initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05 }}
-            className="px-2 py-1 rounded-lg hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors duration-200"
-            onClick={() => {
-              setLocation(locationItem.name);
-              setGlobalLocation(locationItem.name);
-              setLocationSuggestions([]);
-            }}
-          >
-            <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
-              <MapPin className="w-4 h-4 text-blue-600" />
-            </div>
-            <span className="text-sm font-medium text-gray-800 flex-1">
-              {locationItem.name}
-            </span>
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
-  )}
-</AnimatePresence>
-      </div>
-    </div>
-  </motion.div>
-</div>
 
           {/* Mobile Menu */}
           <AnimatePresence>
@@ -696,7 +718,7 @@ const Navbar = () => {
                                     </Link>
                                   </motion.div>
                                 )
-                              )}
+                            )}
                             </motion.div>
                           )}
                         </AnimatePresence>

@@ -42,27 +42,27 @@ interface Category {
 
 const categories: Category[] = [
   {
-    name: "Steel",
+    name: "steel",
     subcategories: [
       { name: "Mild Steel", href: "/products/category/steel/Mild-Steel" },
       {
-        name: "Stainless Steel",
+        name: "stainless Steel",
         href: "/products/category/steel/Stainless-Steel",
       },
-      { name: "Carbon Steel", href: "/products/category/steel/Carbon-Steel" },
-      { name: "Alloy Steel", href: "/products/category/steel/Alloy-Steel" },
-      { name: "Steel Rods", href: "/products/category/steel/Steel-Rods" },
-      { name: "Steel Sheets", href: "/products/category/steel/Steel-Sheets" },
-      { name: "Steel Coils", href: "/products/category/steel/Steel-Coils" },
-      { name: "Steel Beams", href: "/products/category/steel/Steel-Beams" },
+      { name: "carbon Steel", href: "/products/category/steel/Carbon-Steel" },
+      { name: "alloy Steel", href: "/products/category/steel/Alloy-Steel" },
+      { name: "steel Rods", href: "/products/category/steel/Steel-Rods" },
+      { name: "steel Sheets", href: "/products/category/steel/Steel-Sheets" },
+      { name: "steel Coils", href: "/products/category/steel/Steel-Coils" },
+      { name: "steel Beams", href: "/products/category/steel/Steel-Beams" },
       {
-        name: "Steel Channels",
+        name: "steel Channels",
         href: "/products/category/steel/Steel-Channels",
       },
     ],
   },
   {
-    name: "Cement",
+    name: "cement",
     subcategories: [
       { name: "OPC Cement", href: "/products/category/cement/OPC-Cement" },
       { name: "PPC Cement", href: "/products/category/cement/PPC-Cement" },
@@ -75,7 +75,7 @@ const categories: Category[] = [
     ],
   },
   {
-    name: "Electrical",
+    name: "electrical",
     subcategories: [
       { name: "Wires", href: "/products/category/electrical/Wires" },
       { name: "Cables", href: "/products/category/electrical/Cables" },
@@ -93,7 +93,7 @@ const categories: Category[] = [
     ],
   },
   {
-    name: "Pipes",
+    name: "pipes",
     subcategories: [
       { name: "MS Pipes", href: "/products/category/pipes/MS-Pipes" },
       { name: "SS Pipes", href: "/products/category/pipes/SS-Pipes" },

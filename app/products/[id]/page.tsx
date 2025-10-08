@@ -32,18 +32,19 @@ export default function ProductDetailPage() {
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
-    const fetchProduct = async () => {
+    const fetchProduct = async (page = 1, limit = 10) => {
       try {
-        const res = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`,
-          {
-            headers: {
-              "Cache-Control": "no-store", // optional: cache prevent karne ke liye
-            },
-          }
-        );
-
-        setProduct(res.data); // axios automatically parses JSON
+        const url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=${limit}`;
+        const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        // Remove Cache-Control if causing CORS issues
+      },
+      // credentials: "include" // use only if your backend needs cookies/auth
+    });
+        const data = await response.json();
+        setProduct(data); // axios automatically parses JSON
       } catch (err) {
         console.error(err);
       } finally {

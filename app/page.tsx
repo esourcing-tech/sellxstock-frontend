@@ -2,15 +2,14 @@
 import { useEffect, useState } from "react";
 import ProductList from "./components/ProductList";
 import { useSearch } from "./components/context/SearchContext";
-import { Product } from "./components/product"; 
-import axios from "axios";
+import { Product } from "./components/product";
 
 interface ApiResponse {
   items: Product[];
-  total: number;      // total number of products
-  page: number;       // current page
-  limit: number;      // items per page
-  pages: number;      // total number of pages
+  total: number;
+  page: number;
+  limit: number;
+  pages: number;
 }
 
 const Page = () => {
@@ -19,28 +18,35 @@ const Page = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const { searchQuery, location } = useSearch();
-  const [coords, setCoords] = useState<{ lat: number; lng: number }>({ lat: 0, lng: 0 });
 
   const fetchProducts = async () => {
     setLoading(true);
     const limit = 10;
+
     try {
-      // Backend URL
-      let url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=${limit}`;
-      if (searchQuery) url += `&q=${encodeURIComponent(searchQuery)}`;
-      if (location) url += `&location=${encodeURIComponent(location)}`;
-      
-      
+      // ✅ Ensure correct API base URL
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://13.219.22.20:5000/api";
+      console.log("Base URL:", baseUrl);
+      const url = `${baseUrl}/products?page=${page}&limit=${limit}${
+        searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ""
+      }${location ? `&location=${encodeURIComponent(location)}` : ""}`;
 
-      const res = await axios.get(url, { headers: { "Cache-Control": "no-store" } });
-      console.log("Response:", res);
-      console.log("Fetching products from:", url);
-      if (res.status !== 200) throw new Error("Failed to fetch products");
+      console.log("Fetching from:", url);
 
-      const data: ApiResponse = res.data;
-      console.log('Fetched data:', data);
-      setProducts(data.items);
-      setTotalPages(data.pages);
+      // ✅ Use fetch safely with headers
+      const res = await fetch(url, {
+        method: "GET",
+        headers: { "Cache-Control": "no-store" },
+      });
+
+      if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+
+      const data: ApiResponse = await res.json();
+      console.log("Fetched data:", data);
+
+      // ✅ Make sure data.items exists
+      setProducts(data.items || []);
+      setTotalPages(data.pages || 1);
     } catch (err) {
       console.error("Fetch error:", err);
       setProducts([]);
@@ -50,24 +56,27 @@ const Page = () => {
     }
   };
 
-  useEffect(() => {
-    setCoords({ lat: 0, lng: 0 });
-    setPage(1);
-  }, [searchQuery,location]);
-
+  // Fetch products when filters change
   useEffect(() => {
     fetchProducts();
-  }, [page, searchQuery, location, coords]);
+  }, [page, searchQuery, location]);
+
+  // Debug render to confirm data
+  if (loading) return <div className="p-4 text-gray-500">Loading...</div>;
 
   return (
     <div className="p-4 bg-gray-100 min-h-screen">
-      <ProductList
-        products={products}
-        loading={loading}
-        page={page}
-        totalPages={totalPages}
-        setPage={setPage}
-      />
+      {products.length > 0 ? (
+        <ProductList
+          products={products}
+          loading={loading}
+          page={page}
+          totalPages={totalPages}
+          setPage={setPage}
+        />
+      ) : (
+        <div className="text-center text-gray-500">No products found</div>
+      )}
     </div>
   );
 };

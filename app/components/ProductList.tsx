@@ -3,9 +3,9 @@ import { Dispatch, SetStateAction } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Loading from "./Loading/loading";
-import { Product } from "@/app/components/product"; 
+import { Product } from "@/app/components/product";
 
-interface ProductsPageProps {
+interface ProductListProps {
   products: Product[];
   loading: boolean;
   page: number;
@@ -13,12 +13,12 @@ interface ProductsPageProps {
   setPage: Dispatch<SetStateAction<number>>;
 }
 
-const ProductsPage = ({ products, loading, page, totalPages, setPage }: ProductsPageProps) => {
+const ProductList = ({ products, loading, page, totalPages, setPage }: ProductListProps) => {
+  if (loading) return <Loading />;
+
   return (
     <main className="p-4 sm:p-6 min-h-screen bg-gray-50">
-      {loading ? (
-        <Loading />
-      ) : products.length === 0 ? (
+      {products.length === 0 ? (
         <p className="text-center text-gray-600">No products found</p>
       ) : (
         <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-6">
@@ -32,7 +32,7 @@ const ProductsPage = ({ products, loading, page, totalPages, setPage }: Products
                 <div className="relative w-full h-40 sm:h-48 md:h-56">
                   <Image
                     src={product.imageUrl}
-                    alt={product.name}
+                    alt={product.name || "Product image"}
                     fill
                     className="object-contain"
                   />
@@ -49,8 +49,10 @@ const ProductsPage = ({ products, loading, page, totalPages, setPage }: Products
                 <p className="text-sm text-gray-700 line-clamp-1">
                   {product.category} <span className="text-gray-800">/</span> {product.subCategory}
                 </p>
-                <p className="text-base font-bold">₹{product.price}</p>
-                <p className="text-sm text-gray-700">Location: {product.city}</p>
+                <p className="text-base font-bold">
+                  ₹{product.price?.toLocaleString() || "N/A"}
+                </p>
+                <p className="text-sm text-gray-700">Location: {product.city || "Unknown"}</p>
 
                 <Link
                   href={`/products/${product.id}`}
@@ -88,4 +90,4 @@ const ProductsPage = ({ products, loading, page, totalPages, setPage }: Products
   );
 };
 
-export default ProductsPage;
+export default ProductList;

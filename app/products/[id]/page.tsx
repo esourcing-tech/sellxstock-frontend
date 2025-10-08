@@ -31,32 +31,28 @@ export default function ProductDetailPage() {
   const [loading, setLoading] = useState(true);
   const [qty, setQty] = useState(1);
 
-  useEffect(() => {
-    const fetchProduct = async (page = 1, limit = 10) => {
-      try {
-        const url = `${process.env.NEXT_PUBLIC_API_URL}/products?page=${page}&limit=${limit}`;
-        const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        // Remove Cache-Control if causing CORS issues
-      },
-      // credentials: "include" // use only if your backend needs cookies/auth
-    });
-        const data = await response.json();
-        setProduct(data); // axios automatically parses JSON
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
+ useEffect(() => {
+  const fetchProduct = async () => {
+    try {
+      setLoading(true); // loading start
 
-    if (id) fetchProduct();
-  }, [id]);
+      const url = `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`;
+      const { data } = await axios.get(url);
 
-  if (loading) return <Loading />;
-  if (!product) return <p className="text-center py-10">Product not found</p>;
+      setProduct(data); // Axios automatically parses JSON
+    } catch (err) {
+      console.error("Error fetching product:", err);
+    } finally {
+      setLoading(false); // loading end
+    }
+  };
+
+  if (id) fetchProduct();
+}, [id]);
+
+if (loading) return <Loading />;
+if (!product) return <p className="text-center py-10">Product not found</p>;
+
 
   //  Agar "edit=true" query hai, to sirf EnquireForm show karo
 

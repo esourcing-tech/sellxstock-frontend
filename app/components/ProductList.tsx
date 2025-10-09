@@ -67,25 +67,28 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
       )}
 
       {/* Pagination */}
-      <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mt-6 text-black">
-        <button
-          disabled={page === 1}
-          onClick={() => setPage((p) => p - 1)}
-          className="px-4 py-2 border rounded-lg disabled:opacity-50 cursor-pointer w-full sm:w-auto"
-        >
-          Prev
-        </button>
-        <span className="px-2 py-1 text-sm sm:text-base">
-          Page {page} of {totalPages}
-        </span>
-        <button
-          disabled={page === totalPages}
-          onClick={() => setPage((p) => p + 1)}
-          className="px-4 py-2 border rounded-lg disabled:opacity-50 cursor-pointer w-full sm:w-auto"
-        >
-          Next
-        </button>
-      </div>
+<div className="flex justify-center items-center flex-wrap gap-2 sm:gap-4 mt-6 text-black">
+  <button
+    disabled={page === 1}
+    onClick={() => setPage((p) => p - 1)}
+    className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
+  >
+    Prev
+  </button>
+
+  <span className="px-3 py-1 text-sm sm:text-base font-medium whitespace-nowrap">
+    Page {page} of {totalPages}
+  </span>
+
+  <button
+    disabled={page === totalPages}
+    onClick={() => setPage((p) => p + 1)}
+    className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
+  >
+    Next
+  </button>
+</div>
+
     </main>
   );
 };

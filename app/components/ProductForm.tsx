@@ -35,23 +35,22 @@ const validationSchema = Yup.object({
   address: Yup.string().required("Address is required"),
   latitude: Yup.number().notRequired(),
   longitude: Yup.number().notRequired(),
-image: Yup.mixed()
-  .required("Image is required")
-  .test("fileType", "Only image files are allowed", (value) => {
-    if (!value) return false;
+  image: Yup.mixed()
+    .required("Image is required")
+    .test("fileType", "Only image files are allowed", (value) => {
+      if (!value) return false;
 
-    const file = value as File; //  type narrowing
-    return ["image/jpeg", "image/png", "image/jpg", "image/webp"].includes(file.type);
-  }),
-
-
+      const file = value as File;
+      return ["image/jpeg", "image/png", "image/jpg", "image/webp"].includes(
+        file.type
+      );
+    }),
 });
-
 
 const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
   const [preview, setPreview] = useState<string | null>(null);
   const [message, setMessage] = useState("");
- 
+
   const formik = useFormik({
     initialValues: {
       companyName: "",
@@ -110,10 +109,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           }
         );
 
-        
-
-        if(res.status === 201) {
-          onSuccess(); // Notify parent to refresh product list
+        if (res.status === 201) {
+          onSuccess();
         }
         toast.success("😊Product added successfully!");
         console.log("Product Response:", res.data);
@@ -125,45 +122,6 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
       }
     },
   });
-  
-  //  Product details load karna
-  // useEffect(() => {
-  //   const fetchProduct = async () => {
-  //     try {
-  //       const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`);
-  //       const data = res.data;
-
-  //       formik.setValues({
-  //         companyName: data.companyName || "",
-  //         name: data.name || "",
-  //         category: data.category || "",
-  //         subCategory: data.subCategory || "",
-  //         specification: data.specification || "",
-  //         description: data.description || "",
-  //         quantity: data.quantity || "",
-  //         quantityUnit: data.quantityUnit || "",
-  //         price: data.price || "",
-  //         city: data.city || "",
-  //         address: data.address || "",
-  //         latitude: data.latitude || "",
-  //         longitude: data.longitude || "",
-  //         image: null,
-  //       });
-
-  //       if (data.imageUrl) {
-  //         setPreview(data.imageUrl);
-  //       }
-  //     } catch (err) {
-  //       console.error("Failed to fetch product:", err);
-  //     }
-  //   };
-
-  //   fetchProduct();
-  // }, [productId]);
-
-        
-
-
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-10 font-sans">
@@ -174,25 +132,27 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
         onSubmit={formik.handleSubmit}
         className="w-full max-w-3xl bg-white rounded-2xl shadow-lg p-10 space-y-6"
       >
+        {/* Header - text-gray-900 applied */}
         <h2 className="text-3xl font-bold text-center text-gray-900 mb-6 tracking-wide">
           🛒 Add New Product
         </h2>
 
         {/* Product Info */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Product Name
             </label>
             <div className="relative">
-              <FiPackage className="absolute left-3 top-3 text-gray-500" />
+              <FiPackage className="absolute left-3 top-3 text-gray-900" />
               <input
                 name="name"
                 value={formik.values.name}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 placeholder="Enter product name"
-                className="w-full pl-10 pr-3 py-2 border border-blue-400 rounded-lg text-gray-800"
+                className="w-full pl-10 pr-3 py-2 border border-blue-400 rounded-lg text-gray-900 placeholder-gray-500"
               />
             </div>
             {formik.touched.name && formik.errors.name && (
@@ -201,7 +161,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Company Name
             </label>
             <input
@@ -210,7 +171,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               placeholder="Enter company name"
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             />
             {formik.touched.companyName && formik.errors.companyName && (
               <p className="text-red-500 text-sm">
@@ -221,7 +182,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
 
           {/* Category Field */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2 ">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Category
             </label>
             <select
@@ -229,14 +191,16 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               value={formik.values.category}
               onChange={(e) => {
                 formik.setFieldValue("category", e.target.value);
-                formik.setFieldValue("subCategory", ""); // reset subCategory jab category change ho
+                formik.setFieldValue("subCategory", "");
               }}
               onBlur={formik.handleBlur}
-              className="w-full border border-blue-400 p-2 rounded-lg cursor-pointer"
+              className="w-full border border-blue-400 p-2 rounded-lg cursor-pointer text-gray-900"
             >
-              <option value="">Select Category</option>
+              <option value="" className="text-gray-500">
+                Select Category
+              </option>
               {Object.keys(categoryMap).map((cat) => (
-                <option key={cat} value={cat}>
+                <option key={cat} value={cat} className="text-gray-900">
                   {cat}
                 </option>
               ))}
@@ -248,7 +212,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
 
           {/* SubCategory Field */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Sub Category
             </label>
             <select
@@ -256,13 +221,15 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               value={formik.values.subCategory}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className="w-full border border-blue-400 p-2 rounded-lg cursor-pointer"
-              disabled={!formik.values.category} // jab tak category select na ho tab disable
+              className="w-full border border-blue-400 p-2 rounded-lg cursor-pointer text-gray-900"
+              disabled={!formik.values.category}
             >
-              <option value="">Select Sub Category</option>
+              <option value="" className="text-gray-500">
+                Select Sub Category
+              </option>
               {formik.values.category &&
                 categoryMap[formik.values.category]?.map((sub: string) => (
-                  <option key={sub} value={sub}>
+                  <option key={sub} value={sub} className="text-gray-900">
                     {sub}
                   </option>
                 ))}
@@ -277,7 +244,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
 
         {/* Description */}
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          {/* Label - text-gray-900 applied */}
+          <label className="block text-sm font-semibold text-gray-900 mb-2">
             Description
           </label>
           <textarea
@@ -286,7 +254,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             placeholder="Product Description"
-            className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+            className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             rows={3}
           />
           {formik.touched.description && formik.errors.description && (
@@ -297,7 +265,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
         {/* Quantity, Unit, Price */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Quantity
             </label>
             <input
@@ -307,7 +276,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               placeholder="Quantity"
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             />
             {formik.touched.quantity && formik.errors.quantity && (
               <p className="text-red-500 text-sm">{formik.errors.quantity}</p>
@@ -315,7 +284,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Unit
             </label>
             <select
@@ -323,14 +293,26 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               value={formik.values.quantityUnit}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700 cursor-pointer"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 cursor-pointer"
             >
-              <option value="">Select Unit</option>
-              <option value="kg">kg</option>
-              <option value="pcs">pcs</option>
-              <option value="liters">liters</option>
-              <option value="meters">meters</option>
-              <option value="tons">tons</option>
+              <option value="" className="text-gray-500">
+                Select Unit
+              </option>
+              <option value="kg" className="text-gray-900">
+                kg
+              </option>
+              <option value="pcs" className="text-gray-900">
+                pcs
+              </option>
+              <option value="liters" className="text-gray-900">
+                liters
+              </option>
+              <option value="meters" className="text-gray-900">
+                meters
+              </option>
+              <option value="tons" className="text-gray-900">
+                tons
+              </option>
             </select>
             {formik.touched.quantityUnit && formik.errors.quantityUnit && (
               <p className="text-red-500 text-sm">
@@ -340,7 +322,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Price (₹)
             </label>
             <input
@@ -350,7 +333,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               placeholder="Price"
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             />
             {formik.touched.price && formik.errors.price && (
               <p className="text-red-500 text-sm">{formik.errors.price}</p>
@@ -361,37 +344,38 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
         {/* City, Address */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               City
             </label>
             <input
-    name="city"
-    value={formik.values.city}
-    onChange={(e) => {
-      const cityName = e.target.value;
-      formik.setFieldValue("city", cityName);
+              name="city"
+              value={formik.values.city}
+              onChange={(e) => {
+                const cityName = e.target.value;
+                formik.setFieldValue("city", cityName);
 
-      // Maharashtra city list se find karo
-      const cityData = locationDataIndiaCity.find(
-        (c: City) => c.name.toLowerCase() === cityName.toLowerCase()
-      );
+                const cityData = locationDataIndiaCity.find(
+                  (c: City) => c.name.toLowerCase() === cityName.toLowerCase()
+                );
 
-      if (cityData) {
-        formik.setFieldValue("latitude", cityData.lat);
-        formik.setFieldValue("longitude", cityData.lng);
-      }
-    }}
-    onBlur={formik.handleBlur}
-    placeholder="City"
-    className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
-  />
+                if (cityData) {
+                  formik.setFieldValue("latitude", cityData.lat);
+                  formik.setFieldValue("longitude", cityData.lng);
+                }
+              }}
+              onBlur={formik.handleBlur}
+              placeholder="City"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
+            />
             {formik.touched.city && formik.errors.city && (
               <p className="text-red-500 text-sm">{formik.errors.city}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Address
             </label>
             <input
@@ -400,7 +384,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               placeholder="Full Address"
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             />
             {formik.touched.address && formik.errors.address && (
               <p className="text-red-500 text-sm">{formik.errors.address}</p>
@@ -411,7 +395,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
         {/* Latitude & Longitude */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Latitude
             </label>
             <input
@@ -421,7 +406,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               placeholder="Enter latitude"
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             />
             {formik.touched.latitude && formik.errors.latitude && (
               <p className="text-red-500 text-sm">{formik.errors.latitude}</p>
@@ -429,7 +414,8 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            {/* Label - text-gray-900 applied */}
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
               Longitude
             </label>
             <input
@@ -439,7 +425,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               placeholder="Enter longitude"
-              className="w-full border border-blue-400 p-2 rounded-lg text-gray-700"
+              className="w-full border border-blue-400 p-2 rounded-lg text-gray-900 placeholder-gray-500"
             />
             {formik.touched.longitude && formik.errors.longitude && (
               <p className="text-red-500 text-sm">{formik.errors.longitude}</p>
@@ -448,35 +434,47 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
         </div>
 
         {/* Image Upload */}
-        <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+        <div className="w-full max-w-md sm:max-w-lg md:max-w-2xl mx-auto px-3">
+          {/* Label */}
+          <label className="block text-sm sm:text-base font-semibold text-gray-900 mb-2">
             Upload Image
           </label>
-          <div className="flex items-center gap-2">
-            <FiImage className="text-2xl text-gray-600 hover:text-gray-800" />
-            <input
-              type="file"
-              name="image"
-              accept="image/*"
-              onChange={(e) => {
-                const file = e.currentTarget.files?.[0] || null;
-                formik.setFieldValue("image", file);
-                if (file) setPreview(URL.createObjectURL(file));
-              }}
-              className="border border-blue-400 p-2 rounded-lg text-gray-700 cursor-pointer"
-            />
-             {formik.touched.image && formik.errors.image && (
-              <p className="text-red-500 text-sm">{formik.errors.image}</p>
+
+          {/* Input section */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <FiImage className="text-2xl sm:text-3xl text-gray-900" />
+
+              <input
+                type="file"
+                name="image"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.currentTarget.files?.[0] || null;
+                  formik.setFieldValue("image", file);
+                  if (file) setPreview(URL.createObjectURL(file));
+                }}
+                className="border border-blue-400 p-2 sm:p-3 rounded-lg text-gray-900 cursor-pointer w-full sm:w-auto"
+              />
+            </div>
+
+            {/* Error Message */}
+            {formik.touched.image && formik.errors.image && (
+              <p className="text-red-500 text-sm mt-1 sm:mt-0">
+                {formik.errors.image}
+              </p>
             )}
           </div>
+
+          {/* Image Preview */}
           {preview && (
-            <div className="mt-3">
+            <div className="mt-4 flex justify-center sm:justify-start">
               <Image
                 src={preview}
                 alt="Preview"
                 width={150}
                 height={150}
-                className="rounded-lg shadow"
+                className="rounded-lg shadow-md object-cover w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
               />
             </div>
           )}
@@ -486,7 +484,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
         <motion.button
           whileTap={{ scale: 0.95 }}
           type="submit"
-          className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md cursor-pointer"
+          className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md cursor-pointer hover:bg-blue-700 transition-colors"
         >
           Submit
         </motion.button>

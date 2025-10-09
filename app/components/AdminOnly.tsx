@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
+const DEFAULT_ADMINS = [
+  "ishaque9812@gmail.com",
+  "taslim.mulani@uneefy.com",
+  "kiran.pailwan@uneefy.com",
+];
 
-const AdminOnly = ({ children }: { children: React.ReactNode }) => {
+const AdminOnly = ({ children ,allowedAdmins = DEFAULT_ADMINS,}: { children: React.ReactNode ; allowedAdmins?: string[] }) => {
   const [isClient, setIsClient] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -13,12 +18,12 @@ const AdminOnly = ({ children }: { children: React.ReactNode }) => {
     const adminKey = localStorage.getItem("adminKey");
     console.log("Admin Key from localStorage:", adminKey); // Debugging
 
-    if (adminKey === "ishaque9812@gmail.com") {
+    if (adminKey && allowedAdmins.includes(adminKey)) {
       setIsAdmin(true);
     }
     
     setLoading(false);
-  }, []);
+  }, [allowedAdmins]);
 
   // Loading state
   if (!isClient || loading) {
@@ -36,15 +41,13 @@ const AdminOnly = ({ children }: { children: React.ReactNode }) => {
         <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 max-w-md w-full">
           <div className="text-6xl mb-4">🚫</div>
           <h1 className="text-2xl font-bold text-gray-800 mb-3">Access Denied</h1>
-          <p className="text-gray-600 mb-6">
-            You are not authorized to view this page. This section is for administrators only.
-          </p>
+           {/* <p>Found: {localStorage.getItem("adminKey") || "Not found"}</p> */}
           
           {/* Debug Info - Remove in production */}
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-800 mt-4">
             <p className="font-semibold">Debug Info:</p>
-            <p>Expected: ishaque9812@gmail.com</p>
-            <p>Found: {localStorage.getItem("adminKey") || "Not found"}</p>
+            {/* <p>Expected: ishaque9812@gmail.com</p> */}
+            {/* <p>Found: {localStorage.getItem("adminKey") || "Not found"}</p> */}
           </div>
 
           <button

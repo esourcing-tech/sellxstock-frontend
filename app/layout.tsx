@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "SellXStock | Secure B2B Marketplace for Scrap & Excess Industrial Materials",
+  title: "SellXStock | Secure Marketplace for Scrap & Excess Industrial Materials",
   description:
     "Buy and sell verified excess mechanical, electrical & plumbing (MEP) materials securely. Browse listings and send enquiries directly—no login needed for buyers. Seller anonymity ensured, managed by admin team.",
   keywords: [

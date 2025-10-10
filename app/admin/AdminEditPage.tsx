@@ -69,14 +69,13 @@ export default function AdminEditPage() {
       address: Yup.string().required("Address is required"),
     }),
     
-    onSubmit: async (values) => {
+ onSubmit: async (values) => {
   try {
     let imageUrl = null;
     let imageKey = null;
 
-    // Agar user ne naya image select kiya hai
+    // Agar naya image select hua hai to S3 upload karo
     if (values.image instanceof File) {
-      // STEP 1: presigned URL lo
       const uploadRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/upload-url`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -88,7 +87,6 @@ export default function AdminEditPage() {
 
       const { uploadUrl, key, publicUrl } = await uploadRes.json();
 
-      // STEP 2: file ko S3 pe upload karo
       await fetch(uploadUrl, {
         method: "PUT",
         headers: { "Content-Type": values.image.type },
@@ -99,38 +97,37 @@ export default function AdminEditPage() {
       imageKey = key;
     }
 
-    // STEP 3: product update API call
+    // ✅ Always send imageUrl — new or existing
     const payload = {
       ...values,
       quantity: Number(values.quantity) || 0,
       price: Number(values.price) || 0,
       latitude: Number(values.latitude) || 0,
       longitude: Number(values.longitude) || 0,
-      ...(imageUrl && { imageUrl }),
+      imageUrl: imageUrl || preview,
       ...(imageKey && { imageKey }),
     };
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`,
-      {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }
-    );
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
 
     if (!res.ok) throw new Error("Update failed");
 
-    toast.success("😊 Product updated successfully!");
+    toast.success("✅ Product updated successfully!");
+    console.log("Product updated successfully");
     formik.resetForm();
     setPreview(null);
     router.push("/admin");
     router.refresh();
   } catch (err) {
     console.error(err);
-    setMessage("Update failed!");
+    toast.error("❌ Update failed!");
   }
 }
+
 
 
   });
@@ -147,7 +144,7 @@ useEffect(() => {
       );
       if (!res.ok) throw new Error("Failed to fetch product");
       const data = await res.json();
-
+      console.log('Fetched00000000 product data:', data);
       formik.setValues({
         id: data.id || "",
         name: data.name || "",

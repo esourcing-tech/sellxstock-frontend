@@ -14,9 +14,9 @@ const AdminOnly = ({ children ,allowedAdmins = DEFAULT_ADMINS,}: { children: Rea
   useEffect(() => {
     setIsClient(true);
     
-    //  Correct admin key check - screenshot क according
+    //  Correct admin key check - screenshot according
     const adminKey = localStorage.getItem("adminKey");
-    console.log("Admin Key from localStorage:", adminKey); // Debugging
+    // console.log("Admin Key from localStorage:", adminKey); // Debugging
 
     if (adminKey && allowedAdmins.includes(adminKey)) {
       setIsAdmin(true);
@@ -61,7 +61,7 @@ const AdminOnly = ({ children ,allowedAdmins = DEFAULT_ADMINS,}: { children: Rea
     );
   }
 
-  // ✅ Agar admin hai
+  //  Agar admin hai
   return <>{children}</>;
 };
 

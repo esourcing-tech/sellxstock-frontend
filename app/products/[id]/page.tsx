@@ -7,6 +7,8 @@ import Image from "next/image";
 import EnquireForm from "@/app/components/EnquireForm";
 import EditDeleteActions from "@/app/components/EditDeleteActions";
 import axios from "axios";
+import AdminEditIcon from "@/app/components/AdminEditIcon";
+
 
 interface Product {
   id: string;
@@ -58,9 +60,11 @@ if (!product) return <p className="text-center py-10">Product not found</p>;
 
   return (
     <div className="bg-gray-100 min-h-screen py-6 sm:py-10 px-3 sm:px-6">
-      <div className="absolute  right-4">
-        <EditDeleteActions productId={id as string} />
-      </div>
+      <div className="absolute right-4">
+  <AdminEditIcon>
+    <EditDeleteActions productId={id as string} />
+  </AdminEditIcon>
+</div>
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
         {/* Left: Image */}
         <div className="flex  items-center justify-center">

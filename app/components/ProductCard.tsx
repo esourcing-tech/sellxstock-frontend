@@ -20,6 +20,7 @@ interface Product {
   city: string;
   address: string;
   imageUrl: string;
+  slug: string;
 }
 
 interface ApiResponse {
@@ -47,7 +48,7 @@ try {
     params: {
       q: query,
       page: page,
-      limit: 10,
+      limit: 12,
     },
     headers: {
       "Cache-Control": "no-store", // optional: cache prevent karne ke liye
@@ -69,7 +70,7 @@ try {
 
   useEffect(() => {
     fetchProducts();
-  }, [page]);
+  }, [page,]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,11 +164,12 @@ try {
                 {/* Action */}
                 <motion.div whileTap={{ scale: 0.95 }}>
                   <Link
-                    href={`/products/${p.id}`}
-                    className="mt-4 inline-block text-center bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition text-sm sm:text-base"
-                  >
-                    View Details
-                  </Link>
+  href={`/products/${p.slug || p.id}`} // fallback to id if slug missing
+  className="mt-4 inline-block text-center bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition text-sm sm:text-base"
+>
+  View Details
+</Link>
+
                 </motion.div>
               </div>
             </motion.li>

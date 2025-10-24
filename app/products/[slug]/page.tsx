@@ -1,18 +1,20 @@
 "use client";
-import Loading from "@/app/components/Loading/loading";
+
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
-// import { apiGet } from "../../../lib/api";
+import axios from "axios";
+import Loading from "@/app/components/Loading/loading";
 import EnquireForm from "@/app/components/EnquireForm";
 import EditDeleteActions from "@/app/components/EditDeleteActions";
-import axios from "axios";
 import AdminEditIcon from "@/app/components/AdminEditIcon";
-
+import Link from "next/link";
+import { FiTag } from "react-icons/fi";
 
 interface Product {
   id: string;
   name: string;
+  slug: string;
   category: string;
   subCategory: string;
   description?: string;
@@ -27,47 +29,60 @@ interface Product {
   imageUrl?: string;
 }
 
+// Helper: Convert name to URL slug (Mild Steel → mild-steel)
+const nameToSlug = (name: string) => {
+  return name
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^\w\-]+/g, "");
+};
+
 export default function ProductDetailPage() {
-  const { id } = useParams();
+  const { slug } = useParams(); // ✅ must match folder name
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
-  const [qty, setQty] = useState(1);
 
- useEffect(() => {
-  const fetchProduct = async () => {
-    try {
-      setLoading(true); // loading start
+  console.log(slug, "slug");
 
-      const url = `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`;
-      const { data } = await axios.get(url);
+  useEffect(() => {
+    if (!slug) return;
 
-      setProduct(data); // Axios automatically parses JSON
-    } catch (err) {
-      console.error("Error fetching product:", err);
-    } finally {
-      setLoading(false); // loading end
-    }
-  };
+    const fetchProduct = async () => {
+      try {
+        setLoading(true);
+        const url = `${process.env.NEXT_PUBLIC_API_URL}/products/${slug}`;
+        const { data } = await axios.get(url);
+        console.log("eeee", url);
+        setProduct(data);
+      } catch (err) {
+        console.error("Error fetching product by slug:", err);
+        setProduct(null);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  if (id) fetchProduct();
-}, [id]);
+    fetchProduct();
+  }, [slug]);
 
-if (loading) return <Loading />;
-if (!product) return <p className="text-center py-10">Product not found</p>;
+  if (loading) return <Loading />;
+  if (!product)
+    return <p className="text-center py-10 text-gray-700">Product not found</p>;
 
-
-  //  Agar "edit=true" query hai, to sirf EnquireForm show karo
+  // Convert category and subCategory to URL slugs
+  const categorySlug = nameToSlug(product.category);
+  const subCategorySlug = nameToSlug(product.subCategory);
 
   return (
-    <div className="bg-gray-100 min-h-screen py-6 sm:py-10 px-3 sm:px-6">
-      <div className="absolute right-4">
-  <AdminEditIcon>
-    <EditDeleteActions productId={id as string} />
-  </AdminEditIcon>
-</div>
+    <div className="bg-gray-100 min-h-screen py-6 sm:py-10 px-3 sm:px-6 relative">
+      <div className="absolute right-4 top-4">
+        <AdminEditIcon>
+          <EditDeleteActions productId={product.id} />
+        </AdminEditIcon>
+      </div>
+
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-        {/* Left: Image */}
-        <div className="flex  items-center justify-center">
+        <div className="flex items-center justify-center">
           <Image
             src={product.imageUrl || "/placeholder.png"}
             alt={product.name}
@@ -77,21 +92,39 @@ if (!product) return <p className="text-center py-10">Product not found</p>;
           />
         </div>
 
-        {/* Right: Product Info */}
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold mb-3 text-gray-800">
             {product.name}
           </h1>
           <p className="text-lg sm:text-xl mb-2 font-semibold uppercase tracking-wide text-gray-600">
-            {product.category} → {product.subCategory}
+            <Link
+              href={`/products/category/${categorySlug}`}
+              className="text-blue-600 hover:text-blue-800 transition-colors inline-flex items-center gap-1"
+            >
+              <FiTag className="text-sm" />
+              {product.category}
+            </Link>
+            <span className="text-gray-400">→</span>
+            <Link
+              href={`/products/category/${categorySlug}/${subCategorySlug}`}
+              className="text-blue-600 hover:text-blue-800 transition-colors"
+            >
+              {product.subCategory}
+            </Link>
           </p>
 
-          {/* Price */}
-          <p className="text-xl sm:text-2xl font-bold text-green-700 mb-6">
-            ₹{product.price.toLocaleString()} / {product.quantityUnit}
-          </p>
+          <div className="flex items-center justify-between p-4 sm:p-6">
+            <p className="text-xl sm:text-2xl font-bold text-green-700 whitespace-nowrap flex-shrink-0">
+              ₹{product.price.toLocaleString()} / {product.quantityUnit}
+            </p>
+            <EnquireForm
+              productId={product.id}
+              slug={product.slug}
+              showWhatsapp={false}
+              variant="inline"
+            />
+          </div>
 
-          {/* Table Details */}
           <div className="overflow-x-auto">
             <table className="w-full border rounded-lg shadow-sm text-sm sm:text-base">
               <thead>
@@ -114,16 +147,14 @@ if (!product) return <p className="text-center py-10">Product not found</p>;
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="border px-3 sm:px-4 py-2">Quantity Unit</td>
+                  <td className="border px-3 sm:px-4 py-2">Quantity</td>
                   <td className="border px-3 sm:px-4 py-2">
                     {product.quantity} {product.quantityUnit}
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50">
                   <td className="border px-3 sm:px-4 py-2">Price</td>
-                  <td className="border px-3 sm:px-4 py-2">
-                    {product.price || " "}
-                  </td>
+                  <td className="border px-3 sm:px-4 py-2">₹{product.price}</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
                   <td className="border px-3 sm:px-4 py-2">City</td>
@@ -141,7 +172,6 @@ if (!product) return <p className="text-center py-10">Product not found</p>;
             </table>
           </div>
 
-          {/* Add Detailed Description */}
           {product.description && (
             <div className="mt-6 sm:mt-8 bg-gray-50 p-3 sm:p-5 rounded-lg shadow-sm">
               <h2 className="font-bold text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3 text-gray-800">
@@ -152,33 +182,15 @@ if (!product) return <p className="text-center py-10">Product not found</p>;
               </p>
             </div>
           )}
-
-          {/* Price Calculation */}
-          {/* <div className="mt-6 bg-white p-4 rounded-lg shadow-sm border text-center">
-            <p className="text-lg font-semibold text-gray-800">
-              ₹{product.price.toLocaleString()} × {qty} {product.quantityUnit} ={" "}
-              <span className="text-green-700">
-                ₹{(product.price * qty).toLocaleString()}
-              </span>
-            </p>
-          </div> */}
-
-          {/* Add to Cart Button */}
-          {/* <div className="mt-4">
-            <button
-              onClick={() =>
-                alert(`Added ${qty} ${product.quantityUnit} to cart`)
-              }
-              className="w-full md:w-auto px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition cursor-pointer flex items-center justify-center gap-2"
-            >
-              Add to Cart
-            </button>
-          </div> */}
         </div>
       </div>
-      {/* Enquiry Form */}
+
       <div className="max-w-6xl mx-auto mt-6 sm:mt-10">
-        <EnquireForm productId={id as string} />
+        <EnquireForm
+          productId={product.id}
+          slug={product.slug}
+          variant="floating"
+        />
       </div>
     </div>
   );

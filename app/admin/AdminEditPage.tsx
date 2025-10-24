@@ -17,6 +17,7 @@ export interface City {
 }
 interface Product {
   id: string;
+  slug: string;
   name: string;
   companyName?: string;
   category?: string;
@@ -30,6 +31,8 @@ interface Product {
   latitude?: number;
   longitude?: number;
   image?: File | string;
+  imageUrl?: string;
+  imageKey?: string;
 }
 
 export default function AdminEditPage() {
@@ -39,11 +42,13 @@ export default function AdminEditPage() {
 
   const [preview, setPreview] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [productSlug, setProductSlug] = useState<string>("");
 
-  //  Formik setup
+  // Formik setup
   const formik = useFormik<Product>({
     initialValues: {
       id: "",
+      slug: "",
       name: "",
       companyName: "",
       category: "",
@@ -57,6 +62,8 @@ export default function AdminEditPage() {
       latitude: 0,
       longitude: 0,
       image: "",
+      imageUrl: "",
+      imageKey: ""
     },
 
     validationSchema: Yup.object({
@@ -69,116 +76,144 @@ export default function AdminEditPage() {
       address: Yup.string().required("Address is required"),
     }),
     
- onSubmit: async (values) => {
-  try {
-    let imageUrl = null;
-    let imageKey = null;
+    onSubmit: async (values) => {
+      try {
+        let imageUrl = values.imageUrl;
+        let imageKey = values.imageKey;
 
-    // Agar naya image select hua hai to S3 upload karo
-    if (values.image instanceof File) {
-      const uploadRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/upload-url`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          filename: values.image.name,
-          contentType: values.image.type,
-        }),
-      });
+        // If new image is selected, upload to S3
+        if (values.image instanceof File) {
+          const uploadRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/upload-url`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              filename: values.image.name,
+              contentType: values.image.type,
+            }),
+          });
 
-      const { uploadUrl, key, publicUrl } = await uploadRes.json();
+          if (!uploadRes.ok) throw new Error("Image upload failed");
+          
+          const { uploadUrl, key, publicUrl } = await uploadRes.json();
 
-      await fetch(uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": values.image.type },
-        body: values.image,
-      });
+          const uploadResult = await fetch(uploadUrl, {
+            method: "PUT",
+            headers: { "Content-Type": values.image.type },
+            body: values.image,
+          });
 
-      imageUrl = publicUrl;
-      imageKey = key;
+          if (!uploadResult.ok) throw new Error("S3 upload failed");
+
+          imageUrl = publicUrl;
+          imageKey = key;
+        }
+
+        // Prepare payload
+        const payload = {
+          name: values.name,
+          companyName: values.companyName,
+          category: values.category,
+          subCategory: values.subCategory,
+          description: values.description,
+          quantity: Number(values.quantity) || 0,
+          quantityUnit: values.quantityUnit,
+          price: Number(values.price) || 0,
+          city: values.city,
+          address: values.address,
+          latitude: Number(values.latitude) || 0,
+          longitude: Number(values.longitude) || 0,
+          imageUrl: imageUrl,
+          imageKey: imageKey,
+        };
+
+        console.log('Updating product with slug:', productSlug);
+        console.log('Payload:', payload);
+
+        // Use the product slug for the update
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${productSlug}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          const errorData = await res.json();
+          throw new Error(errorData.message || "Update failed");
+        }
+
+        const updatedProduct = await res.json();
+        console.log('Updated product:', updatedProduct);
+
+        toast.success("✅ Product updated successfully!");
+        
+        // Redirect to admin page
+        router.push("/admin");
+        router.refresh();
+      } catch (err) {
+        console.error("Update error:", err);
+        toast.error(`❌ ${"Update failed!"}`);
+      }
     }
-
-    // ✅ Always send imageUrl — new or existing
-    const payload = {
-      ...values,
-      quantity: Number(values.quantity) || 0,
-      price: Number(values.price) || 0,
-      latitude: Number(values.latitude) || 0,
-      longitude: Number(values.longitude) || 0,
-      imageUrl: imageUrl || preview,
-      ...(imageKey && { imageKey }),
-    };
-
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    if (!res.ok) throw new Error("Update failed");
-
-    toast.success("✅ Product updated successfully!");
-    console.log("Product updated successfully");
-    formik.resetForm();
-    setPreview(null);
-    router.push("/admin");
-    router.refresh();
-  } catch (err) {
-    console.error(err);
-    toast.error("❌ Update failed!");
-  }
-}
-
-
-
   });
 
-  //  Fetch product data
   // Fetch product data
-useEffect(() => {
-  if (!productId) return;
+  useEffect(() => {
+    if (!productId) return;
 
-  const fetchProduct = async () => {
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`
-      );
-      if (!res.ok) throw new Error("Failed to fetch product");
-      const data = await res.json();
-      console.log('Fetched00000000 product data:', data);
-      formik.setValues({
-        id: data.id || "",
-        name: data.name || "",
-        companyName: data.companyName || "",
-        category: data.category || "",
-        subCategory: data.subCategory || "",
-        description: data.description || "",
-        quantity: data.quantity ?? 0,
-        quantityUnit: data.quantityUnit || "",
-        price: data.price ?? 0,
-        city: data.city || "",
-        address: data.address || "",
-        latitude: data.latitude ?? 0,
-        longitude: data.longitude ?? 0,
-        image: "", 
-      });
+    const fetchProduct = async () => {
+      try {
+        console.log('Fetching product with ID:', productId);
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`
+        );
+        
+        if (!res.ok) {
+          throw new Error(`Failed to fetch product: ${res.status}`);
+        }
+        
+        const data = await res.json();
+        console.log('Fetched product data:', data);
+        
+        // Set form values
+        formik.setValues({
+          id: data.id || "",
+          slug: data.slug || "",
+          name: data.name || "",
+          companyName: data.companyName || "",
+          category: data.category || "",
+          subCategory: data.subCategory || "",
+          description: data.description || "",
+          quantity: data.quantity ?? 0,
+          quantityUnit: data.quantityUnit || "",
+          price: data.price ?? 0,
+          city: data.city || "",
+          address: data.address || "",
+          latitude: data.latitude ?? 0,
+          longitude: data.longitude ?? 0,
+          image: "",
+          imageUrl: data.imageUrl || "",
+          imageKey: data.imageKey || ""
+        });
 
-      //  preview ko imageUrl  set karo
-      if (data.imageUrl) {
-  // Add cache buster query param
-  setPreview(`${data.imageUrl}?t=${Date.now()}`);
-} else if (data.imageKey) {
-  setPreview(`https://sellstock.s3.ap-south-1.amazonaws.com/${data.imageKey}?t=${Date.now()}`);
-}
+        // Store slug for API calls
+        setProductSlug(data.slug || data.id);
 
-    } catch (err) {
-      console.error(err);
-      toast.error("😫 Product not found!");
-      router.push("/admin");
-    }
-  };
+        // Set preview image
+        if (data.imageUrl) {
+          setPreview(`${data.imageUrl}?t=${Date.now()}`);
+        } else if (data.imageKey) {
+          setPreview(`https://sellstock.s3.ap-south-1.amazonaws.com/${data.imageKey}?t=${Date.now()}`);
+        }
 
-  fetchProduct();
-}, [productId]);
+      } catch (err) {
+        console.error('Fetch error:', err);
+        toast.error(`😫 ${ "Product not found!"}`);
+        router.push("/admin");
+      }
+    };
+
+    fetchProduct();
+  }, [productId]);
 
 
   return (

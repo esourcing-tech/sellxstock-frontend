@@ -27,7 +27,6 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
               key={product.id}
               className="bg-white shadow rounded-xl overflow-hidden hover:shadow-lg transition"
             >
-              {/* Product Image */}
               {product.imageUrl ? (
                 <div className="relative w-full h-40 sm:h-48 md:h-56">
                   <Image
@@ -43,7 +42,6 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
                 </div>
               )}
 
-              {/* Product Info */}
               <div className="p-3 sm:p-4 text-gray-800 text-sm sm:text-base">
                 <h2 className="font-bold text-base sm:text-lg line-clamp-1">{product.name}</h2>
                 <p className="text-sm text-gray-700 line-clamp-1">
@@ -55,7 +53,7 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
                 <p className="text-sm text-gray-700">Location: {product.city || "Unknown"}</p>
 
                 <Link
-                  href={`/products/${product.id}`}
+                  href={`/products/${product.slug || product.id}`}
                   className="mt-3 inline-block bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition text-sm sm:text-base"
                 >
                   View Details
@@ -67,28 +65,27 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
       )}
 
       {/* Pagination */}
-<div className="flex justify-center items-center flex-wrap gap-2 sm:gap-4 mt-6 text-black">
-  <button
-    disabled={page === 1}
-    onClick={() => setPage((p) => p - 1)}
-    className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
-  >
-    Prev
-  </button>
+      <div className="flex justify-center items-center flex-wrap gap-2 sm:gap-4 mt-6 text-black">
+        <button
+          disabled={page === 1}
+          onClick={() => setPage((p) => p - 1)}
+          className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
+        >
+          Prev
+        </button>
 
-  <span className="px-3 py-1 text-sm sm:text-base font-medium whitespace-nowrap">
-    Page {page} of {totalPages}
-  </span>
+        <span className="px-3 py-1 text-sm sm:text-base font-medium whitespace-nowrap">
+          Page {page} of {totalPages}
+        </span>
 
-  <button
-    disabled={page === totalPages}
-    onClick={() => setPage((p) => p + 1)}
-    className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
-  >
-    Next
-  </button>
-</div>
-
+        <button
+          disabled={page === totalPages}
+          onClick={() => setPage((p) => p + 1)}
+          className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
+        >
+          Next
+        </button>
+      </div>
     </main>
   );
 };

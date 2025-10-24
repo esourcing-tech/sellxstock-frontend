@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import ProductList from "./components/ProductList";
 import { useSearch } from "./components/context/SearchContext";
 import { Product } from "./components/product";
+import SEO from "./components/SEO";
 
 interface ApiResponse {
   items: Product[];
@@ -21,11 +22,12 @@ const Page = () => {
 
   const fetchProducts = async () => {
     setLoading(true);
-    const limit = 10;
+    const limit = 12;
 
     try {
       // ✅ Ensure correct API base URL
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://13.219.22.20:5000/api";
+      const baseUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://13.219.22.20:5000/api";
       console.log("Base URL:", baseUrl);
       const url = `${baseUrl}/products?page=${page}&limit=${limit}${
         searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ""
@@ -65,19 +67,22 @@ const Page = () => {
   if (loading) return <div className="p-4 text-gray-500">Loading...</div>;
 
   return (
-    <div className="p-4 bg-gray-100 min-h-screen">
-      {products.length > 0 ? (
-        <ProductList
-          products={products}
-          loading={loading}
-          page={page}
-          totalPages={totalPages}
-          setPage={setPage}
-        />
-      ) : (
-        <div className="text-center text-gray-500">No products found</div>
-      )}
-    </div>
+    <>
+      <SEO page="home" />
+      <div className="p-4 bg-gray-100 min-h-screen">
+        {products.length > 0 ? (
+          <ProductList
+            products={products}
+            loading={loading}
+            page={page}
+            totalPages={totalPages}
+            setPage={setPage}
+          />
+        ) : (
+          <div className="text-center text-gray-500">No products found</div>
+        )}
+      </div>
+    </>
   );
 };
 

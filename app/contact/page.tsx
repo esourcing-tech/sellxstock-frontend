@@ -1,24 +1,28 @@
 "use client";
-
-import { useState } from "react";
-import { 
-  FaUser, 
-  FaEnvelope, 
-  FaComment, 
-  FaPhone, 
+import React, { useState } from "react";
+import {
+  FaUser,
+  FaEnvelope,
+  FaPhone,
+  FaComment,
   FaMapMarkerAlt,
+  FaIndustry,
+  FaRecycle,
+  FaTruck,
+  FaShieldAlt,
+  FaWhatsapp,
   FaPaperPlane,
-  FaCheckCircle
 } from "react-icons/fa";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    number: "",
     message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -28,207 +32,292 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    console.log("Form Data:", formData);
-    setSubmitted(true);
-    setIsSubmitting(false);
-    setFormData({ name: "", email: "", message: "" });
+    setStatus("Sending...");
+
+    try {
+      const res = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setStatus("✅ Form submitted successfully!");
+        setFormData({ name: "", email: "", number: "", message: "" });
+      } else {
+        setStatus(`❌ Error: ${data.message}`);
+      }
+    } catch (error) {
+      console.error(error);
+      setStatus("❌ Something went wrong. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Header Section */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            Get In <span className="text-blue-600">Touch</span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Have questions about scrap materials, buying process, or need support? 
-            Were here to help you with all your requirements.
-          </p>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
+      {/* Header Section */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="text-center">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Get In <span className="text-blue-600">Touch</span>
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Connect with Indias leading scrap metal experts. Get competitive prices and professional recycling solutions.
+            </p>
+          </div>
         </div>
+      </div>
 
+      <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Contact Information */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            {/* Company Info Card */}
+            <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
                 <div className="w-2 h-8 bg-blue-600 rounded-full mr-3"></div>
                 Contact Information
               </h2>
               
               <div className="space-y-6">
-                <div className="flex items-start space-x-4 group cursor-pointer">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-300">
-                    <FaEnvelope className="text-blue-600 group-hover:text-white text-lg transition-colors duration-300" />
+                <div className="flex items-start space-x-4 group">
+                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-all duration-300">
+                    <FaPhone className="text-blue-600 group-hover:text-white text-lg transition-colors duration-300" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-700">Email Address</h3>
-                    <a 
-                      href="mailto:info@scrapaccess.com" 
-                      className="text-gray-600 hover:text-blue-600 transition-colors duration-300"
-                    >
-                      info@scrapaccess.com
+                    <h3 className="font-semibold text-gray-900">Sales & Support</h3>
+                    <a href="tel:+917021980864" className="text-gray-600 hover:text-blue-600 transition-colors duration-300 block text-lg">
+                      +91 70219 80864
                     </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4 group cursor-pointer">
-                  <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-600 transition-colors duration-300">
-                    <FaPhone className="text-green-600 group-hover:text-white text-lg transition-colors duration-300" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-700">Phone Number</h3>
-                    <p className="text-gray-600">+91 8291890060</p>
+                    <p className="text-sm text-gray-500 mt-1">Mon-Sun: 7:00 AM - 10:00 PM</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4 group">
-                  <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:bg-purple-600 transition-colors duration-300">
+                  <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-600 transition-all duration-300">
+                    <FaEnvelope className="text-green-600 group-hover:text-white text-lg transition-colors duration-300" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900">Email Address</h3>
+                    <a href="mailto:stocksell2025@gmail.com" className="text-gray-600 hover:text-blue-600 transition-colors duration-300 block">
+                      stocksell2025@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4 group">
+                  <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:bg-purple-600 transition-all duration-300">
                     <FaMapMarkerAlt className="text-purple-600 group-hover:text-white text-lg transition-colors duration-300" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-700">Office Address</h3>
-                    <p className="text-gray-600 text-sm">
-                      Shehnai Hall, Kamla Raman Nagar,<br />
-                      Baiganwadi, Govandi,<br />
-                      Mumbai 400043
+                    <h3 className="font-semibold text-gray-900">Head Office</h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                      S-33/S-46, 2nd Floor, Fantasia Business Park,
+                      Plot no. 47, Sector 30A, Vashi,
+                      Navi Mumbai – 400 703, Maharashtra
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Stats Card */}
+            {/* Features Card */}
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl shadow-lg p-6 text-white">
-              <h3 className="text-xl font-bold mb-4">Why Choose Us?</h3>
+              <h3 className="text-xl font-bold mb-4 flex items-center">
+                <FaShieldAlt className="mr-2 text-green-300" />
+                Why Choose Us?
+              </h3>
               <div className="space-y-3">
-                <div className="flex items-center space-x-2">
-                  <FaCheckCircle className="text-green-300" />
-                  <span>24/7 Customer Support</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <FaCheckCircle className="text-green-300" />
-                  <span>Quick Response Time</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <FaCheckCircle className="text-green-300" />
-                  <span>Expert Assistance</span>
-                </div>
+                {[
+                  "Best Market Prices Guaranteed",
+                  "Free Pickup & Weighing",
+                  "Instant Payment",
+                  "ISO Certified Process",
+                  "Transparent Weighing",
+                  "24/7 Customer Support"
+                ].map((feature, index) => (
+                  <div key={index} className="flex items-center space-x-2">
+                    <FaShieldAlt className="text-green-300 flex-shrink-0" />
+                    <span className="text-sm">{feature}</span>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            {/* Quick Action Card */}
+            <div className="bg-white rounded-2xl shadow-lg p-6 border border-green-200">
+              <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center">
+                <FaWhatsapp className="text-green-500 mr-2" />
+                Quick WhatsApp Inquiry
+              </h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Send us photos of your scrap material for instant quote
+              </p>
+              <a
+                href="https://wa.me/+917021980864"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-green-500 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-600 transition-colors duration-300 flex items-center justify-center space-x-2"
+              >
+                <FaWhatsapp className="text-xl" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </div>
 
           {/* Contact Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
-              {submitted ? (
-                <div className="text-center py-12">
-                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <FaCheckCircle className="text-green-600 text-3xl" />
+            <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+              <div className="mb-8">
+                <h2 className="text-3xl font-bold text-gray-900 mb-2">
+                  Get Scrap Quote
+                </h2>
+                <p className="text-gray-600">
+                  Fill out the form below and our scrap experts will contact you within 30 minutes with competitive pricing.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Name Field */}
+                  <div className="relative">
+                    <label className="block text-gray-700 font-semibold mb-2">
+                      Full Name *
+                    </label>
+                    <div className="relative">
+                      <FaUser className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                      <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter your full name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-gray-900 placeholder-gray-400"
+                      />
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-800 mb-4">
-                    Message Sent Successfully!
-                  </h3>
-                  <p className="text-gray-600 text-lg mb-6">
-                    Thank you for contacting us. Well get back to you within 24 hours.
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors duration-300"
-                  >
-                    Send Another Message
-                  </button>
+
+                  {/* Email Field */}
+                  <div className="relative">
+                    <label className="block text-gray-700 font-semibold mb-2">
+                      Email Address *
+                    </label>
+                    <div className="relative">
+                      <FaEnvelope className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                      <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-gray-900 placeholder-gray-400"
+                      />
+                    </div>
+                  </div>
                 </div>
-              ) : (
-                <>
-                  <h2 className="text-2xl font-bold text-gray-800 mb-2">Send us a Message</h2>
-                  <p className="text-gray-600 mb-8">Fill out the form below and well respond promptly.</p>
 
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Phone Field */}
+                  <div className="relative">
+                    <label className="block text-gray-700 font-semibold mb-2">
+                      Mobile Number *
+                    </label>
                     <div className="relative">
-                      <label className="block text-gray-700 font-semibold mb-2">
-                        Your Name
-                      </label>
-                      <div className="relative">
-                        <FaUser className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                        <input
-                          type="text"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          required
-                          className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                          placeholder="Enter your full name"
-                        />
-                      </div>
+                      <FaPhone className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                      <input
+                        type="tel"
+                        name="number"
+                        placeholder="Enter your mobile number"
+                        value={formData.number}
+                        onChange={handleChange}
+                        required
+                        className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-gray-900 placeholder-gray-400"
+                      />
                     </div>
+                  </div>
 
-                    <div className="relative">
-                      <label className="block text-gray-700 font-semibold mb-2">
-                        Your Email
-                      </label>
-                      <div className="relative">
-                        <FaEnvelope className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                        <input
-                          type="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          required
-                          className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                          placeholder="Enter your email address"
-                        />
-                      </div>
+                  {/* Quick Info */}
+                  <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                    <div className="flex items-center space-x-2 text-blue-700">
+                      <FaIndustry className="text-blue-600" />
+                      <span className="font-semibold text-sm">Scrap Materials We Buy:</span>
                     </div>
+                    <p className="text-blue-600 text-xs mt-2">
+                      Steel • Aluminum • Copper • Brass • Stainless Steel • Iron • Electronics • Automotive
+                    </p>
+                  </div>
+                </div>
 
-                    <div className="relative">
-                      <label className="block text-gray-700 font-semibold mb-2">
-                        Your Message
-                      </label>
-                      <div className="relative">
-                        <FaComment className="absolute left-4 top-4 text-gray-400" />
-                        <textarea
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          required
-                          className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
-                          placeholder="Tell us about your requirements..."
-                          rows={6}
-                        ></textarea>
-                      </div>
-                    </div>
+                {/* Message Field */}
+                <div className="relative">
+                  <label className="block text-gray-700 font-semibold mb-2">
+                    Your Scrap Details *
+                  </label>
+                  <div className="relative">
+                    <FaComment className="absolute left-4 top-4 text-gray-400" />
+                    <textarea
+                      name="message"
+                      placeholder="Tell us about your scrap material, quantity, location, and any specific requirements..."
+                      rows={6}
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      className="w-full border border-gray-300 rounded-xl px-12 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-gray-900 placeholder-gray-400 resize-none"
+                    ></textarea>
+                  </div>
+                </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center space-x-2 ${
-                        isSubmitting 
-                          ? 'bg-gray-400 cursor-not-allowed' 
-                          : 'bg-blue-600 hover:bg-blue-700 transform hover:-translate-y-1 hover:shadow-lg'
-                      }`}
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <>
-                          <FaPaperPlane />
-                          <span>Send Message</span>
-                        </>
-                      )}
-                    </button>
-                  </form>
-                </>
-              )}
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center space-x-2 ${
+                    isSubmitting
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 transform hover:-translate-y-1 hover:shadow-2xl"
+                  }`}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <span>Getting Best Quote...</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaPaperPlane />
+                      <span>Get Instant Quote</span>
+                    </>
+                  )}
+                </button>
+
+                {status && (
+                  <div className={`text-center p-4 rounded-lg ${
+                    status.includes("✅") 
+                      ? "bg-green-50 text-green-700 border border-green-200" 
+                      : status.includes("❌")
+                      ? "bg-red-50 text-red-700 border border-red-200"
+                      : "bg-blue-50 text-blue-700 border border-blue-200"
+                  }`}>
+                    {status}
+                  </div>
+                )}
+
+                <p className="text-center text-gray-500 text-sm">
+                  By submitting, you agree to our terms and privacy policy. We promise not to spam you.
+                </p>
+              </form>
             </div>
+
+           
           </div>
         </div>
       </div>

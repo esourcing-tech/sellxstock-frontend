@@ -16,6 +16,7 @@ interface Product {
   category: string;
   subCategory: string;
   city: string;
+  slug:string;
 }
 
 // Helper: slug → Name (alloy-steel → Alloy Steel)
@@ -78,7 +79,7 @@ const SubCategoryPage = () => {
           {products.map((product) => (
             <Link
               key={product.id}
-              href={`/products/${product.id}`}
+              href={`/products/${product.slug}`}
               className="border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg bg-white transition-transform hover:scale-105"
             >
               {/* Image */}

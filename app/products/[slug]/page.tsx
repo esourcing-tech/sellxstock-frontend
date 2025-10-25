@@ -10,6 +10,7 @@ import EditDeleteActions from "@/app/components/EditDeleteActions";
 import AdminEditIcon from "@/app/components/AdminEditIcon";
 import Link from "next/link";
 import { FiTag } from "react-icons/fi";
+import SEO from "@/app/components/SEO";
 
 interface Product {
   id: string;
@@ -68,12 +69,16 @@ export default function ProductDetailPage() {
   if (loading) return <Loading />;
   if (!product)
     return <p className="text-center py-10 text-gray-700">Product not found</p>;
-
+   if (!slug) return <p>Loading...</p>;
   // Convert category and subCategory to URL slugs
   const categorySlug = nameToSlug(product.category);
   const subCategorySlug = nameToSlug(product.subCategory);
-
+  
+  const slugString = Array.isArray(slug) ? slug[0] : slug;
+  
   return (
+    <>
+    {slugString && <SEO dynamicType="slug" dynamicArgs={[slugString]} />}
     <div className="bg-gray-100 min-h-screen py-6 sm:py-10 px-3 sm:px-6 relative">
       <div className="absolute right-4 top-4">
         <AdminEditIcon>
@@ -193,5 +198,6 @@ export default function ProductDetailPage() {
         />
       </div>
     </div>
+    </>
   );
 }

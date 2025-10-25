@@ -1,68 +1,110 @@
 "use client";
-import React from "react";
+
 import Head from "next/head";
-import seoConfig, { generateSeoData } from "../../lib/seo-config";
+import { seoConfig, generateComponentSeo, generateDynamicSeo, generateSeoData } from '@/lib/seo-config';
+import type { SEOData } from "../../lib/seo-config";
 
 interface SEOProps {
-  page: keyof typeof seoConfig.pages;
+  page?: keyof typeof import("../../lib/seo-config").seoConfig.pages;
+  dynamicType?: "slug" | "category" | "subcategory" | "product";
+  dynamicArgs?: [string, string?];
+  component?: keyof typeof import("../../lib/seo-config").seoConfig.components;
+  componentArgs?: [string?, string?]; // ✅ tuple type for spread
   additionalTitle?: string;
-  customDescription?: string;
-  customKeywords?: string;
-  canonicalUrl?: string;
-  noIndex?: boolean;
+  additionalDescription?: string;
 }
 
+
+/**
+ * ✅ Reusable SEO Component
+ * Automatically picks SEO based on:
+ * - Static page (like home, about, contact)
+ * - Dynamic route (slug/category/subcategory/product)
+ * - Component SEO (like footer, enquireForm)
+ */
 const SEO: React.FC<SEOProps> = ({
   page,
+  dynamicType,
+  dynamicArgs,
+  component,
+  componentArgs,
   additionalTitle,
-  customDescription,
-  customKeywords,
-  canonicalUrl,
-  noIndex = false,
+  additionalDescription,
 }) => {
-  const config = generateSeoData(page, {
-    title: additionalTitle,
-    description: customDescription,
-    keywords: customKeywords,
-  });
+  let seoData: SEOData;
 
-  const fullTitle = additionalTitle
-    ? `${config.title} - ${additionalTitle}`
-    : config.title;
+if (component) {
+  const comp = seoConfig.components[component];
 
-  const currentUrl =
-    canonicalUrl ||
-    `${seoConfig.defaults.siteUrl}/${page === "home" ? "" : page}`;
+  if (typeof comp === "function") {
+    // It's a function → spread args safely
+    seoData = comp(...(componentArgs || []) as Parameters<typeof comp>);
+  } else {
+    // It's a static object → no args
+    seoData = comp;
+  }
+}
+
+ else if (dynamicType && dynamicArgs) {
+    // Dynamic SEO
+    seoData = generateDynamicSeo(dynamicType, ...dynamicArgs);
+  } else if (page) {
+    // Static page SEO
+    seoData = generateSeoData(page, {
+      title: additionalTitle,
+      description: additionalDescription,
+    });
+  } else {
+    // Default fallback
+    seoData = {
+      title: "SellxStock | Industrial Scrap Materials Marketplace",
+      description:
+        "Buy and sell industrial scrap materials (Mechanical, Electrical, Plumbing) on India's trusted B2B marketplace. Verified traders, secure transactions, and quality scrap.",
+    };
+  }
+
+  const {
+    title,
+    description,
+    keywords,
+    openGraph,
+    structuredData,
+  } = seoData;
 
   return (
     <Head>
-      <title>{fullTitle}</title>
-      <meta name="description" content={config.description} />
-      <meta name="keywords" content={config.keywords} />
-      <meta name="author" content={seoConfig.defaults.author} />
-      <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
-      <link rel="canonical" href={currentUrl} />
+      {/* Basic SEO Meta Tags */}
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
 
-      {/* Open Graph */}
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={config.description} />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={currentUrl} />
-      <meta property="og:image" content={seoConfig.defaults.image} />
+      {/* Open Graph Meta Tags */}
+      {openGraph && (
+        <>
+          <meta property="og:title" content={openGraph.title} />
+          <meta property="og:description" content={openGraph.description} />
+          {openGraph.url && <meta property="og:url" content={openGraph.url} />}
+          {openGraph.type && <meta property="og:type" content={openGraph.type} />}
+          {openGraph.images?.map((img, index) => (
+            <meta key={index} property="og:image" content={img.url} />
+          ))}
+        </>
+      )}
 
-      {/* Twitter */}
+      {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={config.description} />
-      <meta name="twitter:image" content={seoConfig.defaults.image} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
 
-      {/* Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(config.structuredData || {}),
-        }}
-      />
+      {/* Structured Data (JSON-LD) */}
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
+      )}
     </Head>
   );
 };

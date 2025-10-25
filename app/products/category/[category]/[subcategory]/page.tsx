@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Loading from "@/app/components/Loading/loading";
-import { Minus } from "lucide-react";
+import { Minus , MapPin} from "lucide-react";
 import axios from "axios";
 
 interface Product {
@@ -15,6 +15,8 @@ interface Product {
   imageUrl: string;
   category: string;
   subCategory: string;
+  quantity: number;
+  quantityUnit: string;
   city: string;
   slug:string;
 }
@@ -61,54 +63,76 @@ const SubCategoryPage = () => {
   }, [category, subcategory]);
 
   if (loading) return <Loading />;
-
   return (
-    <div className="min-h-screen w-full bg-gray-100 p-4 sm:p-6">
-      {/* Heading */}
-      <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-6 text-gray-800 text-center sm:text-left">
-        SubCategory: {slugToName(subcategory)}
+    <div className="min-h-screen w-full bg-gray-50 py-2 px-4 sm:px-6 lg:px-12">
+      {/* Page Header */}
+     <h1 className="text-xl sm:text-xl font-extrabold mb-5 text-gray-900 tracking-normal text-center sm:text-left">
+        Subcategory: <span className="text-blue-500">{slugToName(subcategory)}</span>
       </h1>
 
-      {/* No Products */}
+      {/* No Product Found */}
       {products.length === 0 ? (
-        <p className="text-center text-gray-600 text-base sm:text-lg">
-          No products found.
-        </p>
+        <div className="flex flex-col items-center justify-center py-20">
+          <Image
+            src="/no-products.svg"
+            alt="No products found"
+            width={200}
+            height={200}
+            className="opacity-80"
+          />
+          <p className="text-gray-500 text-lg mt-4">No products found in this subcategory.</p>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
           {products.map((product) => (
             <Link
               key={product.id}
               href={`/products/${product.slug}`}
-              className="border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg bg-white transition-transform hover:scale-105"
+              className="group bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
-              {/* Image */}
-              <div className="relative w-full h-40 sm:h-48 md:h-56">
+              {/* Product Image */}
+              <div className="relative w-full h-52 sm:h-60 bg-gray-100 rounded-t-2xl overflow-hidden">
                 <Image
                   src={product.imageUrl || "/placeholder.png"}
                   alt={product.name}
                   fill
-                  className="object-contain rounded-md"
+                  className="object-contain group-hover:scale-105 transition-transform duration-300"
+                  quality={90}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
                 />
               </div>
 
-              {/* Content */}
-              <div className="mt-3">
-                <h2 className="font-semibold text-gray-800 text-base sm:text-lg truncate">
+              {/* Product Info */}
+              <div className="p-4 sm:p-5">
+                <h2 className="font-semibold text-gray-900 text-base sm:text-lg line-clamp-1 group-hover:text-blue-600 transition-colors duration-200">
                   {product.name}
                 </h2>
 
-                <p className="text-sm sm:text-md text-gray-600 flex items-center gap-1">
+                <p className="text-sm text-gray-600 flex items-center gap-1 mt-1">
                   {product.category}
-                  <Minus className="w-4 h-4 inline text-gray-500" />
-                  {product.subCategory}
+                  {product.subCategory && (
+                    <>
+                      <Minus className="w-4 h-4 text-gray-400" />
+                      {product.subCategory}
+                    </>
+                  )}
                 </p>
 
-                <p className="text-sm sm:text-md text-gray-500">{product.city}</p>
+                <div className="flex items-center text-gray-500 text-sm mt-2">
+                  <MapPin className="w-4 h-4 mr-1" />
+                  {product.city}
+                </div>
 
-                <p className="text-base sm:text-lg font-bold text-gray-800 mt-2">
-                  ₹{product.price}
-                </p>
+                 {/* Price & Quantity */}
+                <div className="flex justify-between items-center mt-4">
+                  <p className="text-lg sm:text-xl font-bold text-gray-900">
+                    ₹{product.price.toLocaleString()}
+                  </p>
+                  <p className="text-sm sm:text-base font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">
+                    Qty: {product.quantity.toLocaleString()}
+                  </p>
+                </div>
               </div>
             </Link>
           ))}
@@ -117,5 +141,6 @@ const SubCategoryPage = () => {
     </div>
   );
 };
+
 
 export default SubCategoryPage;

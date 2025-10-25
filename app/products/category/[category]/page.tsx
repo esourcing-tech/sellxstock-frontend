@@ -15,6 +15,8 @@ interface Product {
   imageUrl?: string;
   category: string;
   subCategory?: string;
+  quantity: number;
+  quantityUnit: string;
   city: string;
   slug: string;
 }
@@ -50,12 +52,14 @@ const CategoryPage = () => {
       try {
         // Convert URL slug to backend format
         const categoryName = slugToBackendFormat(category);
-        
+
         const res = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/products/category/${encodeURIComponent(categoryName)}`, 
+          `${
+            process.env.NEXT_PUBLIC_API_URL
+          }/products/category/${encodeURIComponent(categoryName)}`,
           { headers: { "Cache-Control": "no-store" } }
         );
-        
+
         console.log("Fetched products:", res);
         setProducts(res.data);
       } catch (err) {
@@ -65,64 +69,78 @@ const CategoryPage = () => {
         setLoading(false);
       }
     };
-    
+
     fetchProducts();
   }, [category]);
 
   if (loading) return <Loading />;
 
   return (
-    <div className="min-h-screen w-full bg-gray-100 p-4 sm:p-6">
+    <div className={` min-h-screen w-full bg-gray-50 py-2 px-4 sm:px-6 lg:px-12`}>
       {/* Heading */}
-      <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-6 text-gray-800 text-center sm:text-left">
-        Category: {slugToName(category)}
+      <h1 className="text-xl sm:text-xl font-extrabold mb-5 text-gray-900 tracking-normal text-center sm:text-left">
+        Category: <span className="text-blue-500">{slugToName(category)}</span>
       </h1>
 
-      {/* No Products Message */}
+      {/* No Products */}
       {products.length === 0 ? (
-        <p className="text-center text-gray-600 text-base sm:text-lg">
-          No products found in this category.
-        </p>
+        <div className="flex justify-center items-center h-64">
+          <p className="text-gray-500 text-lg font-medium">
+            No products found in this category.
+          </p>
+        </div>
       ) : (
-        /* Grid Responsive */
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        /* Responsive Grid */
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
           {products.map((p) => (
             <Link
               key={p.id}
               href={`/products/${p.slug}`}
-              className="border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg bg-white transition-transform hover:scale-105"
+              className="group relative bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-md hover:shadow-xl transition-all duration-500 ease-out hover:-translate-y-1"
             >
-              {/* Image */}
-              <div className="relative w-full h-40 sm:h-48 md:h-56">
+              {/* Image Section with In-Stock Badge */}
+              <div className="relative w-full h-56 bg-gray-100 flex items-center justify-center overflow-hidden">
                 <Image
                   src={p.imageUrl || "/placeholder.png"}
                   alt={p.name}
                   fill
-                  className="object-contain rounded-md"
+                  className="object-contain transition-transform duration-700 ease-out group-hover:scale-110"
+                  quality={100}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  priority
                 />
               </div>
 
-              {/* Content */}
-              <div className="mt-3">
-                <h2 className="font-semibold text-gray-800 text-base sm:text-lg truncate">
+              {/* Product Info */}
+              <div className="p-5">
+                {/* Product Name */}
+                <h2 className="font-semibold text-gray-800 text-base sm:text-lg line-clamp-1 group-hover:text-blue-600 transition-colors duration-300">
                   {p.name}
                 </h2>
 
-                <p className="text-sm sm:text-md text-gray-600 flex items-center gap-1">
+                {/* Category & Subcategory */}
+                <p className="text-sm text-gray-600 flex items-center gap-2 mt-2 capitalize font-medium">
                   {p.category}
                   {p.subCategory && (
                     <>
-                      <Minus className="w-4 h-4 inline text-gray-500" />
+                      <Minus className="w-4 h-4 text-gray-500" />
                       {p.subCategory}
                     </>
                   )}
                 </p>
 
-                <p className="text-sm text-gray-500">{p.city}</p>
+                {/* City */}
+                <p className="text-sm text-gray-500 mt-1">{p.city}</p>
 
-                <p className="text-base sm:text-lg font-bold text-gray-800 mt-2">
-                  ₹{p.price}
-                </p>
+                {/* Price & Quantity */}
+                <div className="flex justify-between items-center mt-4">
+                  <p className="text-lg sm:text-xl font-bold text-gray-900">
+                    ₹{p.price.toLocaleString()}
+                  </p>
+                  <p className="text-sm sm:text-base font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">
+                    Qty: {p.quantity.toLocaleString()}
+                  </p>
+                </div>
               </div>
             </Link>
           ))}

@@ -13,6 +13,7 @@ import {
   FaWhatsapp,
   FaPaperPlane,
 } from "react-icons/fa";
+import SEO from "../components/SEO";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -35,7 +36,7 @@ export default function ContactPage() {
     setStatus("Sending...");
 
     try {
-      const res = await fetch("http://localhost:5000/api/contact", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,20 +47,22 @@ export default function ContactPage() {
       const data = await res.json();
 
       if (res.ok) {
-        setStatus("✅ Form submitted successfully!");
+        setStatus(" Form submitted successfully!");
         setFormData({ name: "", email: "", number: "", message: "" });
       } else {
-        setStatus(`❌ Error: ${data.message}`);
+        setStatus(` Error: ${data.message}`);
       }
     } catch (error) {
       console.error(error);
-      setStatus("❌ Something went wrong. Please try again later.");
+      setStatus(" Something went wrong. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
+    <>
+    <SEO page='contact' />
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
       {/* Header Section */}
       <div className="bg-white shadow-sm border-b">
@@ -322,5 +325,6 @@ export default function ContactPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

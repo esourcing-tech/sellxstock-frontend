@@ -7,7 +7,8 @@ import Image from "next/image";
 import Loading from "@/app/components/Loading/loading";
 import { Minus } from "lucide-react";
 import axios from "axios";
-
+import SEO from "@/app/components/SEO";
+import { generateDynamicSeo } from "@/lib/seo-config";
 interface Product {
   id: string;
   name: string;
@@ -72,10 +73,15 @@ const CategoryPage = () => {
 
     fetchProducts();
   }, [category]);
-
+   const seoData = generateDynamicSeo("category", category);
   if (loading) return <Loading />;
 
   return (
+    <>
+     <SEO
+        dynamicType="category"
+        dynamicArgs={[category]}
+      />
     <div className={` min-h-screen w-full bg-gray-50 py-2 px-4 sm:px-6 lg:px-12`}>
       {/* Heading */}
       <h1 className="text-xl sm:text-xl font-extrabold mb-5 text-gray-900 tracking-normal text-center sm:text-left">
@@ -147,6 +153,7 @@ const CategoryPage = () => {
         </div>
       )}
     </div>
+    </>
   );
 };
 

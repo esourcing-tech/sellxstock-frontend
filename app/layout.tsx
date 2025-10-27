@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -7,6 +6,7 @@ import { SearchProvider } from "./components/context/SearchContext";
 import { Toaster } from "react-hot-toast";
 import Footer from "./components/Footer";
 
+// ✅ Fonts
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,11 +17,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-
+// ✅ SEO + Verification Metadata
 export const metadata: Metadata = {
   title: "SellXStock | B2B Scrap Marketplace",
   description:
-    "Browse verified construction scraps, electrical, mechanical & plumbing (MEP) materials. Send direct enquiries to sellers—no buyer login required. Seller identity stays anonymous and admin manages all listings.",
+    "Browse verified construction, electrical, mechanical & plumbing (MEP) scrap materials. Send direct enquiries to sellers—no login required. Admin manages all listings securely.",
+  verification: {
+    google: "VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA", // ✅ Google site verification tag
+  },
   keywords: [
     "B2B scrap marketplace",
     "construction scrap",
@@ -30,36 +33,44 @@ export const metadata: Metadata = {
     "plumbing MEP materials",
     "industrial scrap India",
     "buy scrap online",
-    "excess industrial materials",
-    "anonymous sellers",
-    "industrial surplus platform"
+    "sell excess industrial materials",
+    "MEP scrap trading",
+    "anonymous sellers platform"
   ],
-  robots: "index, follow",
-  metadataBase: new URL("https://www.sellxstock.com"), // canonical base
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+  },
+  metadataBase: new URL("https://www.sellxstock.com"), // ✅ canonical base URL
+  alternates: {
+    canonical: "https://www.sellxstock.com",
+  },
   openGraph: {
     title: "SellXStock | B2B Scrap Marketplace",
     description:
-      "Explore construction, electrical, mechanical, and plumbing (MEP) scrap materials. Send direct enquiries without logging in. Seller identities remain anonymous and managed by admin.",
+      "India’s trusted B2B platform to buy and sell construction, electrical, mechanical, and plumbing (MEP) scrap materials securely.",
     siteName: "SellXStock",
+    url: "https://www.sellxstock.com",
     images: [
       {
         url: "/logo.png",
         width: 1200,
         height: 630,
-        alt: "SellXStock Logo"
-      }
+        alt: "SellXStock - Industrial Scrap Marketplace",
+      },
     ],
     locale: "en_IN",
-    type: "website"
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
     site: "@SellXStock",
     title: "SellXStock | B2B Scrap Marketplace",
     description:
-      "Browse construction, electrical, mechanical & plumbing (MEP) scrap materials. Send direct enquiries without logging in. Seller identity remains anonymous.",
-    images: ["/logo.png"]
-  }
+      "Browse MEP, construction, and industrial scrap materials. Send enquiries without login — trusted by verified sellers.",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({
@@ -67,6 +78,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        {/* ✅ Google site verification meta (for safety double inclusion) */}
+        <meta
+          name="google-site-verification"
+          content="VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA"
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >

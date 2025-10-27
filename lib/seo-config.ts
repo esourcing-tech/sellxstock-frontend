@@ -54,57 +54,52 @@ export const seoConfig = {
   },
 
   // -------------------- STATIC PAGE SEO --------------------
-  pages: {
-    home: {
-      title: "SellxStock | Buy & Sell Industrial Scrap Materials - MEP Marketplace India",
-      description:
-        "India's #1 B2B platform for mechanical, electrical & plumbing scrap materials. 5000+ verified buyers & sellers. Quality industrial scrap with secure payment options. Enquire now!",
-      keywords:
-        "industrial scrap marketplace, buy scrap materials online, sell industrial waste, MEP materials India, mechanical scrap buyers, electrical scrap sellers, plumbing materials marketplace, industrial recycling platform",
-    },
-    about: {
-      title: "About SellxStock | Industrial Scrap Materials Marketplace",
-      description:
-        "Learn about SellxStock - India's fastest growing industrial scrap materials platform. Our mission to transform MEP scrap trading with technology, transparency & trust since 2024.",
-      keywords:
-        "about SellxStock, industrial scrap company, MEP marketplace story, scrap trading platform, our mission, industrial recycling initiative, trusted scrap marketplace",
-    },
-    contact: {
-      title: "Contact SellxStock | Industrial Scrap Materials Support & Sales Team",
-      description:
-        "Get in touch with SellxStock for industrial scrap material enquiries, technical support, or partnership opportunities. Call +91-7021980864 or email stocksell2025@gmail.com",
-      keywords:
-        "contact SellxStock, industrial scrap support, MEP materials helpline, scrap trading contact, customer care, sales enquiry, technical support scrap materials",
-    },
-    terms: {
-      title: "Terms & Conditions | SellxStock Industrial Scrap Materials Platform",
-      description:
-        "Read SellxStock terms and conditions for industrial scrap material trading. User agreements, transaction policies, and platform rules for buyers and sellers.",
-      keywords:
-        "SellxStock terms conditions, industrial scrap platform rules, MEP marketplace terms, buyer seller agreement, scrap trading policies, user terms conditions",
-    },
-    privacy: {
-      title: "Privacy Policy | SellxStock - Industrial Scrap Materials Data Protection",
-      description:
-        "SellxStock privacy policy for industrial scrap materials platform. Learn how we protect your business data, secure transactions, and ensure confidentiality in MEP scrap trading.",
-      keywords:
-        "SellxStock privacy policy, industrial data protection, scrap trading security, MEP marketplace privacy, business data security, confidentiality industrial scrap",
-    },
-    enquire: {
-      title: "Enquire Now | Buy/Sell Industrial Scrap Materials - SellxStock Form",
-      description:
-        "Submit your enquiry to buy or sell mechanical, electrical & plumbing scrap materials on SellxStock. Get instant quotes from verified industrial scrap buyers & sellers. Quick response!",
-      keywords:
-        "scrap materials enquiry form, buy industrial scrap, sell MEP materials, scrap quotation request, industrial waste enquiry, mechanical scrap buyers, electrical scrap sellers, plumbing materials quote",
-    },
-    form: {
-      title: "Enquire Form | Buy/Sell Industrial Scrap Materials - SellxStock",
-      description:
-        "Submit your enquiry form to buy or sell mechanical, electrical & plumbing scrap materials. Get competitive quotes from verified industrial scrap traders across India.",
-      keywords:
-        "scrap materials enquiry form, industrial scrap quotation, MEP materials form, buy scrap online, sell industrial waste, scrap trading form",
-    },
-  } as PageSEOConfig,
+pages: {
+  home: {
+    title: "SellxStock | Buy & Sell Industrial Scrap Materials - MEP Marketplace India",
+    description:
+      "India's #1 B2B platform for mechanical, electrical & plumbing scrap materials. 5000+ verified buyers & sellers.",
+    keywords:
+      "industrial scrap marketplace, buy scrap materials online, sell industrial waste, MEP materials India",
+    alternates: { canonical: "https://www.sellxstock.com" }, // ✅ added
+  },
+
+  contact: {
+    title: "Contact SellxStock | Industrial Scrap Materials Support & Sales Team",
+    description:
+      "Get in touch with SellxStock for industrial scrap material enquiries, technical support, or partnership opportunities.",
+    keywords:
+      "contact SellxStock, industrial scrap support, MEP materials helpline",
+    alternates: { canonical: "https://www.sellxstock.com/contact" },
+  },
+
+  privacy: {
+    title: "Privacy Policy | SellxStock - Industrial Scrap Materials Data Protection",
+    description:
+      "SellxStock privacy policy for industrial scrap materials platform. Learn how we protect your business data.",
+    keywords:
+      "SellxStock privacy policy, industrial data protection, scrap trading security",
+    alternates: { canonical: "https://www.sellxstock.com/privacy-policy" },
+  },
+
+  terms: {
+    title: "Terms & Conditions | SellxStock Industrial Scrap Materials Platform",
+    description:
+      "Read SellxStock terms and conditions for industrial scrap material trading.",
+    keywords:
+      "SellxStock terms conditions, industrial scrap platform rules, MEP marketplace terms",
+    alternates: { canonical: "https://www.sellxstock.com/terms-and-conditions" },
+  },
+
+  enquire: {
+    title: "Enquiry Form | SellxStock",
+    description:
+      "Submit your enquiry for scrap or industrial materials directly on SellxStock.",
+    keywords:
+      "SellXStock enquiry, scrap material enquiry, industrial buying form",
+    alternates: { canonical: "https://www.sellxstock.com/enquiry-form" },
+  },
+} as PageSEOConfig,
 
   // -------------------- DYNAMIC SEO GENERATORS --------------------
   dynamic: {

@@ -40,5 +40,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/products/category/electrical`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/products/category/electrical/copper`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/products/pipe-valve`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
   ];
 }

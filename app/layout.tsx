@@ -1,12 +1,12 @@
-
-import "./globals.css";
-import { usePathname } from "next/navigation";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import { Toaster } from "react-hot-toast";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Head from "next/head";
+import "./globals.css";
+import Navbar from "./components/Navbar";
+import { SearchProvider } from "./components/context/SearchContext";
+import { Toaster } from "react-hot-toast";
+import Footer from "./components/Footer";
 
+// ✅ Fonts
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,81 +17,99 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-
-  // ✅ Define SEO data for specific pages
-  const seoData: Record<
-    string,
-    { title: string; description: string; canonical: string }
-  > = {
-    "/privacy-policy": {
-      title: "Privacy Policy | SellXStock",
-      description:
-        "Read how SellXStock ensures your data privacy, security, and transparency while trading industrial scrap online.",
-      canonical: "https://www.sellxstock.com/privacy-policy",
-    },
-    "/terms-and-conditions": {
-      title: "Terms and Conditions | SellXStock",
-      description:
-        "Read the terms of use for accessing and trading on SellXStock — India’s trusted B2B marketplace for industrial scrap.",
-      canonical: "https://www.sellxstock.com/terms-and-conditions",
-    },
-    "/contact": {
-      title: "Contact Us | SellXStock",
-      description:
-        "Reach out to SellXStock for inquiries about scrap trading, listings, or partnerships. Available 7 days a week.",
-      canonical: "https://www.sellxstock.com/contact",
-    },
-    "/about": {
-      title: "About | SellXStock - India's Trusted B2B Scrap Marketplace",
-      description:
-        "Learn more about SellXStock — India’s most secure B2B marketplace for buying and selling construction, electrical, and industrial scrap materials.",
-      canonical: "https://www.sellxstock.com/about",
-    },
-  };
-
-  // ✅ Default global SEO
-  const defaultSEO = {
+// ✅ SEO + Verification Metadata
+export const metadata: Metadata = {
+  title: "SellXStock | B2B Scrap Marketplace",
+  description:
+    "Browse verified construction, electrical, mechanical & plumbing (MEP) scrap materials. Send direct enquiries to sellers—no login required. Admin manages all listings securely.",
+  verification: {
+    google: "VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA", // ✅ Google site verification tag
+  },
+  keywords: [
+    "B2B scrap marketplace",
+    "construction scrap",
+    "electrical surplus",
+    "mechanical surplus",
+    "plumbing MEP materials",
+    "industrial scrap India",
+    "buy scrap online",
+    "sell excess industrial materials",
+    "MEP scrap trading",
+    "anonymous sellers platform"
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+  },
+  metadataBase: new URL("https://www.sellxstock.com"), // ✅ canonical base URL
+  alternates: {
+    canonical: "https://www.sellxstock.com",
+  },
+  openGraph: {
     title: "SellXStock | B2B Scrap Marketplace",
     description:
-      "Browse verified construction, electrical, mechanical & plumbing (MEP) scrap materials. Send direct enquiries to sellers — no login required.",
-    canonical: "https://www.sellxstock.com",
-  };
+      "India’s trusted B2B platform to buy and sell construction, electrical, mechanical, and plumbing (MEP) scrap materials securely.",
+    siteName: "SellXStock",
+    url: "https://www.sellxstock.com",
+    images: [
+      {
+        url: "/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "SellXStock - Industrial Scrap Marketplace",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@SellXStock",
+    title: "SellXStock | B2B Scrap Marketplace",
+    description:
+      "Browse MEP, construction, and industrial scrap materials. Send enquiries without login — trusted by verified sellers.",
+    images: ["/logo.png"],
+  },
+};
 
-  // ✅ Select SEO data based on current route
-  const currentSEO = seoData[pathname] || defaultSEO;
-
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <Head>
-        {/* ✅ Dynamic SEO tags */}
-        <title>{currentSEO.title}</title>
-        <meta name="description" content={currentSEO.description} />
-        <link rel="canonical" href={currentSEO.canonical} />
+      <head>
 
-        {/* ✅ Extra SEO setup */}
-        <meta name="robots" content="index, follow" />
-        <meta name="keywords" content="B2B scrap marketplace, industrial scrap, construction scrap, plumbing scrap, electrical materials, SellXStock, buy scrap online, India scrap market" />
-        <meta name="author" content="SellXStock Team" />
-        <meta property="og:title" content={currentSEO.title} />
-        <meta property="og:description" content={currentSEO.description} />
-        <meta property="og:url" content={currentSEO.canonical} />
-        <meta property="og:image" content="https://www.sellxstock.com/logo.png" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={currentSEO.title} />
-        <meta name="twitter:description" content={currentSEO.description} />
-        <meta name="twitter:image" content="https://www.sellxstock.com/logo.png" />
-        <meta name="google-site-verification" content="VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA" />
-      </Head>
+        {/* ✅ Google Analytics */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KQLHV9K0Y"></script>
+        <script
+          id="google-analytics"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-1KQLHV9K0Y');
+            `,
+          }}
+        />
+
+        {/* ✅ Google Site Verification (duplicate safe) */}
+        <meta
+          name="google-site-verification"
+          content="VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA"
+        />
+
+      </head>
 
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
         <Toaster />
-        <Navbar />
-        <main className="flex-1 bg-white">{children}</main>
+        <SearchProvider>
+          <Navbar />
+          <main className="flex-1 bg-white">{children}</main>
+        </SearchProvider>
         <Footer />
       </body>
     </html>

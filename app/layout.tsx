@@ -19,6 +19,24 @@ const geistMono = Geist_Mono({
 
 // ✅ SEO + Verification Metadata
 export const metadata: Metadata = {
+  title: "SellXStock | B2B Scrap Marketplace",
+  description:
+    "Browse verified construction, electrical, mechanical & plumbing (MEP) scrap materials. Send direct enquiries to sellers—no login required. Admin manages all listings securely.",
+  verification: {
+    google: "VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA", // ✅ Google site verification tag
+  },
+  keywords: [
+    "B2B scrap marketplace",
+    "construction scrap",
+    "electrical surplus",
+    "mechanical surplus",
+    "plumbing MEP materials",
+    "industrial scrap India",
+    "buy scrap online",
+    "sell excess industrial materials",
+    "MEP scrap trading",
+    "anonymous sellers platform"
+  ],
   robots: {
     index: true,
     follow: true,
@@ -29,29 +47,14 @@ export const metadata: Metadata = {
     canonical: "https://www.sellxstock.com",
   },
   openGraph: {
-    title: "SellXStock | B2B Scrap Marketplace",
-    description:
-      "India’s trusted B2B platform to buy and sell construction, electrical, mechanical, and plumbing (MEP) scrap materials securely.",
-    siteName: "SellXStock",
-    url: "https://www.sellxstock.com",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "SellXStock - Industrial Scrap Marketplace",
-      },
-    ],
-    locale: "en_IN",
     type: "website",
+    siteName: "SellXStock",
+    // ✅ Do NOT hardcode URL here → Page-level metadata now defines correct OG URL
   },
+
   twitter: {
     card: "summary_large_image",
     site: "@SellXStock",
-    title: "SellXStock | B2B Scrap Marketplace",
-    description:
-      "Browse MEP, construction, and industrial scrap materials. Send enquiries without login — trusted by verified sellers.",
-    images: ["/logo.png"],
   },
 };
 

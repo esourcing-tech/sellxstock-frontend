@@ -356,9 +356,7 @@ const Navbar = () => {
               
               {/* Desktop Navigation - Hidden on mobile & tablet */}
               <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-                <Link href="/" className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base">
-                  Home
-                </Link>
+                
                 
                 {/* Products Dropdown */}
                 <motion.div
@@ -434,6 +432,9 @@ const Navbar = () => {
                 </Link>
                 <Link href="/contact" className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base">
                   Contact
+                </Link>
+                <Link href="/inquiry" className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base">
+                   inquiry
                 </Link>
               </div>
 

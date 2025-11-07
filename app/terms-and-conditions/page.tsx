@@ -29,7 +29,6 @@ import {
   FaDatabase,
   FaRocket,
 } from "react-icons/fa";
-import SEO from "../components/SEO";
 
 interface SEOProps {
   title: string;
@@ -150,12 +149,6 @@ const InfoCard = ({
 export default function TermsPage() {
   return (
     <>
-      {/* <SEO page="terms" /> */}
-
-      <SEO
-        additionalTitle={metadata.title}
-        additionalDescription={metadata.description}
-      />
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-gray-50/30">
         {/* Premium Industrial Header */}
         <div className="relative bg-gradient-to-r from-gray-900 via-blue-900 to-slate-900 text-white overflow-hidden">

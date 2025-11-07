@@ -40,9 +40,10 @@ export interface Product {
 // -------------------- MAIN SEO CONFIG --------------------
 export const seoConfig = {
   defaults: {
-    title: "SellxStock | Buy & Sell Industrial Scrap Materials Online - MEP Marketplace",
+    title:
+      "SellxStock | Buy & Sell Industrial Scrap Materials Online - MEP Marketplace",
     description:
-      "India's leading B2B platform for mechanical, electrical, and plumbing scrap materials. Connect with verified buyers & sellers of industrial scrap. Quality assured materials with secure transactions.",
+      "SellXStock is India’s trusted B2B wholesale marketplace for sellers to upload products, connect with buyers, and grow business online.",
     keywords:
       "industrial scrap materials, buy scrap mechanical, sell electrical scrap, plumbing materials scrap, MEP scrap marketplace, industrial waste recycling, scrap buyers India, scrap sellers platform, mechanical scrap, electrical scrap, plumbing scrap, industrial materials marketplace",
     author: "SellxStock Team",
@@ -54,62 +55,91 @@ export const seoConfig = {
   },
 
   // -------------------- STATIC PAGE SEO --------------------
-pages: {
-  home: {
-    title: "SellxStock | Buy & Sell Industrial Scrap Materials - MEP Marketplace India",
-    description:
-      "India's #1 B2B platform for mechanical, electrical & plumbing scrap materials. 5000+ verified buyers & sellers.",
-    keywords:
-      "industrial scrap marketplace, buy scrap materials online, sell industrial waste, MEP materials India",
-    alternates: { canonical: "https://www.sellxstock.com" }, // ✅ added
-  },
+  pages: {
+    home: {
+      title:
+        "SellxStock | Buy & Sell Industrial Scrap Materials - MEP Marketplace India",
+      description:
+        "India's #1 B2B platform for mechanical, electrical & plumbing scrap materials. 5000+ verified buyers & sellers.",
+      keywords:
+        "industrial scrap marketplace, buy scrap materials online, sell industrial waste, MEP materials India",
+      alternates: { canonical: "https://www.sellxstock.com" },
+    },
 
-  contact: {
-    title: "Contact SellxStock | Industrial Scrap Materials Support & Sales Team",
-    description:
-      "Get in touch with SellxStock for industrial scrap material enquiries, technical support, or partnership opportunities.",
-    keywords:
-      "contact SellxStock, industrial scrap support, MEP materials helpline",
-    alternates: { canonical: "https://www.sellxstock.com/contact" },
-  },
+    about: {
+      title: "About SellxStock | Industrial Scrap Marketplace",
+      description:
+        "SellxStock is a secure and innovative scrap marketplace offering real-time auctions, verified buyers & sellers, and seamless transactions.",
+      keywords:
+        "about SellxStock, scrap marketplace, industrial scrap trading platform, real-time auctions",
+      alternates: { canonical: "https://www.sellxstock.com/about" },
+    },
 
-  privacy: {
-    title: "Privacy Policy | SellxStock - Industrial Scrap Materials Data Protection",
-    description:
-      "SellxStock privacy policy for industrial scrap materials platform. Learn how we protect your business data.",
-    keywords:
-      "SellxStock privacy policy, industrial data protection, scrap trading security",
-    alternates: { canonical: "https://www.sellxstock.com/privacy-policy" },
-  },
+    contact: {
+      title:
+        "Contact SellxStock | Industrial Scrap Materials Support & Sales Team",
+      description:
+        "Get in touch with SellxStock for industrial scrap material enquiries, technical support, or partnership opportunities.",
+      keywords:
+        "contact SellxStock, industrial scrap support, MEP materials helpline",
+      alternates: { canonical: "https://www.sellxstock.com/contact" },
+    },
 
-  terms: {
-    title: "Terms & Conditions | SellxStock Industrial Scrap Materials Platform",
-    description:
-      "Read SellxStock terms and conditions for industrial scrap material trading.",
-    keywords:
-      "SellxStock terms conditions, industrial scrap platform rules, MEP marketplace terms",
-    alternates: { canonical: "https://www.sellxstock.com/terms-and-conditions" },
-  },
+    privacy: {
+      title:
+        "Privacy Policy | SellxStock - Industrial Scrap Materials Data Protection",
+      description:
+        "SellxStock privacy policy for industrial scrap materials platform. Learn how we protect your business data.",
+      keywords:
+        "SellxStock privacy policy, industrial data protection, scrap trading security",
+      alternates: { canonical: "https://www.sellxstock.com/privacy-policy" },
+    },
 
-  enquire: {
-    title: "Enquiry Form | SellxStock",
-    description:
-      "Submit your enquiry for scrap or industrial materials directly on SellxStock.",
-    keywords:
-      "SellXStock enquiry, scrap material enquiry, industrial buying form",
-    alternates: { canonical: "https://www.sellxstock.com/enquiry-form" },
-  },
-} as PageSEOConfig,
+    terms: {
+      title:
+        "Terms & Conditions | SellxStock Industrial Scrap Materials Platform",
+      description:
+        "Read SellxStock terms and conditions for industrial scrap material trading.",
+      keywords:
+        "SellxStock terms conditions, industrial scrap platform rules, MEP marketplace terms",
+      alternates: {
+        canonical: "https://www.sellxstock.com/terms-and-conditions",
+      },
+    },
+
+    inquiry: {
+      title: "Enquiry Form | SellxStock",
+      description:
+        "Submit your enquiry for scrap or industrial materials directly on SellxStock.",
+      keywords:
+        "SellXStock enquiry, scrap material enquiry, industrial buying form",
+      alternates: { canonical: "https://www.sellxstock.com/inquiry" },
+    },
+  } as PageSEOConfig,
 
   // -------------------- DYNAMIC SEO GENERATORS --------------------
   dynamic: {
-    slug: (slug: string, pageType: string = "Industrial Scrap Materials"): SEOData => ({
-      title: `${slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " ")} | ${pageType} - SellxStock`,
-      description: `Buy and sell ${slug.replace(/-/g, " ")} scrap materials on India's leading industrial marketplace.`,
-      keywords: `${slug} scrap, ${slug.replace(/-/g, " ")} materials, industrial ${slug}, MEP ${slug}`,
+    slug: (
+      slug: string,
+      pageType: string = "Industrial Scrap Materials"
+    ): SEOData => ({
+      title: `${
+        slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " ")
+      } | ${pageType} - SellxStock`,
+      description: `Buy and sell ${slug.replace(
+        /-/g,
+        " "
+      )} scrap materials on India's leading industrial marketplace.`,
+      keywords: `${slug} scrap, ${slug.replace(
+        /-/g,
+        " "
+      )} materials, industrial ${slug}, MEP ${slug}`,
       openGraph: {
         title: `${slug.replace(/-/g, " ")} Scrap | SellxStock`,
-        description: `Connect with verified buyers and sellers of ${slug.replace(/-/g, " ")} scrap materials.`,
+        description: `Connect with verified buyers and sellers of ${slug.replace(
+          /-/g,
+          " "
+        )} scrap materials.`,
         url: `https://www.sellxstock.com/${slug}`,
         type: "product",
       },
@@ -117,7 +147,10 @@ pages: {
         "@context": "https://schema.org",
         "@type": "Product",
         name: `${slug.replace(/-/g, " ")} Scrap Materials`,
-        description: `High-quality ${slug.replace(/-/g, " ")} scrap materials available for trading.`,
+        description: `High-quality ${slug.replace(
+          /-/g,
+          " "
+        )} scrap materials available for trading.`,
       },
     }),
 
@@ -147,11 +180,15 @@ pages: {
 
     product: (product: Product): SEOData => ({
       title: `${product.name} | ${product.category} Scrap Materials - SellxStock`,
-      description: `Buy or sell ${product.name} ${product.category.toLowerCase()} scrap material.`,
+      description: `Buy or sell ${
+        product.name
+      } ${product.category.toLowerCase()} scrap material.`,
       keywords: `${product.name} scrap, buy ${product.name}, sell ${product.name}`,
       openGraph: {
         title: `${product.name} Scrap | SellxStock`,
-        description: `Trade ${product.name} ${product.category.toLowerCase()} scrap materials.`,
+        description: `Trade ${
+          product.name
+        } ${product.category.toLowerCase()} scrap materials.`,
         url: `https://www.sellxstock.com/product/${product.id}`,
         type: "product",
         images: product.image ? [{ url: product.image }] : [],
@@ -162,13 +199,18 @@ pages: {
   // -------------------- COMPONENT SEO --------------------
   components: {
     footer: {
-      title: "SellxStock | Industrial Scrap Marketplace - Useful Links & Resources",
+      title:
+        "SellxStock | Industrial Scrap Marketplace - Useful Links & Resources",
       description:
         "Explore SellxStock footer for important links, resources, and information about industrial scrap materials trading.",
     },
     enquireForm: (productName?: string, category?: string): SEOData => ({
-      title: `Quick Enquiry - ${productName || "Industrial Scrap Materials"} | SellxStock`,
-      description: `Submit quick enquiry for ${productName || "industrial scrap materials"}${category ? ` in ${category}` : ""}.`,
+      title: `Quick Enquiry - ${
+        productName || "Industrial Scrap Materials"
+      } | SellxStock`,
+      description: `Submit quick enquiry for ${
+        productName || "industrial scrap materials"
+      }${category ? ` in ${category}` : ""}.`,
     }),
   },
 };
@@ -200,7 +242,10 @@ export const generateDynamicSeo = (
     case "category":
       return seoConfig.dynamic.category(args[0] as string);
     case "subcategory":
-      return seoConfig.dynamic.subcategory(args[0] as string, args[1] as string);
+      return seoConfig.dynamic.subcategory(
+        args[0] as string,
+        args[1] as string
+      );
     case "product":
       return seoConfig.dynamic.product(args[0] as Product);
     default:
@@ -213,7 +258,9 @@ export const generateComponentSeo = <
   K extends keyof typeof seoConfig.components
 >(
   component: K,
-  ...args: typeof seoConfig.components[K] extends (...a: infer P) => SEOData ? P : []
+  ...args: (typeof seoConfig.components)[K] extends (...a: infer P) => SEOData
+    ? P
+    : []
 ): SEOData => {
   const componentConfig = seoConfig.components[component];
 
@@ -226,8 +273,6 @@ export const generateComponentSeo = <
   // ✅ Static SEO object case
   return componentConfig as SEOData;
 };
-
-
 
 // -------------------- DEFAULT META DATA --------------------
 export const defaultOpenGraph = {

@@ -1,14 +1,44 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
 import EnquireForm from "../components/EnquireForm";
 import { FaShieldAlt, FaClock, FaUsers, FaStar } from "react-icons/fa";
 
-export default function EnquirePage() {
-  const params = useSearchParams();
-  const productId = params.get("productId") || "";
-  const slug = params.get("slug") || "";
+export const metadata = {
+  title: "Send Enquiry | SellXStock",
+  description:
+    "Send an enquiry and get competitive quotes from verified buyers within 24 hours. Best prices, fast responses, and trusted scrap trading marketplace.",
+  metadataBase: new URL("https://www.sellxstock.com"),
+  alternates: {
+    canonical: "https://www.sellxstock.com/inquiry",
+  },
+  openGraph: {
+    title: "Send Enquiry | SellXStock",
+    description:
+      "Connect with verified industrial scrap buyers and receive multiple competitive quotes instantly.",
+    url: "https://www.sellxstock.com/inquiry",
+    siteName: "SellXStock",
+    images: [
+      {
+        url: "https://www.sellxstock.com/og-banner.jpg",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Send Enquiry | SellXStock",
+    description:
+      "Request quotes from verified buyers and get the best scrap prices instantly.",
+    images: ["https://www.sellxstock.com/og-banner.jpg"],
+  },
+};
+
+
+
+export default function EnquirePage({ searchParams }: { searchParams: { productId?: string; slug?: string } }) {
+  const productId = searchParams?.productId || "";
+  const slug = searchParams?.slug || "";
 
   const features = [
     {
@@ -34,85 +64,66 @@ export default function EnquirePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-16">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl md:text-6xl font-bold text-gray-900 mb-6"
-          >
-            Get Competitive <span className="text-green-600">Quotes</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-gray-600 max-w-3xl mx-auto mb-8"
-          >
-            Connect with verified buyers and get the best prices for your
-            industrial scrap materials. Multiple quotes delivered within 24
-            hours.
-          </motion.p>
+    <>
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden py-16">
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+              Get Competitive <span className="text-green-600">Quotes</span>
+            </h1>
 
-          {/* Enquire Form Component */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="max-w-md mx-auto"
-          >
-            <EnquireForm productId={productId} slug={slug} variant="inline" />
-          </motion.div>
-        </div>
-      </section>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+              Connect with verified buyers and get the best prices for your industrial scrap materials.
+              Multiple quotes delivered within 24 hours.
+            </p>
 
-      {/* Features Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-              className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300"
-            >
-              <div className="flex items-center space-x-4">
-                <div className="text-2xl">{feature.icon}</div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm">{feature.description}</p>
+            <div className="max-w-md mx-auto">
+              <EnquireForm productId={productId} slug={slug} variant="inline" />
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="max-w-7xl mx-auto px-4 py-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300"
+              >
+                <div className="flex items-center space-x-4">
+                  <div className="text-2xl">{feature.icon}</div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">{feature.title}</h3>
+                    <p className="text-gray-600 text-sm">{feature.description}</p>
+                  </div>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="bg-gradient-to-r from-green-600 to-blue-600 text-white py-16"
-      >
-        <div className="max-w-4xl mx-auto text-center px-4">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready to Get the Best Price for Your Scrap?
-          </h2>
-          <p className="text-xl mb-8 opacity-90">
-            Join thousands of satisfied sellers who trust SellXStock
-          </p>
-          <div className="flex items-center justify-center">
-            <EnquireForm productId={productId} slug={slug} variant="inline" />
+            ))}
           </div>
-        </div>
-      </motion.section>
-    </div>
+        </section>
+
+        {/* CTA */}
+        <section className="bg-gradient-to-r from-green-600 to-blue-600 text-white py-16">
+          <div className="max-w-4xl mx-auto text-center px-4">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Ready to Get the Best Price for Your Scrap?
+            </h2>
+            <p className="text-xl mb-8 opacity-90">
+              Join thousands of satisfied sellers who trust SellXStock
+            </p>
+
+            <div className="flex justify-center">
+              <EnquireForm productId={productId} slug={slug} variant="inline" />
+            </div>
+
+            <div className="mt-6">
+              <EnquireForm productId="inquiry" slug="inquiry" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

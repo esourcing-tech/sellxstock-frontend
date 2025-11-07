@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import ProductList from "./components/ProductList";
 import { useSearch } from "./components/context/SearchContext";
 import { Product } from "./components/product";
-import SEO from "./components/SEO";
-
+import SeoHead from "./(seo)/SeoHead";
 interface ApiResponse {
   items: Product[];
   total: number;
@@ -68,7 +67,11 @@ const Page = () => {
 
   return (
     <>
-      <SEO page="home" />
+      <SeoHead
+        title="SellxStock | Buy & Sell Industrial Scrap Materials"
+        description="India's trusted industrial scrap marketplace. Buy & sell mechanical, electrical & plumbing scrap materials."
+        canonical="https://www.sellxstock.com"
+      />
       <div className="p-4 bg-gray-100 min-h-screen">
         {products.length > 0 ? (
           <ProductList

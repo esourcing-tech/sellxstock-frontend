@@ -10,9 +10,12 @@ import {
   FaShieldAlt,
   FaWhatsapp,
   FaPaperPlane,
+  FaCheckCircle,
+  FaClock,
+  FaHeadset,
 } from "react-icons/fa";
-import SEO from "../components/SEO";
 import { Toaster, toast } from "react-hot-toast";
+import SeoHead from "../(seo)/SeoHead";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -94,7 +97,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <SEO page="contact" />
+      <SeoHead />
 
       {/* Toast Container - Single toast at a time */}
       <Toaster
@@ -116,16 +119,50 @@ export default function ContactPage() {
 
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
         {/* Header Section */}
-        <div className="bg-white shadow-sm border-b">
-          <div className="max-w-7xl mx-auto px-4 py-6">
-            <div className="text-center">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                Get In <span className="text-blue-600">Touch</span>
+        <div className="relative bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
+          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="relative max-w-7xl mx-auto px-4 py-16 lg:py-20">
+            <div className="text-center max-w-4xl mx-auto">
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
+                <FaHeadset className="text-blue-300" />
+                <span className="text-sm font-medium text-blue-100">24/7 Customer Support</span>
+              </div>
+              
+              <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                Connect With <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Industry Leaders</span>
               </h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Connect with Indias leading scrap metal experts. Get competitive
-                prices and professional recycling solutions.
+              
+              <p className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+                Partner with India&apos;s premier scrap metal experts. Get competitive pricing, 
+                professional recycling solutions, and exceptional service.
               </p>
+            </div>
+          </div>
+          
+          {/* Decorative elements */}
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-indigo-500"></div>
+        </div>
+
+        {/* Stats Bar */}
+        <div className="bg-white border-b border-gray-200">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-6">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">500+</div>
+                <div className="text-sm text-gray-600">Satisfied Clients</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">24/7</div>
+                <div className="text-sm text-gray-600">Quick Response</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">100%</div>
+                <div className="text-sm text-gray-600">Transparent Pricing</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">15+</div>
+                <div className="text-sm text-gray-600">Years Experience</div>
+              </div>
             </div>
           </div>
         </div>

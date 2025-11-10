@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import axios from "axios";
-import { useRouter } from "next/navigation";
 
 interface Product {
   id: string;
@@ -38,40 +37,45 @@ const ProductCard = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  const router = useRouter();
-
-  async function fetchProducts() {
+  // ✅ Reusable fetch function (memoized)
+  const fetchProducts = useCallback(async () => {
     setLoading(true);
+    try {
+      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
+        params: {
+          q: query || undefined,
+          page,
+          limit: 12,
+        },
+        headers: {
+          "Cache-Control": "no-store", // 🧠 disable cache
+        },
+      });
 
-try {
-  const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
-    params: {
-      q: query,
-      page: page,
-      limit: 12,
-    },
-    headers: {
-      "Cache-Control": "no-store", // optional: cache prevent karne ke liye
-    },
-  });
+      const data: ApiResponse = res.data;
+      setProducts(data.items);
+      setTotalPages(data.pages);
+    } catch (err) {
+      console.error("Error fetching products:", err);
+      setProducts([]);
+      setTotalPages(1);
+    } finally {
+      setLoading(false);
+    }
+  }, [query, page]);
 
-  const data: ApiResponse = res.data; // axios automatically parses JSON
-  setProducts(data.items);
-  setTotalPages(data.pages);
-} catch (err) {
-  console.error(err);
-  setProducts([]);
-  setTotalPages(1);
-} finally {
-  setLoading(false);
-}
-
-  }
-
+  // ✅ Fetch whenever page or query changes
   useEffect(() => {
     fetchProducts();
-  }, [page,]);
+  }, [fetchProducts]);
 
+  // ✅ Refresh automatically every 30s (in case product added)
+  useEffect(() => {
+    const interval = setInterval(fetchProducts, 30000); // 30 seconds
+    return () => clearInterval(interval);
+  }, [fetchProducts]);
+
+  // ✅ Handle Search Submit
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setPage(1);
@@ -131,16 +135,21 @@ try {
               whileHover={{ scale: 1.03 }}
             >
               {/* Image */}
-              {p.imageUrl && (
-                <div className="relative w-full h-40 sm:h-48 md:h-56">
+              <div className="relative w-full h-40 sm:h-48 md:h-56 bg-gray-100">
+                {p.imageUrl ? (
                   <Image
-                    src={p.imageUrl}
+                    unoptimized // ✅ disables Next.js image cache
+                    src={`${p.imageUrl}?t=${Date.now()}`} // 🔁 cache-busting query
                     alt={p.name}
                     fill
                     className="object-contain"
                   />
-                </div>
-              )}
+                ) : (
+                  <div className="flex items-center justify-center h-full text-gray-500 text-sm">
+                    No Image
+                  </div>
+                )}
+              </div>
 
               {/* Details */}
               <div className="p-3 sm:p-4 flex flex-col flex-grow">
@@ -164,12 +173,11 @@ try {
                 {/* Action */}
                 <motion.div whileTap={{ scale: 0.95 }}>
                   <Link
-  href={`/products/${p.slug || p.id}`} // fallback to id if slug missing
-  className="mt-4 inline-block text-center bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition text-sm sm:text-base"
->
-  View Details
-</Link>
-
+                    href={`/products/${p.slug || p.id}`}
+                    className="mt-4 inline-block text-center bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition text-sm sm:text-base"
+                  >
+                    View Details
+                  </Link>
                 </motion.div>
               </div>
             </motion.li>
@@ -186,15 +194,17 @@ try {
       >
         <motion.button
           disabled={page === 1}
-          onClick={() => setPage((p) => p - 1)}
+          onClick={() => setPage((p) => Math.max(1, p - 1))}
           whileTap={{ scale: 0.9 }}
           className="px-4 py-2 border rounded-lg bg-white shadow disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 w-full sm:w-auto"
         >
           Prev
         </motion.button>
+
         <span className="text-gray-700 font-medium text-sm sm:text-base">
           Page {page} of {totalPages}
         </span>
+
         <motion.button
           disabled={page === totalPages}
           onClick={() => setPage((p) => p + 1)}

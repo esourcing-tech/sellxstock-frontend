@@ -21,7 +21,7 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
       {products.length === 0 ? (
         <p className="text-center text-gray-600">No products found</p>
       ) : (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-6">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {products.map((product) => (
             <li
               key={product.id}
@@ -30,7 +30,8 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
               {product.imageUrl ? (
                 <div className="relative w-full h-40 sm:h-48 md:h-56">
                   <Image
-                    src={product.imageUrl}
+                    unoptimized // ✅ disables Next.js caching
+                    src={`${product.imageUrl}?t=${Date.now()}`} // 🔁 cache bust
                     alt={product.name || "Product image"}
                     fill
                     className="object-contain"
@@ -65,23 +66,23 @@ const ProductList = ({ products, loading, page, totalPages, setPage }: ProductLi
       )}
 
       {/* Pagination */}
-      <div className="flex justify-center items-center flex-wrap gap-2 sm:gap-4 mt-6 text-black">
+      <div className="flex justify-center items-center flex-wrap gap-3 mt-6 text-black">
         <button
           disabled={page === 1}
           onClick={() => setPage((p) => p - 1)}
-          className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
+          className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50"
         >
           Prev
         </button>
 
-        <span className="px-3 py-1 text-sm sm:text-base font-medium whitespace-nowrap">
+        <span className="px-3 py-1 text-sm font-medium whitespace-nowrap">
           Page {page} of {totalPages}
         </span>
 
         <button
           disabled={page === totalPages}
           onClick={() => setPage((p) => p + 1)}
-          className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50 cursor-pointer transition w-auto min-w-[90px] text-sm sm:text-base"
+          className="px-4 py-2 border border-gray-400 rounded-lg hover:bg-gray-100 disabled:opacity-50"
         >
           Next
         </button>

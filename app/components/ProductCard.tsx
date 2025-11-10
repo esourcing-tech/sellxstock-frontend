@@ -38,31 +38,29 @@ const ProductCard = () => {
   const [totalPages, setTotalPages] = useState(1);
 
   // ✅ Reusable fetch function (memoized)
-  const fetchProducts = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
-        params: {
-          q: query || undefined,
-          page,
-          limit: 12,
-        },
-        headers: {
-          "Cache-Control": "no-store", // 🧠 disable cache
-        },
-      });
+const fetchProducts = useCallback(async () => {
+  setLoading(true);
+  try {
+    const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
+      params: { q: query || undefined, page, limit: 12 },
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0",
+      },
+    });
 
-      const data: ApiResponse = res.data;
-      setProducts(data.items);
-      setTotalPages(data.pages);
-    } catch (err) {
-      console.error("Error fetching products:", err);
-      setProducts([]);
-      setTotalPages(1);
-    } finally {
-      setLoading(false);
-    }
-  }, [query, page]);
+    const data: ApiResponse = res.data;
+    setProducts(data.items);
+    setTotalPages(data.pages);
+  } catch (err) {
+    console.error("Error fetching products:", err);
+    setProducts([]);
+  } finally {
+    setLoading(false);
+  }
+}, [query, page]);
+
 
   // ✅ Fetch whenever page or query changes
   useEffect(() => {

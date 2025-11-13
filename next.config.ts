@@ -1,13 +1,17 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  images: {
-    remotePatterns: [
+// next.config.js
+module.exports = {
+  async redirects() {
+    return [
       {
-        protocol: "https",
-        hostname: "sellstock.s3.ap-south-1.amazonaws.com",
+        source: '/(.*)',
+        has: [{ type: 'host', value: 'http://sellxstock.com' }],
+        destination: 'https://sellxstock.com/:path*',
+        permanent: true,
       },
-    ],
+    ];
   },
 };
 
-export default nextConfig;
+
+

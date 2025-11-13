@@ -67,25 +67,32 @@ const Page = () => {
 
   return (
     <>
-      <SeoHead
-        title="SellxStock | Buy & Sell Industrial Scrap Materials"
-        description="India's trusted industrial scrap marketplace. Buy & sell mechanical, electrical & plumbing scrap materials."
-        canonical="https://www.sellxstock.com"
+  <SeoHead
+    title="SellxStock | Buy & Sell Industrial Scrap Materials"
+    description="Buy and sell verified industrial scrap materials at best prices. Explore metal, machinery, and electrical scrap across India."
+    canonical="https://www.sellxstock.com"
+  />
+
+  {/* SEO H1 Added */}
+  <h1 className="text-center text-2xl font-bold text-gray-800 mt-4">
+    Buy & Sell Industrial Scrap Materials in India – SellxStock
+  </h1>
+
+  <div className="p-4 bg-gray-100 min-h-screen">
+    {products.length > 0 ? (
+      <ProductList
+        products={products}
+        loading={loading}
+        page={page}
+        totalPages={totalPages}
+        setPage={setPage}
       />
-      <div className="p-4 bg-gray-100 min-h-screen">
-        {products.length > 0 ? (
-          <ProductList
-            products={products}
-            loading={loading}
-            page={page}
-            totalPages={totalPages}
-            setPage={setPage}
-          />
-        ) : (
-          <div className="text-center text-gray-500">No products found</div>
-        )}
-      </div>
-    </>
+    ) : (
+      <div className="text-center text-gray-500">No products found</div>
+    )}
+  </div>
+</>
+
   );
 };
 

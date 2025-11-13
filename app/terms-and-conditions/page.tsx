@@ -29,6 +29,9 @@ import {
   FaDatabase,
   FaRocket,
 } from "react-icons/fa";
+import dynamic from "next/dynamic";
+const SEO = dynamic(() => import("../components/SEO"), { ssr: true });
+
 
 interface SEOProps {
   title: string;
@@ -40,9 +43,18 @@ interface SEOProps {
 export const metadata = {
   title: "Terms & Conditions | SellxStock",
   description:
-    "Read the Terms & Conditions of SellxStock for safe buying and selling of industrial materials.",
+    "Read SellxStock's Terms & Conditions for secure, transparent and professional trading of excess industrial materials across mechanical, electrical and plumbing sectors.",
   alternates: { canonical: "https://www.sellxstock.com/terms-and-conditions" },
+  openGraph: {
+    title: "Terms & Conditions | SellxStock",
+    description:
+      "Read SellxStock's Terms & Conditions for secure, transparent and professional trading of industrial materials.",
+    url: "https://www.sellxstock.com/terms-and-conditions",
+    siteName: "SellxStock",
+    type: "website",
+  },
 };
+
 
 // Reusable Section Component
 type TermsSectionProps = {
@@ -149,6 +161,12 @@ const InfoCard = ({
 export default function TermsPage() {
   return (
     <>
+    <SEO
+  page="terms"
+  additionalTitle="Terms & Conditions | SellxStock"
+  additionalDescription="Review SellxStock's Terms & Conditions for secure, transparent, and verified industrial scrap material trading."
+/>
+
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-gray-50/30">
         {/* Premium Industrial Header */}
         <div className="relative bg-gradient-to-r from-gray-900 via-blue-900 to-slate-900 text-white overflow-hidden">

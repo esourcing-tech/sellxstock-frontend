@@ -15,22 +15,20 @@ import {
   FaHandshake,
   FaCog,
 } from "react-icons/fa";
+import dynamic from "next/dynamic";
+const SEO = dynamic(() => import("../components/SEO"), { ssr: true });
+
 
 
 export const metadata = {
   title: "Privacy Policy | SellxStock",
   description:
-    "SellxStock's Privacy Policy to understand how your personal and business data is collected, stored, protected, and used on our secure B2B Scrap Marketplace platform.",
-  keywords: [
-    "SellxStock privacy policy",
-    "B2B data privacy",
-    "Scrap marketplace privacy policy",
-  ],
+    "Understand how SellxStock securely collects, processes, and protects business and personal data with enterprise-grade measures on India’s trusted B2B scrap marketplace.",
   alternates: { canonical: "https://www.sellxstock.com/privacy-policy" },
   openGraph: {
     title: "Privacy Policy | SellxStock",
     description:
-      "Learn how SellxStock manages, protects, and processes user and business data on our secure B2B scrap trading marketplace.",
+      "Understand how SellxStock securely collects, processes, and protects business and personal data with enterprise-grade measures.",
     url: "https://www.sellxstock.com/privacy-policy",
     siteName: "SellxStock",
     type: "website",
@@ -39,9 +37,10 @@ export const metadata = {
     card: "summary",
     title: "Privacy Policy | SellxStock",
     description:
-      "Understand how SellxStock securely handles your business and personal data.",
+      "Understand how SellxStock securely collects, processes, and protects business and personal data.",
   },
 };
+
 
 
 export default function PrivacyPage() {
@@ -140,6 +139,11 @@ export default function PrivacyPage() {
 
   return (
     <>
+     <SEO
+        page="privacy"
+        additionalTitle="Privacy Policy | SellxStock"
+        additionalDescription="Understand how SellxStock collects, processes, and protects your business data with enterprise-grade security on India’s trusted B2B scrap marketplace."
+      />
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-green-50/20">
         {/* Industrial Header */}
         <div className="bg-gradient-to-r from-gray-900 to-green-800 text-white relative overflow-hidden">

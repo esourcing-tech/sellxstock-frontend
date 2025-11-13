@@ -9,6 +9,7 @@ import { FiPackage, FiImage } from "react-icons/fi";
 import { locationDataIndiaCity } from "@/utils/locationData";
 import { categoryMap } from "@/app/utils/categoryMap";
 import toast from "react-hot-toast";
+import Head from "next/head";
 
 export interface City {
   name: string;
@@ -217,6 +218,10 @@ export default function AdminEditPage() {
 
 
   return (
+    <>
+    <Head>
+        <meta name="robots" content="noindex,nofollow" />
+      </Head>
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-10 font-sans">
       <motion.form
         initial={{ opacity: 0, y: 20 }}
@@ -553,5 +558,6 @@ export default function AdminEditPage() {
         )}
       </motion.form>
     </div>
+    </>
   );
 }

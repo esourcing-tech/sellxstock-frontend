@@ -30,6 +30,58 @@ export const categoryMap: Record<string, string[]> = {
     "Binding Wire",
   ],
 
+    "Industrial Scrap": [
+    "Metal Drums Scrap",
+    "Industrial Machinery Scrap",
+    "Factory Equipment Scrap",
+    "Plant Decommissioning Scrap",
+    "Manufacturing Waste Scrap",
+    "Processing Equipment Scrap",
+    "Industrial Pipes Scrap",
+    "Boiler Scrap",
+    "Heat Exchanger Scrap",
+    "Tank Scrap",
+    "Reactor Vessel Scrap",
+    "Industrial Structure Scrap",
+    "Conveyor System Scrap",
+    "Production Line Scrap",
+    "Industrial Furnace Scrap",
+    "Dust Collector Scrap",
+    "Industrial Fan Scrap",
+    "Compressor Scrap",
+    "Pump Scrap",
+    "Valve Scrap",
+    "Industrial Motor Scrap",
+    "Gearbox Scrap",
+    "Industrial Wiring Scrap",
+    "Control Panel Scrap",
+    "Transformer Scrap"
+  ],
+
+    // 🔥 IRON & CAST IRON SCRAP
+  "Iron Scrap": [
+    "Cast Iron Scrap",
+    "Pig Iron Scrap",
+    "Wrought Iron Scrap",
+    "Ductile Iron Scrap",
+    "Malleable Iron Scrap",
+    "Gray Iron Scrap",
+    "White Iron Scrap",
+    "Iron Casting Scrap",
+    "Iron Pipe Scrap",
+    "Iron Plate Scrap",
+    "Iron Machinery Scrap",
+    "Engine Block Scrap",
+    "Cylinder Head Scrap",
+    "Manifold Scrap",
+    "Brake Drum Scrap",
+    "Gear Scrap",
+    "Pump Body Scrap",
+    "Valve Body Scrap",
+    "Municipal Cast Iron Scrap",
+    "Construction Iron Scrap"
+  ],
+
   // ⚙️ Non-Ferrous Metals
   "Non-Ferrous Metals": [
     "Copper",
@@ -238,6 +290,208 @@ export const categoryMap: Record<string, string[]> = {
     "Welding Tools",
     "Tool Boxes",
     "Drill Bits",
+  ],
+
+    // 🟡 ALUMINIUM SCRAP
+  "Aluminium Scrap": [
+    "Aluminium Extrusion Scrap",
+    "Aluminium Sheet Scrap",
+    "Aluminium Plate Scrap",
+    "Aluminium Foil Scrap",
+    "Aluminium Casting Scrap",
+    "Aluminium Turning Scrap",
+    "Aluminium Cable Scrap",
+    "Aluminium Wire Scrap",
+    "Aluminium Utensil Scrap",
+    "Aluminium Window Scrap",
+    "Aluminium Door Scrap",
+    "Aluminium Profile Scrap",
+    "Aluminium Alloy Scrap",
+    "Aluminium Can Scrap",
+    "Aluminium Industrial Scrap",
+    "Aluminium Automotive Scrap",
+    "Aluminium Aerospace Scrap"
+  ],
+
+    // 🟤 COPPER SCRAP
+  "Copper Scrap": [
+    "Copper Wire Scrap",
+    "Copper Cable Scrap",
+    "Copper Pipe Scrap",
+    "Copper Tube Scrap",
+    "Copper Sheet Scrap",
+    "Copper Plate Scrap",
+    "Copper Busbar Scrap",
+    "Copper Transformer Scrap",
+    "Copper Motor Scrap",
+    "Copper Turnings Scrap",
+    "Copper Millberry Scrap",
+    "Copper #1 Scrap",
+    "Copper #2 Scrap",
+    "Copper Alloy Scrap",
+    "Copper Radiator Scrap",
+    "Copper Utensil Scrap",
+    "Copper Electrical Scrap",
+    "Copper Industrial Scrap"
+  ],
+
+  
+  // 🚗 AUTOMOTIVE SCRAP
+  "Automotive Scrap": [
+    "Car Body Scrap",
+    "Truck Body Scrap",
+    "Vehicle Frame Scrap",
+    "Engine Scrap",
+    "Transmission Scrap",
+    "Axle Scrap",
+    "Rim Scrap",
+    "Chassis Scrap",
+    "Auto Body Parts Scrap",
+    "Car Shell Scrap",
+    "White Goods Scrap",
+    "Auto Shredder Scrap",
+    "ELV Scrap (End-of-Life Vehicle)",
+    "Auto Component Scrap",
+    "Brake System Scrap",
+    "Suspension Scrap",
+    "Exhaust System Scrap"
+  ],
+
+  // 🏗️ CONSTRUCTION SCRAP
+  "Construction Scrap": [
+    "Structural Steel Scrap",
+    "Rebar Scrap",
+    "Beam Scrap",
+    "Column Scrap",
+    "Girder Scrap",
+    "Roofing Scrap",
+    "Siding Scrap",
+    "Bridge Scrap",
+    "Demolition Scrap",
+    "Construction Waste Scrap",
+    "Scaffolding Scrap",
+    "Formwork Scrap",
+    "Construction Equipment Scrap",
+    "Rebar Cutting Scrap",
+    "Construction Site Scrap"
+  ],
+
+  // 🛢️ OIL & GAS INDUSTRY SCRAP
+  "Oil & Gas Scrap": [
+    "Pipeline Scrap",
+    "Oil Tank Scrap",
+    "Gas Cylinder Scrap",
+    "Drilling Equipment Scrap",
+    "Refinery Equipment Scrap",
+    "Petrochemical Scrap",
+    "Offshore Platform Scrap",
+    "Wellhead Equipment Scrap",
+    "Valve Scrap (Oil & Gas)",
+    "Flange Scrap",
+    "Heat Exchanger Scrap",
+    "Pressure Vessel Scrap",
+    "Storage Tank Scrap"
+  ],
+
+   // ⚡ ELECTRICAL & ELECTRONIC SCRAP
+  "Electrical Scrap": [
+    "Electric Motor Scrap",
+    "Transformer Scrap",
+    "Generator Scrap",
+    "Control Panel Scrap",
+    "Switchgear Scrap",
+    "Cable Scrap",
+    "Wire Scrap",
+    "Battery Scrap",
+    "Electronic Scrap",
+    "PCB Scrap",
+    "Computer Scrap",
+    "Appliance Scrap",
+    "UPS Scrap",
+    "Inverter Scrap",
+    "Stator Scrap",
+    "Rotor Scrap",
+    "Armature Scrap"
+  ],
+
+  // 🔧 MACHINERY & EQUIPMENT SCRAP
+  "Machinery Scrap": [
+    "CNC Machine Scrap",
+    "Lathe Scrap",
+    "Milling Machine Scrap",
+    "Press Machine Scrap",
+    "Injection Molding Scrap",
+    "Industrial Robot Scrap",
+    "Conveyor Scrap",
+    "Packaging Machine Scrap",
+    "Textile Machine Scrap",
+    "Printing Machine Scrap",
+    "Food Processing Machine Scrap",
+    "Pharma Machine Scrap",
+    "Agricultural Equipment Scrap"
+  ],
+
+  // 🏠 HOUSEHOLD & COMMERCIAL SCRAP
+  "Household Scrap": [
+    "Appliance Scrap",
+    "Furniture Scrap",
+    "Utensil Scrap",
+    "Kitchenware Scrap",
+    "Plumbing Scrap",
+    "Fixture Scrap",
+    "Hardware Scrap",
+    "Tool Scrap",
+    "Garden Equipment Scrap",
+    "Office Equipment Scrap"
+  ],
+
+   // 🔋 BATTERY SCRAP
+  "Battery Scrap": [
+    "Lead Acid Battery Scrap",
+    "Car Battery Scrap",
+    "Industrial Battery Scrap",
+    "UPS Battery Scrap",
+    "Lithium Battery Scrap",
+    "Nickel Battery Scrap",
+    "Battery Plate Scrap"
+  ],
+
+  // ⚙️ TURNINGS & SWARF
+  "Turnings & Swarf": [
+    "Steel Turnings",
+    "Aluminium Turnings",
+    "Copper Turnings",
+    "Brass Turnings",
+    "Stainless Steel Turnings",
+    "Cast Iron Turnings",
+    "Mixed Turnings",
+    "Swarf Scrap",
+    "Borings Scrap",
+    "Machine Shop Scrap"
+  ],
+
+    // ⭐ STAINLESS STEEL SCRAP
+  "Stainless Steel Scrap": [
+    "SS 304 Scrap",
+    "SS 316 Scrap",
+    "SS 202 Scrap",
+    "SS 409 Scrap",
+    "SS 430 Scrap",
+    "SS 310 Scrap",
+    "SS 321 Scrap",
+    "SS 410 Scrap",
+    "SS Plate Scrap",
+    "SS Sheet Scrap",
+    "SS Pipe Scrap",
+    "SS Tube Scrap",
+    "SS Coil Scrap",
+    "SS Bar Scrap",
+    "SS Wire Scrap",
+    "SS Turnings Scrap",
+    "SS Pressing Scrap",
+    "SS Utensil Scrap",
+    "SS Kitchenware Scrap",
+    "SS Industrial Scrap"
   ],
 
   // ⚙️ Pumps & Compressors

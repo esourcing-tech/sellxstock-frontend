@@ -430,6 +430,9 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               <option value="tons" className="text-gray-900">tons</option>
               <option value="cubic meters" className="text-gray-900">cubic meters</option>
               <option value="square meters" className="text-gray-900">square meters</option>
+              <option value="square meters" className="text-gray-900">square meters</option>
+              <option value="Metric Tonnes" className="text-gray-900"> Metric Tonnes</option>
+              <option value="NOS" className="text-gray-900">NOS</option>
             </select>
             {formik.touched.quantityUnit && formik.errors.quantityUnit && (
               <p className="text-red-500 text-sm mt-1">{formik.errors.quantityUnit}</p>
@@ -466,7 +469,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               onClick={handleDetectLocation}
               disabled={isDetectingLocation || isSubmitting}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors disabled:bg-green-400 disabled:cursor-not-allowed text-sm font-medium"
+              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors disabled:bg-green-400 disabled:cursor-not-allowed text-sm font-medium cursor-pointer"
             >
               {isDetectingLocation ? (
                 <>
@@ -590,48 +593,50 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
           </label>
 
           <div className="flex flex-col md:flex-row gap-6 items-start">
-            {/* File Input Section */}
-            <div className="flex-1">
-              <div className="flex items-center gap-3 p-4 border-2 border-dashed border-blue-300 rounded-lg hover:border-blue-500 transition-colors">
-                <FiImage className="text-2xl text-blue-500 flex-shrink-0" />
-                <div className="flex-1">
-                  <input
-                    type="file"
-                    name="image"
-                    accept="image/*"
-                    onChange={handleImageChange}
-                    className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
-                    disabled={isSubmitting}
-                  />
-                  <p className="text-xs text-gray-500 mt-1">
-                    Supports: JPEG, PNG, JPG, WEBP (Max 10MB)
-                  </p>
-                </div>
-              </div>
-              {formik.touched.image && formik.errors.image && (
-                <p className="text-red-500 text-sm mt-2">{formik.errors.image}</p>
-              )}
-            </div>
+  {/* File Input Section */}
+  <div className="flex-1">
+    <div className="flex items-center gap-3 p-4 border-2 border-dashed border-blue-300 rounded-lg hover:border-blue-500 transition-colors">
+      <FiImage className="text-2xl text-blue-500 flex-shrink-0" />
+      <div className="flex-1">
+        <input
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleImageChange}
+          className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+          disabled={isSubmitting}
+        />
+        <p className="text-xs text-gray-500 mt-1">
+          Supports: JPEG, PNG, JPG, WEBP (Max 10MB)
+        </p>
+      </div>
+    </div>
+    {formik.touched.image && formik.errors.image && (
+      <p className="text-red-500 text-sm mt-2">{formik.errors.image}</p>
+    )}
+  </div>
 
-            {/* Image Preview - Full Size */}
-            {preview && (
-              <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900 mb-2">Image Preview:</p>
-                <div className="relative w-full h-64 md:h-80 border-2 border-blue-200 rounded-lg overflow-hidden bg-gray-100">
-                  <Image
-                    src={preview}
-                    alt="Product preview"
-                    fill
-                    className="object-contain p-2"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                </div>
-                <p className="text-xs text-gray-500 mt-2 text-center">
-                  This is how your product image will appear
-                </p>
-              </div>
-            )}
-          </div>
+  {/* Image Preview - Full Width + Cover */}
+  {preview && (
+    <div className="flex-1">
+      <p className="text-sm font-medium text-gray-900 mb-2">Image Preview:</p>
+      <div className="relative w-full h-72 md:h-80 border-2 border-blue-300 rounded-xl overflow-hidden bg-gray-100 shadow-sm">
+        <Image
+          src={preview}
+          alt="Product preview"
+          fill
+          priority
+          className="object-cover w-full h-full transition-transform duration-300 hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      </div>
+      <p className="text-xs text-gray-500 mt-2 text-center">
+        This is how your product image will appear
+      </p>
+    </div>
+  )}
+</div>
+
         </div>
 
         {/* Action Buttons */}

@@ -29,9 +29,7 @@ import {
   FaDatabase,
   FaRocket,
 } from "react-icons/fa";
-import dynamic from "next/dynamic";
-const SEO = dynamic(() => import("../components/SEO"), { ssr: true });
-
+import SeoHead from "../(seo)/SeoHead";
 
 interface SEOProps {
   title: string;
@@ -54,7 +52,6 @@ export const metadata = {
     type: "website",
   },
 };
-
 
 // Reusable Section Component
 type TermsSectionProps = {
@@ -161,11 +158,11 @@ const InfoCard = ({
 export default function TermsPage() {
   return (
     <>
-    <SEO
-  page="terms"
-  additionalTitle="Terms & Conditions | SellxStock"
-  additionalDescription="Review SellxStock's Terms & Conditions for secure, transparent, and verified industrial scrap material trading."
-/>
+      <SeoHead
+        title="Terms & Conditions | SellXStock"
+        description="Read the Terms & Conditions of SellXStock — usage rules, liability, and user responsibilities for our B2B scrap marketplace."
+        canonical="https://www.sellxstock.com/terms-and-conditions"
+      />
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-gray-50/30">
         {/* Premium Industrial Header */}

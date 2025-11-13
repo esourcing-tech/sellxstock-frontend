@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { FaShieldAlt, FaUsers, FaRocket, FaAward, FaHandshake } from "react-icons/fa";
 import EnquireForm from "../components/EnquireForm";
+import SeoHead from "../(seo)/SeoHead";
 
 export const metadata: Metadata = {
   title: "About SellXStock - India's Leading B2B Scrap Marketplace",
-  description: "SellXStock is India's premier B2B platform for industrial scrap trading. Connect with verified buyers & sellers for construction, electrical, mechanical scrap materials. Secure marketplace with best prices.",
+  description: "SellXStock is India’s leading B2B platform for buying and selling industrial scrap including construction, electrical and mechanical materials.",
   keywords: [
     "about SellXStock",
     "scrap marketplace India", 
@@ -83,6 +84,12 @@ export interface EnquireFormProps {
 export default function AboutPage() {
   return (
     <>
+    <SeoHead
+  title="About SellXStock - India's Leading B2B Scrap Marketplace"
+  description="SellXStock is India’s leading B2B platform for buying and selling industrial scrap including construction, electrical and mechanical materials."
+  canonical="https://www.sellxstock.com/about"
+/>
+
       {/* Structured Data for SEO */}
       <script
         type="application/ld+json"

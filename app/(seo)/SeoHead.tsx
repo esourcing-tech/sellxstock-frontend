@@ -26,31 +26,40 @@ export default function SeoHead({
   openGraph = defaultOpenGraph,
   structuredData = defaultStructuredData,
 }: SeoHeadProps) {
+  const ogImage =
+    openGraph.images?.[0]?.url ||
+    "https://www.sellxstock.com/og-image.png"; // ⭐ DEFAULT OG IMAGE
+
   return (
     <Head>
-      {/* ========== BASIC SEO TAGS ========== */}
+      {/* BASIC SEO */}
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
 
-      {/* ========== CANONICAL URL ========== */}
+      {/* CANONICAL */}
       <link rel="canonical" href={canonical} />
 
-      {/* ========== OPEN GRAPH (SOCIAL SHARE) ========== */}
+      {/* OPEN GRAPH */}
       <meta property="og:type" content={openGraph.type || "website"} />
+      <meta property="og:site_name" content="SellXStock" /> {/* ⭐ REQUIRED */}
       <meta property="og:title" content={openGraph.title || title} />
       <meta property="og:description" content={openGraph.description || description} />
       <meta property="og:url" content={openGraph.url || canonical} />
+      <meta property="og:image" content={ogImage} />
 
       {openGraph.images &&
         openGraph.images.map((img, i) => (
           <meta key={i} property="og:image" content={img.url} />
         ))}
 
-      {/* ========== TWITTER CARD ========== */}
+      {/* TWITTER OG */}
       <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={openGraph.title || title} /> {/* ⭐ REQUIRED */}
+      <meta name="twitter:description" content={openGraph.description || description} /> {/* ⭐ REQUIRED */}
+      <meta name="twitter:image" content={ogImage} /> {/* ⭐ REQUIRED */}
 
-      {/* ========== STRUCTURED DATA (SCHEMA.ORG) ========== */}
+      {/* STRUCTURED DATA */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

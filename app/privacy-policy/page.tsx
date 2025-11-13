@@ -15,10 +15,7 @@ import {
   FaHandshake,
   FaCog,
 } from "react-icons/fa";
-import dynamic from "next/dynamic";
-const SEO = dynamic(() => import("../components/SEO"), { ssr: true });
-
-
+import SeoHead from "../(seo)/SeoHead";
 
 export const metadata = {
   title: "Privacy Policy | SellxStock",
@@ -40,8 +37,6 @@ export const metadata = {
       "Understand how SellxStock securely collects, processes, and protects business and personal data.",
   },
 };
-
-
 
 export default function PrivacyPage() {
   const privacySections = [
@@ -139,11 +134,12 @@ export default function PrivacyPage() {
 
   return (
     <>
-     <SEO
-        page="privacy"
-        additionalTitle="Privacy Policy | SellxStock"
-        additionalDescription="Understand how SellxStock collects, processes, and protects your business data with enterprise-grade security on India’s trusted B2B scrap marketplace."
+      <SeoHead
+        title="Privacy Policy | SellXStock"
+        description="SellXStock’s privacy policy explaining how we collect, store and protect your data on our secure B2B scrap marketplace."
+        canonical="https://www.sellxstock.com/privacy-policy"
       />
+
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-green-50/20">
         {/* Industrial Header */}
         <div className="bg-gradient-to-r from-gray-900 to-green-800 text-white relative overflow-hidden">

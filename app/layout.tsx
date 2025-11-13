@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "SellXStock | B2B Scrap Marketplace",
   description:
-    "Browse verified construction, electrical, mechanical & plumbing (MEP) scrap materials. Send direct enquiries to sellers—no login required. Admin manages all listings securely.",
+    "Buy & sell verified industrial scrap materials including construction, electrical, mechanical and MEP items. Direct enquiries to sellers with no login.",
   verification: {
     google: "VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA", // ✅ Google site verification tag
   },

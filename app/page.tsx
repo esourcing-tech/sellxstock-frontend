@@ -67,32 +67,31 @@ const Page = () => {
 
   return (
     <>
-  <SeoHead
-    title="SellxStock | Buy & Sell Industrial Scrap Materials"
-    description="Buy and sell verified industrial scrap materials at best prices. Explore metal, machinery, and electrical scrap across India."
-    canonical="https://www.sellxstock.com"
-  />
-
-  {/* SEO H1 Added */}
-  <h1 className="text-center text-2xl font-bold text-gray-800 mt-4">
-    Buy & Sell Industrial Scrap Materials in India – SellxStock
-  </h1>
-
-  <div className="p-4 bg-gray-100 min-h-screen">
-    {products.length > 0 ? (
-      <ProductList
-        products={products}
-        loading={loading}
-        page={page}
-        totalPages={totalPages}
-        setPage={setPage}
+      <SeoHead
+        title="SellXStock | B2B Scrap Marketplace"
+        description="Buy & sell verified industrial scrap materials — metals, machinery, MEP items with best prices. India's trusted B2B scrap marketplace."
+        canonical="https://www.sellxstock.com"
       />
-    ) : (
-      <div className="text-center text-gray-500">No products found</div>
-    )}
-  </div>
-</>
 
+      {/* SEO H1 Added */}
+      <h1 className="text-center text-2xl font-bold text-gray-800 mt-4">
+        Buy & Sell Industrial Scrap Materials in India – SellxStock
+      </h1>
+
+      <div className="p-4 bg-gray-100 min-h-screen">
+        {products.length > 0 ? (
+          <ProductList
+            products={products}
+            loading={loading}
+            page={page}
+            totalPages={totalPages}
+            setPage={setPage}
+          />
+        ) : (
+          <div className="text-center text-gray-500">No products found</div>
+        )}
+      </div>
+    </>
   );
 };
 

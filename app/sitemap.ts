@@ -8,7 +8,7 @@ interface Product {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.sellxstock.com";
+  const baseUrl = "https://sellxstock.com";
 
   let products: Product[] = [];
 

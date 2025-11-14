@@ -1,4 +1,4 @@
-import Link from "next/link";
+
 import {
   FaShieldAlt,
   FaUserLock,
@@ -15,28 +15,43 @@ import {
   FaHandshake,
   FaCog,
 } from "react-icons/fa";
-import SeoHead from "../(seo)/SeoHead";
 
 export const metadata = {
-  title: "Privacy Policy | SellxStock",
+  title: "Privacy Policy | SellXStock",
+
   description:
-    "Understand how SellxStock securely collects, processes, and protects business and personal data with enterprise-grade measures on India’s trusted B2B scrap marketplace.",
-  alternates: { canonical: "https://www.sellxstock.com/privacy-policy" },
-  openGraph: {
-    title: "Privacy Policy | SellxStock",
-    description:
-      "Understand how SellxStock securely collects, processes, and protects business and personal data with enterprise-grade measures.",
-    url: "https://www.sellxstock.com/privacy-policy",
-    siteName: "SellxStock",
-    type: "website",
+    "Learn how SellxStock collects, processes and protects business data with secure, privacy-focused systems for industrial scrap trading.",
+
+  alternates: {
+    canonical: "https://www.sellxstock.com/privacy-policy",
   },
-  twitter: {
-    card: "summary",
-    title: "Privacy Policy | SellxStock",
+
+  openGraph: {
+    title: "Privacy Policy | SellXStock",
     description:
-      "Understand how SellxStock securely collects, processes, and protects business and personal data.",
+      "Learn how SellXStock collects, processes and protects sensitive business and personal data with secure, privacy-focused systems.",
+    url: "https://www.sellxstock.com/privacy-policy",
+    siteName: "SellXStock",
+    type: "website",
+    images: [
+      {
+        url: "https://www.sellxstock.com/og-privacy.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SellXStock Privacy Policy",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | SellXStock",
+    description:
+      "Learn how SellXStock securely collects, processes and protects business and personal data.",
+    images: ["https://www.sellxstock.com/og-privacy.jpg"],
   },
 };
+
 
 export default function PrivacyPage() {
   const privacySections = [
@@ -134,12 +149,6 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <SeoHead
-        title="Privacy Policy | SellXStock"
-        description="SellXStock’s privacy policy explaining how we collect, store and protect your data on our secure B2B scrap marketplace."
-        canonical="https://www.sellxstock.com/privacy-policy"
-      />
-
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-green-50/20">
         {/* Industrial Header */}
         <div className="bg-gradient-to-r from-gray-900 to-green-800 text-white relative overflow-hidden">

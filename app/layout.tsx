@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     follow: true,
     nocache: false,
   },
-  metadataBase: new URL("https://www.sellxstock.com"), // ✅ canonical base URL
+  metadataBase: new URL("https://sellxstock.com"), // ✅ canonical base URL
   alternates: {
-    canonical: "https://www.sellxstock.com",
+    canonical: "https://sellxstock.com",
   },
   openGraph: {
     type: "website",

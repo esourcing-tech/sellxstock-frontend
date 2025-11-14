@@ -29,7 +29,8 @@ import {
   FaDatabase,
   FaRocket,
 } from "react-icons/fa";
-import SeoHead from "../(seo)/SeoHead";
+
+
 
 interface SEOProps {
   title: string;
@@ -39,19 +40,44 @@ interface SEOProps {
 }
 
 export const metadata = {
-  title: "Terms & Conditions | SellxStock",
+  title: "Terms & Conditions | SellXStock",
+
   description:
-    "Read SellxStock's Terms & Conditions for secure, transparent and professional trading of excess industrial materials across mechanical, electrical and plumbing sectors.",
-  alternates: { canonical: "https://www.sellxstock.com/terms-and-conditions" },
+    "Read SellXStock’s Terms & Conditions covering platform usage, user rules, privacy, liability, dispute handling, and compliance for secure industrial scrap trading.",
+
+  metadataBase: new URL("https://www.sellxstock.com"),
+
+  alternates: {
+    canonical: "https://www.sellxstock.com/terms-and-conditions",
+  },
+
   openGraph: {
-    title: "Terms & Conditions | SellxStock",
+    title: "Terms & Conditions | SellXStock",
     description:
-      "Read SellxStock's Terms & Conditions for secure, transparent and professional trading of industrial materials.",
+      "SellXStock Terms & Conditions covering platform rules, user responsibilities, privacy, liability, and compliance for secure industrial scrap trading.",
     url: "https://www.sellxstock.com/terms-and-conditions",
-    siteName: "SellxStock",
+    siteName: "SellXStock",
     type: "website",
+    images: [
+      {
+        url: "https://www.sellxstock.com/og-terms.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SellXStock Terms & Conditions",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms & Conditions | SellXStock",
+    description:
+      "SellXStock Terms & Conditions covering platform rules, privacy, liability and industrial compliance.",
+    images: ["https://www.sellxstock.com/og-terms.jpg"],
   },
 };
+
+
 
 // Reusable Section Component
 type TermsSectionProps = {
@@ -158,13 +184,7 @@ const InfoCard = ({
 export default function TermsPage() {
   return (
     <>
-      <SeoHead
-        title="Terms & Conditions | SellXStock"
-        description="Read the Terms & Conditions of SellXStock — usage rules, liability, and user responsibilities for our B2B scrap marketplace."
-        canonical="https://www.sellxstock.com/terms-and-conditions"
-      />
-
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-gray-50/30">
+     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-gray-50/30">
         {/* Premium Industrial Header */}
         <div className="relative bg-gradient-to-r from-gray-900 via-blue-900 to-slate-900 text-white overflow-hidden">
           {/* Industrial Pattern Overlay */}

@@ -97,7 +97,12 @@ export default function ContactPage() {
 
   return (
     <>
-      <SeoHead />
+      <SeoHead
+  title="Contact SellXStock | Scrap Marketplace Support & Enquiries"
+  description="Contact SellXStock for industrial scrap material enquiries, support and business partnerships. Available 24/7 for quotes and assistance."
+  canonical="https://sellxstock.com/contact"
+/>
+
 
       {/* Toast Container - Single toast at a time */}
       <Toaster

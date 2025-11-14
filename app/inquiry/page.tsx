@@ -14,23 +14,22 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title:
-    "Industrial Scrap Enquiry | SellXStock - Premium Metal Trading Platform",
+  title: "Industrial Scrap Enquiry | SellXStock - Premium Metal Trading Platform",
   description:
     "Get instant competitive quotes from 200+ verified industrial scrap buyers. Best prices guaranteed with 24/7 professional service and secure transactions.",
-  metadataBase: new URL("https://www.sellxstock.com"),
+  metadataBase: new URL("https://sellxstock.com"),
   alternates: {
-    canonical: "https://www.sellxstock.com/inquiry",
+    canonical: "https://sellxstock.com/inquiry",
   },
   openGraph: {
     title: "Premium Industrial Scrap Enquiry | SellXStock",
     description:
       "Connect with India's top industrial scrap buyers network. Get multiple competitive quotes with guaranteed best pricing and professional service.",
-    url: "https://www.sellxstock.com/inquiry",
+    url: "https://sellxstock.com/inquiry",
     siteName: "SellXStock",
     images: [
       {
-        url: "https://www.sellxstock.com/og-industrial-banner.jpg",
+        url: "https://sellxstock.com/og-industrial-banner.jpg",
         width: 1200,
         height: 630,
       },
@@ -43,9 +42,10 @@ export const metadata: Metadata = {
     title: "Industrial Scrap Enquiry | SellXStock",
     description:
       "Premium scrap trading platform with verified buyers and guaranteed best prices.",
-    images: ["https://www.sellxstock.com/og-industrial-banner.jpg"],
+    images: ["https://sellxstock.com/og-industrial-banner.jpg"],
   },
 };
+
 
 // Industry stats data
 const industryStats = [

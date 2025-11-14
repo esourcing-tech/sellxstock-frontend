@@ -1,47 +1,54 @@
 import type { Metadata } from "next";
 import { FaShieldAlt, FaUsers, FaRocket, FaAward, FaHandshake } from "react-icons/fa";
 import EnquireForm from "../components/EnquireForm";
-import SeoHead from "../(seo)/SeoHead";
+
 
 export const metadata: Metadata = {
   title: "About SellXStock - India's Leading B2B Scrap Marketplace",
-  description: "SellXStock is India’s leading B2B platform for buying and selling industrial scrap including construction, electrical and mechanical materials.",
+  description:
+    "SellXStock is India’s trusted B2B platform for buying and selling industrial scrap, including construction, electrical and mechanical materials.",
   keywords: [
-    "about SellXStock",
-    "scrap marketplace India", 
-    "B2B scrap trading",
-    "industrial scrap platform",
-    "construction scrap",
-    "MEP materials marketplace",
-    "verified scrap buyers",
-    "secure scrap trading"
+    "SellXStock About",
+    "B2B scrap marketplace",
+    "industrial scrap India",
+    "construction scrap trading",
+    "MEP scrap materials",
+    "verified scrap buyers"
   ],
+
+  metadataBase: new URL("https://sellxstock.com"),
+
+  alternates: {
+    canonical: "https://sellxstock.com/about",
+  },
+
   openGraph: {
     title: "About SellXStock - India's Leading B2B Scrap Marketplace",
-    description: "Secure platform for industrial scrap trading with verified partners. Best prices for construction, electrical, mechanical materials.",
-    url: "https://www.sellxstock.com/about",
-    type: "website",
-    locale: "en_IN",
+    description:
+      "Trusted B2B scrap marketplace for construction, electrical and mechanical materials.",
+    url: "https://sellxstock.com/about",
     siteName: "SellXStock",
+    locale: "en_US",
+    type: "website",
     images: [
       {
-        url: "https://www.sellxstock.com/og-about.jpg",
+        url: "https://sellxstock.com/og-about.jpg",
         width: 1200,
         height: 630,
         alt: "About SellXStock - Industrial Scrap Marketplace",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: "About SellXStock - India's Leading B2B Scrap Marketplace",
-    description: "Secure platform for industrial scrap trading with verified partners.",
-    images: ["https://www.sellxstock.com/og-about.jpg"],
-  },
-  alternates: {
-    canonical: "https://www.sellxstock.com/about",
+    description:
+      "Trusted B2B scrap marketplace for construction, electrical and mechanical materials.",
+    images: ["https://sellxstock.com/og-about.jpg"],
   },
 };
+
 
 // Structured Data for SEO
 const structuredData = {
@@ -84,12 +91,6 @@ export interface EnquireFormProps {
 export default function AboutPage() {
   return (
     <>
-    <SeoHead
-  title="About SellXStock - India's Leading B2B Scrap Marketplace"
-  description="SellXStock is India’s leading B2B platform for buying and selling industrial scrap including construction, electrical and mechanical materials."
-  canonical="https://www.sellxstock.com/about"
-/>
-
       {/* Structured Data for SEO */}
       <script
         type="application/ld+json"

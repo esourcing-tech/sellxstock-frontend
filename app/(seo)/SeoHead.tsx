@@ -22,14 +22,13 @@ export default function SeoHead({
   title = "SellxStock | Industrial Scrap Marketplace",
   description = "Buy & sell high-quality mechanical, electrical & plumbing scrap materials in India.",
   keywords = "industrial scrap, sellxstock, mechanical scrap, electrical scrap, plumbing scrap, MEP marketplace",
-  canonical = "https://www.sellxstock.com",
+
+  // 🔥 Ahrefs Fix: Default canonical MUST be the final resolved domain (no www)
+  canonical = "https://sellxstock.com",
+
   openGraph = defaultOpenGraph,
   structuredData = defaultStructuredData,
 }: SeoHeadProps) {
-  const ogImage =
-    openGraph.images?.[0]?.url ||
-    "https://www.sellxstock.com/og-image.png"; // ⭐ DEFAULT OG IMAGE
-
   return (
     <Head>
       {/* BASIC SEO */}
@@ -42,22 +41,17 @@ export default function SeoHead({
 
       {/* OPEN GRAPH */}
       <meta property="og:type" content={openGraph.type || "website"} />
-      <meta property="og:site_name" content="SellXStock" /> {/* ⭐ REQUIRED */}
       <meta property="og:title" content={openGraph.title || title} />
       <meta property="og:description" content={openGraph.description || description} />
       <meta property="og:url" content={openGraph.url || canonical} />
-      <meta property="og:image" content={ogImage} />
 
-      {openGraph.images &&
-        openGraph.images.map((img, i) => (
-          <meta key={i} property="og:image" content={img.url} />
-        ))}
+      {/* OG images */}
+      {openGraph.images?.map((img, i) => (
+        <meta key={i} property="og:image" content={img.url} />
+      ))}
 
-      {/* TWITTER OG */}
+      {/* TWITTER */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={openGraph.title || title} /> {/* ⭐ REQUIRED */}
-      <meta name="twitter:description" content={openGraph.description || description} /> {/* ⭐ REQUIRED */}
-      <meta name="twitter:image" content={ogImage} /> {/* ⭐ REQUIRED */}
 
       {/* STRUCTURED DATA */}
       <script

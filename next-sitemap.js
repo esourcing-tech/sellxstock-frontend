@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: "https://www.sellxstock.com", // ✅ your domain
+  siteUrl: "https://sellxstock.com", // ✅ your domain
   generateRobotsTxt: true,               
   sitemapSize: 5000,
   changefreq: "daily",

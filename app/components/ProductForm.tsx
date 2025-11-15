@@ -26,9 +26,9 @@ const validationSchema = Yup.object({
   specification: Yup.string().notRequired(),
   description: Yup.string().notRequired(),
   quantity: Yup.number()
-    .typeError("Quantity must be a number")
-    .min(1, "Quantity must be at least 1")
-    .required("Quantity is required"),
+  .typeError("Quantity must be a number")
+  .min(0, "Quantity must be greater than 0")
+  .required("Quantity is required"),
   quantityUnit: Yup.string().required("Quantity unit is required"),
   price: Yup.number()
     .typeError("Price must be a number")
@@ -441,7 +441,7 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
 
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
-              Price (₹)
+              Unit Price (₹)
             </label>
             <input
               name="price"

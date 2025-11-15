@@ -41,7 +41,7 @@ export default function Page() {
   return (
     <>
       {/* SERVER-SIDE H1 – SEO FIXED */}
-      <h1 className="text-center text-2xl md:text-3xl font-bold text-gray-900 mt-6">
+      <h1 className="text-center text-2xl md:text-3xl font-bold text-gray-900 mt-6 hidden">
         Buy & Sell Verified Industrial Scrap Materials in India
       </h1>
 

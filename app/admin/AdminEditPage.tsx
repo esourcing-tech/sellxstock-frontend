@@ -372,7 +372,7 @@ export default function AdminEditPage() {
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Unit
+              Unit 
             </label>
             <select
               name="quantityUnit"
@@ -381,12 +381,17 @@ export default function AdminEditPage() {
               onBlur={formik.handleBlur}
               className="w-full border border-blue-400 p-2 rounded-lg text-gray-700 cursor-pointer"
             >
-              <option value="">Select Unit</option>
-              <option value="kg">kg</option>
-              <option value="pcs">pcs</option>
-              <option value="liters">liters</option>
-              <option value="meters">meters</option>
-              <option value="tons">tons</option>
+              <option value="" className="text-gray-500">Select Unit</option>
+              <option value="kg" className="text-gray-900">kg</option>
+              <option value="pcs" className="text-gray-900">pcs</option>
+              <option value="liters" className="text-gray-900">liters</option>
+              <option value="meters" className="text-gray-900">meters</option>
+              <option value="tons" className="text-gray-900">tons</option>
+              <option value="cubic meters" className="text-gray-900">cubic meters</option>
+              <option value="square meters" className="text-gray-900">square meters</option>
+              <option value="square meters" className="text-gray-900">square meters</option>
+              <option value="Metric Tonnes" className="text-gray-900"> Metric Tonnes</option>
+              <option value="NOS" className="text-gray-900">NOS</option>
             </select>
             {formik.touched.quantityUnit && formik.errors.quantityUnit && (
               <p className="text-red-500 text-sm">
@@ -397,7 +402,7 @@ export default function AdminEditPage() {
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Price (₹)
+              Unit Price (₹)
             </label>
             <input
               name="price"

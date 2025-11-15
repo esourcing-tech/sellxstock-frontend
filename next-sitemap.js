@@ -7,5 +7,5 @@ module.exports = {
   priority: 0.7,
   autoLastmod: true,
   outDir: "./public",
-  exclude: ["/admin/*", "/api/*"], // ✅ hide admin & API from Google
+  exclude: ["/admin/*", "/api/*", "/products", "/enquiries"], // ✅ hide admin & API from Google
 };

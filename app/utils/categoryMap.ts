@@ -1,6 +1,26 @@
 // utils/categoryMap.ts
 export const categoryMap: Record<string, string[]> = {
-  // 🧱 Steel & Ferrous Metals
+  // 🌳 WOOD & TIMBER PRODUCTS
+  "Wood Scrap": [
+    "Cable Drum Scrap",
+    "Wooden Industrial Scrap",
+    "Plywood Scrap",
+    "MDF Scrap",
+    "Particle Board Scrap",
+    "Timber Scrap",
+    "Wooden Pallet Scrap",
+    "Wooden Crate Scrap",
+    "Construction Wood Scrap",
+    "Furniture Wood Scrap",
+    "Packaging Wood Scrap",
+    "Demolition Wood Scrap",
+    "Treated Wood Scrap",
+    "Untreated Wood Scrap",
+    "Hardwood Scrap",
+    "Softwood Scrap"
+  ],
+
+  // 🧱 STEEL PRODUCTS
   "Steel": [
     "Mild Steel",
     "Carbon Steel",
@@ -30,7 +50,277 @@ export const categoryMap: Record<string, string[]> = {
     "Binding Wire",
   ],
 
-    "Industrial Scrap": [
+  // 🔩 TMT & CONSTRUCTION STEEL
+  "TMT Bars And Roofing Sheets": [
+    "TMT Bars",
+    "Rebars",
+    "Deformed Bars",
+    "Roofing Sheets",
+    "Color Coated Sheets",
+    "Corrugated Sheets",
+    "Galvalume Sheets",
+    "MS Plates",
+    "Chequered Plates",
+    "Boiler Plates",
+    "Fabricated Roofing Frames",
+  ],
+
+  // 🧱 PLATES, SHEETS & COILS
+  "Plates And Sheets": [
+    "Mild Steel Plates",
+    "Alloy Steel Plates",
+    "Carbon Steel Plates",
+    "Stainless Steel Plates",
+    "Aluminium Sheets",
+    "Copper Sheets",
+    "Brass Sheets",
+    "Zinc Sheets",
+    "GI Sheets",
+    "Coated Sheets",
+    "Hot Rolled Coils",
+    "Cold Rolled Coils",
+    "Galvanized Coils",
+  ],
+
+  // ⚙️ PIPES & TUBES
+  "Metal Pipes and Tubes": [
+    "MS Pipes",
+    "SS Pipes",
+    "Alloy Steel Pipes",
+    "Seamless Pipes",
+    "ERW Pipes",
+    "GI Pipes",
+    "Copper Tubes",
+    "Aluminium Tubes",
+    "Brass Tubes",
+    "Hydraulic Tubes",
+    "Boiler Tubes",
+    "Square Hollow Section",
+    "Rectangular Hollow Section",
+    "Round Pipes",
+  ],
+
+  // 🔩 PIPE FITTINGS & FLANGES
+  "Pipe Fittings and Flanges": [
+    "Elbows",
+    "Reducers",
+    "Tees",
+    "Couplings",
+    "Flanges",
+    "Caps",
+    "Nipples",
+    "Union Joints",
+    "Socket Weld Fittings",
+    "Butt Weld Fittings",
+    "Ferrule Fittings",
+    "Compression Fittings",
+    "Adapters",
+  ],
+
+  // 🔩 FASTENERS & HARDWARE
+  "Fasteners and Gaskets": [
+    "Bolts",
+    "Nuts",
+    "Washers",
+    "Screws",
+    "Rivets",
+    "Anchors",
+    "Studs",
+    "Threaded Rods",
+    "Pins",
+    "U Bolts",
+    "Dowel Pins",
+    "Circlips",
+    "Gaskets",
+    "O-Rings",
+    "Seals",
+  ],
+
+  // ⚙️ VALVES
+  "Valves": [
+    "Ball Valve",
+    "Gate Valve",
+    "Butterfly Valve",
+    "Globe Valve",
+    "Check Valve",
+    "Pressure Relief Valve",
+    "Control Valve",
+    "Needle Valve",
+    "Diaphragm Valve",
+    "Non-Return Valve (NRV)",
+  ],
+
+  // 🔧 FLANGES & COUPLINGS
+  "Flanges and Couplings": [
+    "Weld Neck Flanges",
+    "Slip On Flanges",
+    "Blind Flanges",
+    "Lap Joint Flanges",
+    "Threaded Flanges",
+    "Socket Weld Flanges",
+    "Spacer Rings",
+    "Flexible Couplings",
+  ],
+
+  // ⚙️ PUMPS & COMPRESSORS
+  "Pumps and Compressors": [
+    "Centrifugal Pumps",
+    "Submersible Pumps",
+    "Gear Pumps",
+    "Vacuum Pumps",
+    "Air Compressors",
+    "Reciprocating Compressors",
+    "Screw Compressors",
+  ],
+
+  // 🧰 INDUSTRIAL MACHINERY
+  "Machinery": [
+    "Construction Machinery",
+    "Material Handling Equipment",
+    "Industrial Compressors",
+    "Cranes",
+    "Pumps",
+    "Generators",
+    "Lathe Machines",
+    "Drilling Machines",
+    "Milling Machines",
+    "Cutting Machines",
+    "Welding Machines",
+    "Hydraulic Press",
+    "Conveyors",
+  ],
+
+  // 🧱 FABRICATION & STRUCTURAL
+  "Fabrication Materials": [
+    "Structural Beams",
+    "I Beams",
+    "H Beams",
+    "Channels",
+    "Angles",
+    "Flat Bars",
+    "Plates",
+    "Joists",
+    "Gratings",
+    "Railings",
+    "Welded Mesh",
+  ],
+
+  // ⚙️ BEARINGS & INDUSTRIAL COMPONENTS
+  "Bearings and Components": [
+    "Ball Bearings",
+    "Roller Bearings",
+    "Needle Bearings",
+    "Pillow Block Bearings",
+    "Thrust Bearings",
+    "Sleeve Bearings",
+    "Bushes",
+    "Shafts",
+  ],
+
+  // ⚡ ELECTRICAL & CABLES
+  "Electrical": [
+    "Wires",
+    "Cables",
+    "Control Panels",
+    "Transformers",
+    "Motors",
+    "Switchgears",
+    "Circuit Breakers",
+    "Industrial Lighting",
+  ],
+
+  // 🔧 TOOLS & EQUIPMENT
+  "Tools and Hardware": [
+    "Hand Tools",
+    "Power Tools",
+    "Cutting Tools",
+    "Grinding Tools",
+    "Welding Tools",
+    "Tool Boxes",
+    "Drill Bits",
+  ],
+
+  // 🧯 FIRE & SAFETY EQUIPMENT
+  "Safety and Fire Equipment": [
+    "Fire Extinguishers",
+    "Fire Hydrant Valves",
+    "Sprinklers",
+    "Fire Hose Reels",
+    "Safety Helmets",
+    "Gloves",
+    "Reflective Jackets",
+  ],
+
+  // 🏗️ CONSTRUCTION MATERIALS
+  "Construction Materials": [
+    "Cement",
+    "Bricks",
+    "Sand",
+    "Tiles",
+    "Paints",
+    "Wood",
+    "Glass",
+    "Steel Rods",
+  ],
+
+  // 🚰 PLUMBING
+  "Plumbing": [
+    "Taps",
+    "Faucets",
+    "Showers",
+    "Bath Fittings",
+    "Water Tanks",
+    "Pipes",
+    "PVC Fittings",
+  ],
+
+  // 💡 LIGHTING
+  "Lighting": [
+    "LED Lights",
+    "Street Lights",
+    "Panel Lights",
+    "Flood Lights",
+    "Tube Lights",
+    "Industrial Lamps",
+  ],
+
+  // 🧱 MATERIAL HANDLING
+  "Material Handling": [
+    "Forklifts",
+    "Pallet Trucks",
+    "Chain Hoists",
+    "EOT Cranes",
+    "Hydraulic Stackers",
+    "Conveyors",
+  ],
+
+  // 🧪 CHEMICALS & INDUSTRIAL CONSUMABLES
+  "Chemicals and Lubricants": [
+    "Cutting Oils",
+    "Greases",
+    "Lubricants",
+    "Coolants",
+    "Paints",
+    "Primers",
+    "Industrial Coatings",
+  ],
+
+  // 🧰 HVAC & PLANT EQUIPMENT
+  "HVAC and Plant Equipment": [
+    "Air Handling Units",
+    "Cooling Towers",
+    "Chillers",
+    "Ventilation Fans",
+    "Exhaust Systems",
+    "Heat Exchangers",
+  ],
+
+  // =======================
+  // 🗑️ SCRAP CATEGORIES
+  // =======================
+
+  // 🏭 INDUSTRIAL SCRAP
+  "Industrial Scrap": [
     "Metal Drums Scrap",
     "Industrial Machinery Scrap",
     "Factory Equipment Scrap",
@@ -58,7 +348,7 @@ export const categoryMap: Record<string, string[]> = {
     "Transformer Scrap"
   ],
 
-    // 🔥 IRON & CAST IRON SCRAP
+  // 🔥 IRON & CAST IRON SCRAP
   "Iron Scrap": [
     "Cast Iron Scrap",
     "Pig Iron Scrap",
@@ -82,217 +372,31 @@ export const categoryMap: Record<string, string[]> = {
     "Construction Iron Scrap"
   ],
 
-  // ⚙️ Non-Ferrous Metals
-  "Non-Ferrous Metals": [
-    "Copper",
-    "Aluminium",
-    "Brass",
-    "Bronze",
-    "Zinc",
-    "Lead",
-    "Nickel",
-    "Tin",
-    "Titanium",
-    "Magnesium",
+  // ⭐ STAINLESS STEEL SCRAP
+  "Stainless Steel Scrap": [
+    "SS 304 Scrap",
+    "SS 316 Scrap",
+    "SS 202 Scrap",
+    "SS 409 Scrap",
+    "SS 430 Scrap",
+    "SS 310 Scrap",
+    "SS 321 Scrap",
+    "SS 410 Scrap",
+    "SS Plate Scrap",
+    "SS Sheet Scrap",
+    "SS Pipe Scrap",
+    "SS Tube Scrap",
+    "SS Coil Scrap",
+    "SS Bar Scrap",
+    "SS Wire Scrap",
+    "SS Turnings Scrap",
+    "SS Pressing Scrap",
+    "SS Utensil Scrap",
+    "SS Kitchenware Scrap",
+    "SS Industrial Scrap"
   ],
 
-  // 🔩 TMT & Construction Steel
-  "TMT Bars And Roofing Sheets": [
-    "TMT Bars",
-    "Rebars",
-    "Deformed Bars",
-    "Roofing Sheets",
-    "Color Coated Sheets",
-    "Corrugated Sheets",
-    "Galvalume Sheets",
-    "MS Plates",
-    "Chequered Plates",
-    "Boiler Plates",
-    "Fabricated Roofing Frames",
-  ],
-
-  // 🧱 Plates, Sheets & Coils
-  "Plates And Sheets": [
-    "Mild Steel Plates",
-    "Alloy Steel Plates",
-    "Carbon Steel Plates",
-    "Stainless Steel Plates",
-    "Aluminium Sheets",
-    "Copper Sheets",
-    "Brass Sheets",
-    "Zinc Sheets",
-    "GI Sheets",
-    "Coated Sheets",
-    "Hot Rolled Coils",
-    "Cold Rolled Coils",
-    "Galvanized Coils",
-  ],
-
-  // ⚙️ Pipes & Tubes
-  "Metal Pipes and Tubes": [
-    "MS Pipes",
-    "SS Pipes",
-    "Alloy Steel Pipes",
-    "Seamless Pipes",
-    "ERW Pipes",
-    "GI Pipes",
-    "Copper Tubes",
-    "Aluminium Tubes",
-    "Brass Tubes",
-    "Hydraulic Tubes",
-    "Boiler Tubes",
-    "Square Hollow Section",
-    "Rectangular Hollow Section",
-    "Round Pipes",
-  ],
-
-  // 🔩 Pipe Fittings & Flanges
-  "Pipe Fittings and Flanges": [
-    "Elbows",
-    "Reducers",
-    "Tees",
-    "Couplings",
-    "Flanges",
-    "Caps",
-    "Nipples",
-    "Union Joints",
-    "Socket Weld Fittings",
-    "Butt Weld Fittings",
-    "Ferrule Fittings",
-    "Compression Fittings",
-    "Adapters",
-  ],
-
-  // 🔩 Fasteners & Hardware
-  "Fasteners and Gaskets": [
-    "Bolts",
-    "Nuts",
-    "Washers",
-    "Screws",
-    "Rivets",
-    "Anchors",
-    "Studs",
-    "Threaded Rods",
-    "Pins",
-    "U Bolts",
-    "Dowel Pins",
-    "Circlips",
-    "Gaskets",
-    "O-Rings",
-    "Seals",
-  ],
-
-  // ⚙️ Valves
-  "Valves": [
-    "Ball Valve",
-    "Gate Valve",
-    "Butterfly Valve",
-    "Globe Valve",
-    "Check Valve",
-    "Pressure Relief Valve",
-    "Control Valve",
-    "Needle Valve",
-    "Diaphragm Valve",
-    "Non-Return Valve (NRV)",
-  ],
-
-  // ⚙️ Flanges & Couplings
-  "Flanges and Couplings": [
-    "Weld Neck Flanges",
-    "Slip On Flanges",
-    "Blind Flanges",
-    "Lap Joint Flanges",
-    "Threaded Flanges",
-    "Socket Weld Flanges",
-    "Spacer Rings",
-    "Flexible Couplings",
-  ],
-
-  // 🧰 Industrial Machinery
-  "Machinery": [
-    "Construction Machinery",
-    "Material Handling Equipment",
-    "Industrial Compressors",
-    "Cranes",
-    "Pumps",
-    "Generators",
-    "Lathe Machines",
-    "Drilling Machines",
-    "Milling Machines",
-    "Cutting Machines",
-    "Welding Machines",
-    "Hydraulic Press",
-    "Conveyors",
-  ],
-
-  // ⚙️ Metal Scrap & Recycling
-  "Metal Scrap": [
-    "Steel Scrap",
-    "Pressing Steel Scrap",
-    "Cast Iron Scrap",
-    "Copper Scrap",
-    "Brass Scrap",
-    "Aluminium Scrap",
-    "Stainless Steel Scrap",
-    "Mixed Metal Scrap",
-    "Lead Scrap",
-    "Zinc Scrap",
-    "Bronze Scrap",
-    "Turning Scrap",
-    "HMS 1 & 2 Scrap",
-  ],
-
-  // 🧱 Fabrication & Structural
-  "Fabrication Materials": [
-    "Structural Beams",
-    "I Beams",
-    "H Beams",
-    "Channels",
-    "Angles",
-    "Flat Bars",
-    "Plates",
-    "Joists",
-    "Gratings",
-    "Railings",
-    "Welded Mesh",
-  ],
-
-  // ⚙️ Bearings & Industrial Components
-  "Bearings and Components": [
-    "Ball Bearings",
-    "Roller Bearings",
-    "Needle Bearings",
-    "Pillow Block Bearings",
-    "Thrust Bearings",
-    "Sleeve Bearings",
-    "Bushes",
-    "Shafts",
-  ],
-
-  // ⚡ Electrical & Cables
-  "Electrical": [
-    "Wires",
-    "Cables",
-    "Control Panels",
-    "Transformers",
-    "Motors",
-    "Switchgears",
-    "Circuit Breakers",
-    "Industrial Lighting",
-  ],
-
-  // 🔧 Tools & Equipment
-  "Tools and Hardware": [
-    "Hand Tools",
-    "Power Tools",
-    "Cutting Tools",
-    "Grinding Tools",
-    "Welding Tools",
-    "Tool Boxes",
-    "Drill Bits",
-  ],
-
-    // 🟡 ALUMINIUM SCRAP
+  // 🟡 ALUMINIUM SCRAP
   "Aluminium Scrap": [
     "Aluminium Extrusion Scrap",
     "Aluminium Sheet Scrap",
@@ -313,7 +417,7 @@ export const categoryMap: Record<string, string[]> = {
     "Aluminium Aerospace Scrap"
   ],
 
-    // 🟤 COPPER SCRAP
+  // 🟤 COPPER SCRAP
   "Copper Scrap": [
     "Copper Wire Scrap",
     "Copper Cable Scrap",
@@ -335,7 +439,6 @@ export const categoryMap: Record<string, string[]> = {
     "Copper Industrial Scrap"
   ],
 
-  
   // 🚗 AUTOMOTIVE SCRAP
   "Automotive Scrap": [
     "Car Body Scrap",
@@ -393,7 +496,7 @@ export const categoryMap: Record<string, string[]> = {
     "Storage Tank Scrap"
   ],
 
-   // ⚡ ELECTRICAL & ELECTRONIC SCRAP
+  // ⚡ ELECTRICAL & ELECTRONIC SCRAP
   "Electrical Scrap": [
     "Electric Motor Scrap",
     "Transformer Scrap",
@@ -445,7 +548,7 @@ export const categoryMap: Record<string, string[]> = {
     "Office Equipment Scrap"
   ],
 
-   // 🔋 BATTERY SCRAP
+  // 🔋 BATTERY SCRAP
   "Battery Scrap": [
     "Lead Acid Battery Scrap",
     "Car Battery Scrap",
@@ -470,117 +573,28 @@ export const categoryMap: Record<string, string[]> = {
     "Machine Shop Scrap"
   ],
 
-    // ⭐ STAINLESS STEEL SCRAP
-  "Stainless Steel Scrap": [
-    "SS 304 Scrap",
-    "SS 316 Scrap",
-    "SS 202 Scrap",
-    "SS 409 Scrap",
-    "SS 430 Scrap",
-    "SS 310 Scrap",
-    "SS 321 Scrap",
-    "SS 410 Scrap",
-    "SS Plate Scrap",
-    "SS Sheet Scrap",
-    "SS Pipe Scrap",
-    "SS Tube Scrap",
-    "SS Coil Scrap",
-    "SS Bar Scrap",
-    "SS Wire Scrap",
-    "SS Turnings Scrap",
-    "SS Pressing Scrap",
-    "SS Utensil Scrap",
-    "SS Kitchenware Scrap",
-    "SS Industrial Scrap"
+  // ⚙️ METAL SCRAP & RECYCLING
+  "Metal Scrap": [
+    "Steel Scrap",
+    "Pressing Steel Scrap",
+    "Cast Iron Scrap",
+    "Copper Scrap",
+    "Brass Scrap",
+    "Aluminium Scrap",
+    "Stainless Steel Scrap",
+    "Mixed Metal Scrap",
+    "Lead Scrap",
+    "Zinc Scrap",
+    "Bronze Scrap",
+    "Turning Scrap",
+    "HMS 1 & 2 Scrap",
   ],
 
-  // ⚙️ Pumps & Compressors
-  "Pumps and Compressors": [
-    "Centrifugal Pumps",
-    "Submersible Pumps",
-    "Gear Pumps",
-    "Vacuum Pumps",
-    "Air Compressors",
-    "Reciprocating Compressors",
-    "Screw Compressors",
-  ],
+  // =======================
+  // 🏷️ METAL CLASSIFICATIONS
+  // =======================
 
-  // 🧯 Fire & Safety Equipment
-  "Safety and Fire Equipment": [
-    "Fire Extinguishers",
-    "Fire Hydrant Valves",
-    "Sprinklers",
-    "Fire Hose Reels",
-    "Safety Helmets",
-    "Gloves",
-    "Reflective Jackets",
-  ],
-
-  // 🏗️ Construction Materials
-  "Construction Materials": [
-    "Cement",
-    "Bricks",
-    "Sand",
-    "Tiles",
-    "Paints",
-    "Wood",
-    "Glass",
-    "Steel Rods",
-  ],
-
-  // 🚰 Plumbing
-  "Plumbing": [
-    "Taps",
-    "Faucets",
-    "Showers",
-    "Bath Fittings",
-    "Water Tanks",
-    "Pipes",
-    "PVC Fittings",
-  ],
-
-  // 💡 Lighting
-  "Lighting": [
-    "LED Lights",
-    "Street Lights",
-    "Panel Lights",
-    "Flood Lights",
-    "Tube Lights",
-    "Industrial Lamps",
-  ],
-
-  // 🧱 Material Handling
-  "Material Handling": [
-    "Forklifts",
-    "Pallet Trucks",
-    "Chain Hoists",
-    "EOT Cranes",
-    "Hydraulic Stackers",
-    "Conveyors",
-  ],
-
-  // 🧪 Chemicals & Industrial Consumables
-  "Chemicals and Lubricants": [
-    "Cutting Oils",
-    "Greases",
-    "Lubricants",
-    "Coolants",
-    "Paints",
-    "Primers",
-    "Industrial Coatings",
-  ],
-
-  // 🧰 HVAC & Plant Equipment
-  "HVAC and Plant Equipment": [
-    "Air Handling Units",
-    "Cooling Towers",
-    "Chillers",
-    "Ventilation Fans",
-    "Exhaust Systems",
-    "Heat Exchangers",
-  ],
-
-  // ⚙️ Metals By Type
+  // ⚙️ METALS BY TYPE
   "Ferrous Metals": [
     "Iron",
     "Steel",
@@ -598,7 +612,21 @@ export const categoryMap: Record<string, string[]> = {
     "Zinc",
   ],
 
-  // ⚙️ Coated & Finished Metals
+  // ⚙️ NON-FERROUS METALS
+  "Non-Ferrous Metals": [
+    "Copper",
+    "Aluminium",
+    "Brass",
+    "Bronze",
+    "Zinc",
+    "Lead",
+    "Nickel",
+    "Tin",
+    "Titanium",
+    "Magnesium",
+  ],
+
+  // ⚙️ COATED & FINISHED METALS
   "Metal Finishes": [
     "Galvanized Steel",
     "Powder Coated Steel",

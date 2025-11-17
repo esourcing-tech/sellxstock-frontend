@@ -17,7 +17,7 @@ import Link from "next/link";
 import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
 import { useSearch } from "./context/SearchContext";
 import { locationDataIndiaCity } from "@/utils/locationData";
-
+import { FaRecycle } from "react-icons/fa";
 interface Product {
   productId: string;
   name: string;
@@ -247,7 +247,51 @@ const Navbar = () => {
                 onClick={handleLogoClick}
                 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-700 bg-clip-text text-transparent hover:scale-105 transition-transform duration-300"
               >
-                ScrapAccess
+  <div className="flex items-center space-x-2 group cursor-pointer px-3 py-2 rounded-xl ">
+
+  {/* LOGO */}
+  <div className="relative flex-shrink-0">
+    <div className="w-12 h-12 rounded-full 
+                    bg-gradient-to-br from-blue-600 via-cyan-500 to-green-500
+                    flex items-center justify-center 
+                    shadow-lg transition-all duration-700 
+                    group-hover:scale-100 group-hover:rotate-3
+                    group-hover:shadow-2xl group-hover:shadow-cyan-500/40
+                    hover:animate-spin-slow">
+      <FaRecycle className="text-white text-2xl drop-shadow-lg 
+                           transition-transform duration-1000 
+                           group-hover:rotate-180" />
+    </div>
+
+    {/* GLOW EFFECT */}
+    <div className="absolute inset-0 rounded-full 
+                    bg-gradient-to-r from-cyan-400/20 to-green-400/20
+                    blur-md opacity-0 group-hover:opacity-100
+                    transition-opacity duration-1000 -z-10"></div>
+  </div>
+
+  {/* TEXT */}
+  <div className="flex flex-col leading-tight">
+    <div className="relative">
+      <h2 className="font-bold text-[15px] text-gray-800 tracking-tight
+                     transition-all duration-500 
+                     group-hover:bg-gradient-to-r group-hover:from-cyan-700 group-hover:to-green-700
+                     group-hover:bg-clip-text group-hover:text-transparent">
+        SellXStock
+      </h2>
+      <div className="absolute bottom-0 left-0 w-0 h-0.5 
+                      bg-gradient-to-r from-cyan-500 to-green-500
+                      group-hover:w-full transition-all duration-700 ease-out
+                      rounded-full"></div>
+    </div>
+    <p className="text-[9px] text-gray-500 font-medium uppercase tracking-wide
+                  transition-all duration-500 delay-150
+                  group-hover:text-cyan-600 group-hover:translate-x-1">
+      B2B Scrap Platform
+    </p>
+  </div>
+</div>
+
               </Link>
 
               {/* Location - Hidden on mobile, visible on tablet & desktop */}

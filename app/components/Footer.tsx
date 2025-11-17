@@ -15,7 +15,7 @@ import {
   FaIndustry,
   FaRecycle,
   FaTruck,
-  FaWhatsapp
+  FaWhatsapp,
 } from "react-icons/fa";
 
 const Footer = () => {
@@ -30,29 +30,36 @@ const Footer = () => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "IndustrialBusiness",
-            "name": "SellXStock",
-            "url": "https://www.sellxstock.com",
-            "description": "India's leading industrial scrap marketplace. Buy & sell metal scrap, plastic scrap, electronic waste with verified sellers and best prices.",
-            "telephone": "+917021980864",
-            "email": "stocksell2025@gmail.com",
-            "address": {
+            name: "SellXStock",
+            url: "https://www.sellxstock.com",
+            description:
+              "India's leading industrial scrap marketplace. Buy & sell metal scrap, plastic scrap, electronic waste with verified sellers and best prices.",
+            telephone: "+917021980864",
+            email: "stocksell2025@gmail.com",
+            address: {
               "@type": "PostalAddress",
-              "streetAddress": "S-33/S-46, 2nd Floor, Fantasia Business Park Premises, Plot no. 47, Sec-30A",
-              "addressLocality": "Vashi, Navi Mumbai",
-              "postalCode": "400703",
-              "addressRegion": "Maharashtra",
-              "addressCountry": "IN"
+              streetAddress:
+                "S-33/S-46, 2nd Floor, Fantasia Business Park Premises, Plot no. 47, Sec-30A",
+              addressLocality: "Vashi, Navi Mumbai",
+              postalCode: "400703",
+              addressRegion: "Maharashtra",
+              addressCountry: "IN",
             },
-            "areaServed": "India",
-            "industry": "Recycling & Waste Management",
-            "knowsAbout": ["Industrial Scrap", "Metal Recycling", "Plastic Scrap", "E-Waste Management"],
-            "sameAs": [
+            areaServed: "India",
+            industry: "Recycling & Waste Management",
+            knowsAbout: [
+              "Industrial Scrap",
+              "Metal Recycling",
+              "Plastic Scrap",
+              "E-Waste Management",
+            ],
+            sameAs: [
               "https://facebook.com/sellxstock",
               "https://instagram.com/sellxstock",
               "https://linkedin.com/company/sellxstock",
-              "https://twitter.com/sellxstock"
-            ]
-          })
+              "https://twitter.com/sellxstock",
+            ],
+          }),
         }}
       />
 
@@ -61,24 +68,46 @@ const Footer = () => {
         <div className="absolute top-10 left-10 w-24 h-24 bg-blue-600 rounded-full blur-2xl"></div>
         <div className="absolute bottom-20 right-20 w-32 h-32 bg-green-600 rounded-full blur-2xl"></div>
         <div className="absolute top-1/2 left-1/2 w-20 h-20 bg-yellow-500 rounded-full blur-2xl"></div>
-        
+
         {/* Industrial Pattern Overlay */}
-        <div className="absolute inset-0 bg-repeat" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}></div>
+        <div
+          className="absolute inset-0 bg-repeat"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          }}
+        ></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Main Footer Grid */}
         <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-12">
           {/* Company Info - SEO Optimized */}
-          <div className="space-y-6" itemScope itemType="https://schema.org/Organization">
+          <div
+            className="space-y-6"
+            itemScope
+            itemType="https://schema.org/Organization"
+          >
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
-                <FaRecycle className="text-white text-xl" />
+              <div
+                className="w-12 h-12 rounded-full 
+                                  bg-gradient-to-br from-blue-600 via-cyan-500 to-green-500
+                                  flex items-center justify-center 
+                                  shadow-lg transition-all duration-700 
+                                  group-hover:scale-110 group-hover:rotate-3
+                                  group-hover:shadow-2xl group-hover:shadow-cyan-500/40
+                                  hover:animate-spin-slow"
+              >
+                <FaRecycle
+                  className="text-white text-2xl drop-shadow-lg 
+                                         transition-transform duration-1000 
+                                         group-hover:rotate-180"
+                />
               </div>
               <div>
-                <h2 className="font-bold text-2xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent" itemProp="name">
+                <h2
+                  className="font-bold text-2xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent"
+                  itemProp="name"
+                >
                   SellXStock
                 </h2>
                 <p className="text-sm text-gray-400" itemProp="description">
@@ -86,15 +115,22 @@ const Footer = () => {
                 </p>
               </div>
             </div>
-            
+
             <p className="text-gray-400 text-sm leading-relaxed">
-              Indias most trusted platform for industrial scrap trading. Connecting verified buyers and sellers 
-              for metal, plastic, and electronic waste recycling.
+              Indias most trusted platform for industrial scrap trading.
+              Connecting verified buyers and sellers for metal, plastic, and
+              electronic waste recycling.
             </p>
-             {/* Social Media - Enhanced for Business */}
+            {/* Social Media - Enhanced for Business */}
             <div className="pt-4">
-              <h4 className="font-semibold text-gray-300 mb-4 text-sm">Follow Our Business</h4>
-              <div className="flex space-x-3" itemScope itemType="https://schema.org/Organization">
+              <h4 className="font-semibold text-gray-300 mb-4 text-sm">
+                Follow Our Business
+              </h4>
+              <div
+                className="flex space-x-3"
+                itemScope
+                itemType="https://schema.org/Organization"
+              >
                 <a
                   href="https://facebook.com/sellxstock"
                   target="_blank"
@@ -140,39 +176,49 @@ const Footer = () => {
           </div>
 
           {/* Quick Links - SEO Optimized Internal Linking */}
-          <div className="space-y-6" itemScope itemType="https://schema.org/SiteNavigationElement">
+          <div
+            className="space-y-6"
+            itemScope
+            itemType="https://schema.org/SiteNavigationElement"
+          >
             <h3 className="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
               Quick Links
             </h3>
             <ul className="text-gray-400 space-y-4">
               <li>
-                <Link 
+                <Link
                   href="/"
                   className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
                   itemProp="url"
                 >
                   <FaHome className="mr-3 text-blue-400 group-hover:text-blue-300" />
-                  <span itemProp="name" className="text-sm">Home</span>
+                  <span itemProp="name" className="text-sm">
+                    Home
+                  </span>
                 </Link>
               </li>
               <li>
-                <Link 
+                <Link
                   href="/about"
                   className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
                   itemProp="url"
                 >
                   <FaInfoCircle className="mr-3 text-green-400 group-hover:text-green-300" />
-                  <span itemProp="name" className="text-sm">About Us</span>
+                  <span itemProp="name" className="text-sm">
+                    About Us
+                  </span>
                 </Link>
               </li>
               <li>
-                <Link 
+                <Link
                   href="/contact"
                   className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
                   itemProp="url"
                 >
                   <FaEnvelope className="mr-3 text-red-400 group-hover:text-red-300" />
-                  <span itemProp="name" className="text-sm">Contact</span>
+                  <span itemProp="name" className="text-sm">
+                    Contact
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -185,7 +231,7 @@ const Footer = () => {
             </h3>
             <ul className="text-gray-400 space-y-4">
               <li>
-                <Link 
+                <Link
                   href="/terms-and-conditions"
                   className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
                 >
@@ -194,7 +240,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link 
+                <Link
                   href="/privacy-policy"
                   className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
                 >
@@ -213,13 +259,21 @@ const Footer = () => {
             <div className="text-gray-400 space-y-4 text-sm">
               <div className="flex items-start space-x-3">
                 <FaMapMarkerAlt className="text-red-400 mt-1 flex-shrink-0" />
-                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                <div
+                  itemProp="address"
+                  itemScope
+                  itemType="https://schema.org/PostalAddress"
+                >
                   <p className="font-semibold text-gray-300">Head Office:</p>
                   <p className="leading-relaxed">
-                    <span itemProp="streetAddress">S-33/S-46, 2nd Floor, Fantasia Business Park Premises, Plot no. 47, Sec-30A</span>,<br />
-                    <span itemProp="addressLocality">Vashi, Navi Mumbai</span> - 
+                    <span itemProp="streetAddress">
+                      S-33/S-46, 2nd Floor, Fantasia Business Park Premises,
+                      Plot no. 47, Sec-30A
+                    </span>
+                    ,<br />
+                    <span itemProp="addressLocality">Vashi, Navi Mumbai</span> -
                     <span itemProp="postalCode"> 400703</span>,<br />
-                    <span itemProp="addressRegion">Maharashtra</span>, 
+                    <span itemProp="addressRegion">Maharashtra</span>,
                     <span itemProp="addressCountry">India</span>
                   </p>
                 </div>
@@ -230,7 +284,7 @@ const Footer = () => {
                   <FaPhone className="text-green-400" />
                   <div>
                     <span className="font-semibold text-gray-300">Phone:</span>
-                    <a 
+                    <a
                       href="tel:+917021980864"
                       itemProp="telephone"
                       className="hover:text-white block transition-colors"
@@ -244,7 +298,7 @@ const Footer = () => {
                   <FaEnvelope className="text-blue-400" />
                   <div>
                     <span className="font-semibold text-gray-300">Email:</span>
-                    <a 
+                    <a
                       href="mailto:stocksell2025@gmail.com"
                       itemProp="email"
                       className="hover:text-white block transition-colors"
@@ -258,8 +312,10 @@ const Footer = () => {
                 <div className="flex items-center space-x-3">
                   <FaWhatsapp className="text-green-400" />
                   <div>
-                    <span className="font-semibold text-gray-300">WhatsApp:</span>
-                    <a 
+                    <span className="font-semibold text-gray-300">
+                      WhatsApp:
+                    </span>
+                    <a
                       href="https://wa.me/917021980864"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -271,8 +327,6 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-
-           
           </div>
         </div>
       </div>

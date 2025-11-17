@@ -1,4 +1,3 @@
-import EnquireForm from "../components/EnquireForm";
 import {
   FaShieldAlt,
   FaClock,
@@ -12,6 +11,7 @@ import {
   FaAward,
 } from "react-icons/fa";
 import type { Metadata } from "next";
+import EnquireForm from "../components/EnquireForm"; // Keep this import
 
 export const metadata: Metadata = {
   title: "Industrial Scrap Enquiry | SellXStock - Premium Metal Trading Platform",
@@ -45,7 +45,6 @@ export const metadata: Metadata = {
     images: ["https://sellxstock.com/og-industrial-banner.jpg"],
   },
 };
-
 
 // Industry stats data
 const industryStats = [
@@ -105,6 +104,9 @@ export default async function EnquirePage({
   const resolvedParams = await searchParams;
   const productId = resolvedParams?.productId ?? "";
   const slug = resolvedParams?.slug ?? "";
+
+  // Add debug logging
+  console.log("EnquirePage received:", { productId, slug });
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
@@ -181,9 +183,10 @@ export default async function EnquirePage({
             {/* Right - Premium Form */}
             <div className="relative">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 shadow-2xl flex items-center justify-center">
+                {/* Conditional rendering with fallback values */}
                 <EnquireForm
-                  productId={productId}
-                  slug={slug}
+                  productId={productId || "general_enquiry"}
+                  slug={slug || "general_enquiry"}
                   variant="inline"
                 />
               </div>
@@ -362,12 +365,15 @@ export default async function EnquirePage({
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 shadow-2xl">
               <div className="max-w-2xl mx-auto">
                 <EnquireForm
-                  productId={productId}
-                  slug={slug}
+                  productId={productId || "general_enquiry"}
+                  slug={slug || "general_enquiry"}
+                  showWhatsapp={false}
                   variant="inline"
                 />
               </div>
             </div>
+            
+            {/* Test form - you can remove this in production */}
             <div className="mt-6">
               <EnquireForm productId="premium_inquiry" slug="premium_inquiry" />
             </div>

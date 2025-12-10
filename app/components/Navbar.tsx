@@ -18,6 +18,9 @@ import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
 import { useSearch } from "./context/SearchContext";
 import { locationDataIndiaCity } from "@/utils/locationData";
 import { FaRecycle } from "react-icons/fa";
+import { categoryMap } from "@/app/utils/categoryMap";
+import { slugify } from "@/app/utils/slugify";
+
 interface Product {
   productId: string;
   name: string;
@@ -40,55 +43,17 @@ interface Category {
   subcategories: SubCategory[];
 }
 
-const categories: Category[] = [
-  {
-    name: "steel",
-    subcategories: [
-      { name: "Mild Steel", href: "/products/category/steel/mild-steel" },
-      { name: "Stainless Steel", href: "/products/category/steel/stainless-steel" },
-      { name: "Carbon Steel", href: "/products/category/steel/carbon-steel" },
-      { name: "Alloy Steel", href: "/products/category/steel/alloy-steel" },
-      { name: "Steel Rods", href: "/products/category/steel/steel-rods" },
-      { name: "Steel Sheets", href: "/products/category/steel/steel-sheets" },
-      { name: "Steel Coils", href: "/products/category/steel/steel-coils" },
-      { name: "Steel Beams", href: "/products/category/steel/steel-beams" },
-      { name: "Steel Channels", href: "/products/category/steel/steel-channels" },
-    ],
-  },
-  {
-    name: "cement",
-    subcategories: [
-      { name: "OPC Cement", href: "/products/category/cement/opc-cement" },
-      { name: "PPC Cement", href: "/products/category/cement/ppc-cement" },
-      { name: "White Cement", href: "/products/category/cement/white-cement" },
-      { name: "Ready Mix Concrete", href: "/products/category/cement/ready-mix-concrete" },
-      { name: "Clinker", href: "/products/category/cement/clinker" },
-    ],
-  },
-  {
-    name: "electrical",
-    subcategories: [
-      { name: "Wires", href: "/products/category/electrical/wires" },
-      { name: "Cables", href: "/products/category/electrical/cables" },
-      { name: "Switches", href: "/products/category/electrical/switches" },
-      { name: "Transformers", href: "/products/category/electrical/transformers" },
-      { name: "Circuit Breakers", href: "/products/category/electrical/circuit-breakers" },
-      { name: "Panels", href: "/products/category/electrical/panels" },
-      { name: "Motors", href: "/products/category/electrical/motors" },
-    ],
-  },
-  {
-    name: "pipes",
-    subcategories: [
-      { name: "MS Pipes", href: "/products/category/pipes/ms-pipes" },
-      { name: "SS Pipes", href: "/products/category/pipes/ss-pipes" },
-      { name: "PVC Pipes", href: "/products/category/pipes/pvc-pipes" },
-      { name: "HDPE Pipes", href: "/products/category/pipes/hdpe-pipes" },
-      { name: "Copper Pipes", href: "/products/category/pipes/copper-pipes" },
-      { name: "Aluminium Pipes", href: "/products/category/pipes/aluminium-pipes" },
-    ],
-  },
-];
+const dynamicCategories: Category[] = Object.entries(categoryMap).map(
+  ([categoryName, subList]) => ({
+    name: categoryName,
+    subcategories: subList.map((sub) => ({
+      name: sub,
+      href: `/products/category/${slugify(categoryName)}/${slugify(sub)}`,
+    })),
+  })
+);
+
+const categories = dynamicCategories;
 
 const Navbar = () => {
   const [query, setQuery] = useState("");
@@ -98,9 +63,13 @@ const Navbar = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [hoverCategory, setHoverCategory] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileCategoryOpen, setMobileCategoryOpen] = useState<string | null>(null);
+  const [mobileCategoryOpen, setMobileCategoryOpen] = useState<string | null>(
+    null
+  );
   const searchBoxRef = useRef<google.maps.places.SearchBox | null>(null);
-  const [locationSuggestions, setLocationSuggestions] = useState<typeof locationDataIndiaCity>([]);
+  const [locationSuggestions, setLocationSuggestions] = useState<
+    typeof locationDataIndiaCity
+  >([]);
   const { setSearchQuery, setLocation: setGlobalLocation } = useSearch();
   const [input, setInput] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -124,7 +93,8 @@ const Navbar = () => {
         let url = `/products?page=1&limit=12`;
         if (query) url += `&q=${encodeURIComponent(query)}`;
         if (location) url += `&location=${encodeURIComponent(location)}`;
-        if (coords.lat && coords.lng) url += `&lat=${coords.lat}&lng=${coords.lng}`;
+        if (coords.lat && coords.lng)
+          url += `&lat=${coords.lat}&lng=${coords.lng}`;
 
         const data = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${url}`, {
           cache: "no-store",
@@ -132,10 +102,11 @@ const Navbar = () => {
         setProducts(data.items || []);
 
         if (query.trim() !== "") {
-          const filtered = data.items.filter((p: Product) =>
-            p.name.toLowerCase().includes(query.toLowerCase()) ||
-            p.category.toLowerCase().includes(query.toLowerCase()) ||
-            p.subCategory.toLowerCase().includes(query.toLowerCase())
+          const filtered = data.items.filter(
+            (p: Product) =>
+              p.name.toLowerCase().includes(query.toLowerCase()) ||
+              p.category.toLowerCase().includes(query.toLowerCase()) ||
+              p.subCategory.toLowerCase().includes(query.toLowerCase())
           );
           setFilteredProducts(filtered.slice(0, 3));
         } else {
@@ -158,10 +129,11 @@ const Navbar = () => {
       setFilteredProducts([]);
       setSearchQuery("");
     } else {
-      const filtered = products.filter((p) =>
-        p.name.toLowerCase().includes(value.toLowerCase()) ||
-        p.category.toLowerCase().includes(value.toLowerCase()) ||
-        p.subCategory.toLowerCase().includes(value.toLowerCase())
+      const filtered = products.filter(
+        (p) =>
+          p.name.toLowerCase().includes(value.toLowerCase()) ||
+          p.category.toLowerCase().includes(value.toLowerCase()) ||
+          p.subCategory.toLowerCase().includes(value.toLowerCase())
       );
       setFilteredProducts(filtered.slice(0, 3));
     }
@@ -238,7 +210,6 @@ const Navbar = () => {
         <div className="max-w-8xl mx-auto">
           {/* Top Bar - Main Navigation */}
           <div className="flex items-center justify-between px-3 sm:px-4 py-3 lg:px-6 lg:py-4">
-            
             {/* Left Side - Logo + Location */}
             <div className="flex items-center gap-4 lg:gap-6 flex-shrink-0">
               {/* Logo */}
@@ -247,51 +218,61 @@ const Navbar = () => {
                 onClick={handleLogoClick}
                 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-700 bg-clip-text text-transparent hover:scale-105 transition-transform duration-300"
               >
-  <div className="flex items-center space-x-2 group cursor-pointer px-3 py-2 rounded-xl ">
-
-  {/* LOGO */}
-  <div className="relative flex-shrink-0">
-    <div className="w-12 h-12 rounded-full 
+                <div className="flex items-center space-x-2 group cursor-pointer px-3 py-2 rounded-xl ">
+                  {/* LOGO */}
+                  <div className="relative flex-shrink-0">
+                    <div
+                      className="w-12 h-12 rounded-full 
                     bg-gradient-to-br from-blue-600 via-cyan-500 to-green-500
                     flex items-center justify-center 
                     shadow-lg transition-all duration-700 
                     group-hover:scale-100 group-hover:rotate-3
                     group-hover:shadow-2xl group-hover:shadow-cyan-500/40
-                    hover:animate-spin-slow">
-      <FaRecycle className="text-white text-2xl drop-shadow-lg 
+                    hover:animate-spin-slow"
+                    >
+                      <FaRecycle
+                        className="text-white text-2xl drop-shadow-lg 
                            transition-transform duration-1000 
-                           group-hover:rotate-180" />
-    </div>
+                           group-hover:rotate-180"
+                      />
+                    </div>
 
-    {/* GLOW EFFECT */}
-    <div className="absolute inset-0 rounded-full 
+                    {/* GLOW EFFECT */}
+                    <div
+                      className="absolute inset-0 rounded-full 
                     bg-gradient-to-r from-cyan-400/20 to-green-400/20
                     blur-md opacity-0 group-hover:opacity-100
-                    transition-opacity duration-1000 -z-10"></div>
-  </div>
+                    transition-opacity duration-1000 -z-10"
+                    ></div>
+                  </div>
 
-  {/* TEXT */}
-  <div className="flex flex-col leading-tight">
-    <div className="relative">
-      <h2 className="font-bold text-[15px] text-gray-800 tracking-tight
+                  {/* TEXT */}
+                  <div className="flex flex-col leading-tight">
+                    <div className="relative">
+                      <h2
+                        className="font-bold text-[15px] text-gray-800 tracking-tight
                      transition-all duration-500 
                      group-hover:bg-gradient-to-r group-hover:from-cyan-700 group-hover:to-green-700
-                     group-hover:bg-clip-text group-hover:text-transparent">
-        SellXStock
-      </h2>
-      <div className="absolute bottom-0 left-0 w-0 h-0.5 
+                     group-hover:bg-clip-text group-hover:text-transparent"
+                      >
+                        SellXStock
+                      </h2>
+                      <div
+                        className="absolute bottom-0 left-0 w-0 h-0.5 
                       bg-gradient-to-r from-cyan-500 to-green-500
                       group-hover:w-full transition-all duration-700 ease-out
-                      rounded-full"></div>
-    </div>
-    <p className="text-[9px] text-gray-500 font-medium uppercase tracking-wide
+                      rounded-full"
+                      ></div>
+                    </div>
+                    <p
+                      className="text-[9px] text-gray-500 font-medium uppercase tracking-wide
                   transition-all duration-500 delay-150
-                  group-hover:text-cyan-600 group-hover:translate-x-1">
-      B2B Scrap Platform
-    </p>
-  </div>
-</div>
-
+                  group-hover:text-cyan-600 group-hover:translate-x-1"
+                    >
+                      B2B Scrap Platform
+                    </p>
+                  </div>
+                </div>
               </Link>
 
               {/* Location - Hidden on mobile, visible on tablet & desktop */}
@@ -306,9 +287,13 @@ const Navbar = () => {
                       type="text"
                       placeholder="Enter location..."
                       value={location}
-                      onChange={(e) => handleInputChangeLocation(e.target.value)}
+                      onChange={(e) =>
+                        handleInputChangeLocation(e.target.value)
+                      }
                       onFocus={() => setIsLocationFocused(true)}
-                      onBlur={() => setTimeout(() => setIsLocationFocused(false), 200)}
+                      onBlur={() =>
+                        setTimeout(() => setIsLocationFocused(false), 200)
+                      }
                       className="w-full border border-gray-300 rounded-xl pl-9 lg:pl-10 pr-3 lg:pr-4 py-2 lg:py-3 text-sm lg:text-base text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400"
                     />
 
@@ -324,7 +309,10 @@ const Navbar = () => {
                           {locationSuggestions.map((loc) => (
                             <motion.li
                               key={loc.id}
-                              whileHover={{ scale: 1.02, backgroundColor: "#f8fafc" }}
+                              whileHover={{
+                                scale: 1.02,
+                                backgroundColor: "#f8fafc",
+                              }}
                               className="px-3 lg:px-4 py-2 lg:py-3 text-sm lg:text-base text-gray-600 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200"
                               onClick={() => {
                                 setLocation(loc.name);
@@ -357,7 +345,9 @@ const Navbar = () => {
                     value={input}
                     onChange={(e) => handleInputChange(e.target.value)}
                     onFocus={() => setIsSearchFocused(true)}
-                    onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                    onBlur={() =>
+                      setTimeout(() => setIsSearchFocused(false), 200)
+                    }
                     className="w-full border border-gray-300 rounded-xl pl-10 lg:pl-12 pr-3 lg:pr-4 py-2 lg:py-3 text-sm lg:text-base text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400 shadow-sm"
                   />
 
@@ -376,7 +366,10 @@ const Navbar = () => {
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            whileHover={{ scale: 1.02, backgroundColor: "#f0f9ff" }}
+                            whileHover={{
+                              scale: 1.02,
+                              backgroundColor: "#f0f9ff",
+                            }}
                             className="px-3 lg:px-4 py-2 lg:py-3 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200 group"
                             onClick={() => handleSuggestionClick(p.name)}
                           >
@@ -397,11 +390,8 @@ const Navbar = () => {
 
             {/* Right Side - Navigation Links */}
             <div className="flex items-center gap-4 lg:gap-6">
-              
               {/* Desktop Navigation - Hidden on mobile & tablet */}
               <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-                
-                
                 {/* Products Dropdown */}
                 <motion.div
                   className="relative group"
@@ -413,72 +403,101 @@ const Navbar = () => {
                   <div className="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base cursor-pointer">
                     <span>Products</span>
                     <motion.div
-                      animate={{ rotate: hoverCategory === "products" ? 180 : 0 }}
+                      animate={{
+                        rotate: hoverCategory === "products" ? 180 : 0,
+                      }}
                       transition={{ duration: 0.2 }}
                     >
                       <ChevronDown className="w-4 h-4" />
                     </motion.div>
                   </div>
 
-                  <AnimatePresence>
-                    {hoverCategory === "products" && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute top-full right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-gray-100 min-w-[800px] p-6 z-50"
-                      >
-                        <div className="grid grid-cols-4 gap-6">
-                          {categories.map((category, index) => (
-                            <motion.div
-                              key={category.name}
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ delay: index * 0.1 }}
-                              className="space-y-3"
-                            >
-                              <Link
-                                href={`/products/category/${category.name}`}
-                                className="font-semibold text-gray-800 hover:text-blue-600 transition-colors block pb-2 border-b border-gray-100 hover:border-blue-200 text-base"
-                                onClick={() => setHoverCategory(null)}
-                              >
-                                {category.name.charAt(0).toUpperCase() + category.name.slice(1)}
-                              </Link>
-                              <div className="space-y-2">
-                                {category.subcategories.map((subcategory, subIndex) => (
-                                  <motion.div
-                                    key={subcategory.name}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: index * 0.1 + subIndex * 0.05 }}
-                                  >
-                                    <Link
-                                      href={subcategory.href}
-                                      className="block text-sm text-gray-600 hover:text-blue-600 hover:translate-x-2 transition-all duration-200 py-1"
-                                      onClick={() => setHoverCategory(null)}
-                                    >
-                                      {subcategory.name}
-                                    </Link>
-                                  </motion.div>
-                                ))}
-                              </div>
-                            </motion.div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                   <AnimatePresence>
+  {hoverCategory === "products" && (
+    <motion.div
+      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+      transition={{ duration: 0.2 }}
+      className="absolute top-full left-0 -translate-x-[74%] right-0 mt-1 bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 z-50"
+      style={{
+        width: "min(800px, 95vw)",
+        maxHeight: "50vh",         // FIXED HEIGHT
+        overflow: "hidden",
+      }}
+    >
+      {/* Scrollable section */}
+      <div className="mega-scroll overflow-y-auto pr-2" style={{ maxHeight: "60vh" }}>
+        
+        {/* GRID 6 columns × infinite rows */}
+        <div className="grid grid-cols-4 gap-0 border border-gray-200 rounded-lg overflow-hidden">
+          {categories.map((cat) => (
+            <div
+              key={cat.name}
+              className="border-r border-b border-gray-200 p-4 bg-white hover:bg-gray-50 transition-colors"
+            >
+              {/* CATEGORY TITLE */}
+              <div className="flex items-center justify-between cursor-pointer mb-2">
+                <Link
+                  href={`/products/category/${slugify(cat.name)}`}
+                  className="font-semibold text-gray-900 group-hover:text-blue-600 text-sm line-clamp-1"
+                  onClick={() => setHoverCategory(null)}
+                >
+                  {cat.name}
+                </Link>
+                <ChevronRight className="w-4 h-4 text-gray-400 flex-shrink-0" />
+              </div>
+
+              {/* SUBCATEGORIES */}
+              <ul className="mt-3 space-y-1">
+                {cat.subcategories.slice(0, 3).map((s) => (
+                  <li key={s.name}>
+                    <Link
+                      href={s.href}
+                      className="text-xs text-gray-600 hover:text-blue-600 hover:translate-x-1 transition-all block line-clamp-1"
+                      onClick={() => setHoverCategory(null)}
+                    >
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+
+                {/* + more */}
+                {cat.subcategories.length > 3 && (
+                  <li className="text-xs text-gray-500 hover:text-blue-600 cursor-pointer">
+                    +{cat.subcategories.length - 3} more…
+                  </li>
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
+
+
                 </motion.div>
 
-                <Link href="/about" className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base">
+                <Link
+                  href="/about"
+                  className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base"
+                >
                   About
                 </Link>
-                <Link href="/contact" className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base">
+                <Link
+                  href="/contact"
+                  className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base"
+                >
                   Contact
                 </Link>
-                <Link href="/inquiry" className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base">
-                   inquiry
+                <Link
+                  href="/inquiry"
+                  className="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium text-sm xl:text-base"
+                >
+                  Inquiry
                 </Link>
               </div>
 
@@ -510,10 +529,11 @@ const Navbar = () => {
                     value={input}
                     onChange={(e) => handleInputChange(e.target.value)}
                     onFocus={() => setIsSearchFocused(true)}
-                    onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                    onBlur={() =>
+                      setTimeout(() => setIsSearchFocused(false), 200)
+                    }
                     className="w-full border border-gray-300 rounded-lg pl-9 pr-3 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
-
                   <AnimatePresence>
                     {isSearchFocused && filteredProducts.length > 0 && (
                       <motion.ul
@@ -529,7 +549,10 @@ const Navbar = () => {
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            whileHover={{ scale: 1.02, backgroundColor: "#f0f9ff" }}
+                            whileHover={{
+                              scale: 1.02,
+                              backgroundColor: "#f0f9ff",
+                            }}
                             className="px-3 py-2 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200 group"
                             onClick={() => handleSuggestionClick(p.name)}
                           >
@@ -556,7 +579,9 @@ const Navbar = () => {
                   value={location}
                   onChange={(e) => handleInputChangeLocation(e.target.value)}
                   onFocus={() => setIsLocationFocused(true)}
-                  onBlur={() => setTimeout(() => setIsLocationFocused(false), 200)}
+                  onBlur={() =>
+                    setTimeout(() => setIsLocationFocused(false), 200)
+                  }
                   className="w-full border border-gray-300 rounded-lg pl-8 pr-2 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
 
@@ -572,7 +597,10 @@ const Navbar = () => {
                       {locationSuggestions.map((loc) => (
                         <motion.li
                           key={loc.id}
-                          whileHover={{ scale: 1.02, backgroundColor: "#f8fafc" }}
+                          whileHover={{
+                            scale: 1.02,
+                            backgroundColor: "#f8fafc",
+                          }}
                           className="px-3 py-2 text-sm text-gray-600 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all duration-200"
                           onClick={() => {
                             setLocation(loc.name);
@@ -604,23 +632,36 @@ const Navbar = () => {
                 className="lg:hidden bg-white border-t border-gray-200 overflow-hidden"
               >
                 <div className="px-3 sm:px-4 py-4 space-y-4 max-h-[70vh] overflow-y-auto">
-                  
-                  <Link href="/" className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-b border-gray-100 text-base" onClick={() => setMobileMenuOpen(false)}>
+                  <Link
+                    href="/"
+                    className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-b border-gray-100 text-base"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     <Home className="w-5 h-5" />
                     Home
                   </Link>
 
                   <div className="space-y-2">
-                    <div className="font-semibold text-gray-800 mb-3 text-lg">Products</div>
+                    <div className="font-semibold text-gray-800 mb-3 text-lg">
+                      Products
+                    </div>
                     {categories.map((category, index) => (
-                      <div key={category.name} className="border-l-2 border-blue-200 pl-3">
+                      <div
+                        key={category.name}
+                        className="border-l-2 border-blue-200 pl-3"
+                      >
                         <button
                           className="flex items-center justify-between w-full text-left text-gray-700 hover:text-blue-600 py-3 transition-colors text-base"
                           onClick={() => toggleMobileCategory(category.name)}
                         >
-                          <span className="font-medium capitalize">{category.name}</span>
+                          <span className="font-medium capitalize">
+                            {category.name}
+                          </span>
                           <motion.div
-                            animate={{ rotate: mobileCategoryOpen === category.name ? 90 : 0 }}
+                            animate={{
+                              rotate:
+                                mobileCategoryOpen === category.name ? 90 : 0,
+                            }}
                             transition={{ duration: 0.2 }}
                           >
                             <ChevronRight className="w-4 h-4" />
@@ -636,22 +677,24 @@ const Navbar = () => {
                               transition={{ duration: 0.2 }}
                               className="ml-3 space-y-1 overflow-hidden"
                             >
-                              {category.subcategories.map((subcategory, subIndex) => (
-                                <motion.div
-                                  key={subcategory.name}
-                                  initial={{ opacity: 0, x: -10 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{ delay: subIndex * 0.05 }}
-                                >
-                                  <Link
-                                    href={subcategory.href}
-                                    className="block text-sm text-gray-600 hover:text-blue-600 py-2 px-3 rounded-lg hover:bg-blue-50 transition-all duration-200"
-                                    onClick={() => setMobileMenuOpen(false)}
+                              {category.subcategories.map(
+                                (subcategory, subIndex) => (
+                                  <motion.div
+                                    key={subcategory.name}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: subIndex * 0.05 }}
                                   >
-                                    {subcategory.name}
-                                  </Link>
-                                </motion.div>
-                              ))}
+                                    <Link
+                                      href={subcategory.href}
+                                      className="block text-sm text-gray-600 hover:text-blue-600 py-2 px-3 rounded-lg hover:bg-blue-50 transition-all duration-200"
+                                      onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                      {subcategory.name}
+                                    </Link>
+                                  </motion.div>
+                                )
+                              )}
                             </motion.div>
                           )}
                         </AnimatePresence>
@@ -659,12 +702,20 @@ const Navbar = () => {
                     ))}
                   </div>
 
-                  <Link href="/about" className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-t border-gray-100 text-base" onClick={() => setMobileMenuOpen(false)}>
+                  <Link
+                    href="/about"
+                    className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-t border-gray-100 text-base"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     <Info className="w-5 h-5" />
                     About
                   </Link>
 
-                  <Link href="/contact" className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-t border-gray-100 text-base" onClick={() => setMobileMenuOpen(false)}>
+                  <Link
+                    href="/contact"
+                    className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-t border-gray-100 text-base"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     <Phone className="w-5 h-5" />
                     Contact
                   </Link>

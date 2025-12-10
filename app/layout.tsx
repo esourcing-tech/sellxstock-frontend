@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description:
     "Buy & sell verified industrial scrap materials including construction, electrical, mechanical and MEP items. Direct enquiries to sellers with no login.",
   verification: {
-    google: "VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA", // ✅ Google site verification tag
+    google: "VBx5txdKt_q1KdkrgUILa-PeucWo5Dyhj1jZ81ORIRA",
   },
   keywords: [
     "B2B scrap marketplace",
@@ -35,21 +35,28 @@ export const metadata: Metadata = {
     "buy scrap online",
     "sell excess industrial materials",
     "MEP scrap trading",
-    "anonymous sellers platform"
+    "anonymous sellers platform",
   ],
   robots: {
     index: true,
     follow: true,
     nocache: false,
   },
-  metadataBase: new URL("https://www.sellxstock.com"), // ✅ canonical base URL
+
+  metadataBase: new URL("https://www.sellxstock.com"),
   alternates: {
     canonical: "https://www.sellxstock.com",
   },
+
+  // ⭐⭐ THIS IS THE IMPORTANT PART ⭐⭐
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
+
   openGraph: {
     type: "website",
     siteName: "SellXStock",
-    // ✅ Do NOT hardcode URL here → Page-level metadata now defines correct OG URL
   },
 
   twitter: {

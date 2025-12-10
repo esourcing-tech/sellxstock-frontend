@@ -238,7 +238,8 @@ export default function PrivacyPage() {
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 md:gap-8">
             {/* Sidebar Navigation */}
             <div className="lg:col-span-1 order-2 lg:order-1">
-              <div className="bg-white rounded-2xl shadow-lg border border-gray-200 sticky top-4 md:top-8 p-4 md:p-6">
+              <div className="bg-white rounded-2xl shadow-lg border border-gray-200 sticky top-24 p-4 md:p-6">
+
                 <h3 className="font-bold text-gray-900 mb-3 md:mb-4 flex items-center gap-2 text-base md:text-lg">
                   <FaIndustry className="text-green-600 text-sm md:text-base" />
                   Quick Navigation

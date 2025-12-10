@@ -8,19 +8,25 @@ import toast from "react-hot-toast";
 import SEO from "./SEO";
 
 const enquirySchema = Yup.object().shape({
+  enquiryType: Yup.string()
+    .oneOf(["buyer", "seller"], "Please select enquiry type")
+    .required("Enquiry type is required"),
   name: Yup.string().required("Name is required"),
-  email: Yup.string().email("Invalid email format").required("Email is required"),
+  email: Yup.string()
+    .email("Invalid email format")
+    .required("Email is required"),
   phone: Yup.string()
     .matches(/^[0-9]{10}$/, "Enter a valid 10-digit phone number")
     .required("Phone number is required"),
   message: Yup.string().optional(),
+  scrapCategory: Yup.string().optional(),
 });
 
 interface EnquireFormProps {
   productId: string;
   slug: string;
   showWhatsapp?: boolean;
-  variant?: "floating" | "inline"; //  new prop added
+  variant?: "floating" | "inline";
 }
 
 export default function EnquireForm({
@@ -33,10 +39,10 @@ export default function EnquireForm({
 
   return (
     <>
-    <SEO page='enquire' />
+      <SEO page="enquire" />
+
       {/* Buttons Section */}
       {variant === "floating" ? (
-        // ✅ Floating style
         <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
           {showWhatsapp && (
             <a
@@ -57,7 +63,6 @@ export default function EnquireForm({
           </button>
         </div>
       ) : (
-        //  Inline style (normal button)
         <div className="flex justify-start mt-4">
           <button
             onClick={() => setIsOpen(true)}
@@ -70,8 +75,8 @@ export default function EnquireForm({
 
       {/* Modal */}
       {isOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50">
-          <div className="bg-white rounded-2xl shadow-xl w-[90%] max-w-md p-6 relative">
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
             <button
               onClick={() => setIsOpen(false)}
               className="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-xl cursor-pointer"
@@ -85,12 +90,14 @@ export default function EnquireForm({
 
             <Formik
               initialValues={{
+                enquiryType: "buyer",
                 name: "",
                 email: "",
                 phone: "",
                 message: "",
                 productId,
                 slug,
+                scrapCategory: "",
               }}
               validationSchema={enquirySchema}
               onSubmit={async (values, { resetForm }) => {
@@ -99,7 +106,9 @@ export default function EnquireForm({
                     `${process.env.NEXT_PUBLIC_API_URL}/enquiries`,
                     values
                   );
-                  toast.success(res.data.message || "🎉 Enquiry submitted successfully!");
+                  toast.success(
+                    res.data.message || "🎉 Enquiry submitted successfully!"
+                  );
                   resetForm();
                   setIsOpen(false);
                 } catch (err) {
@@ -112,30 +121,98 @@ export default function EnquireForm({
                 }
               }}
             >
-              {({ errors, touched }) => (
+              {({ errors, touched, values, setFieldValue }) => (
                 <Form className="flex flex-col gap-4 text-gray-800">
                   <Field type="hidden" name="productId" />
                   <Field type="hidden" name="slug" />
 
+                  {/* Buyer/Seller Ratio Buttons */}
+                  <div className="mb-2">
+                    <p className="font-medium text-gray-700 mb-2">
+                      Select Enquiry Type:
+                    </p>
+                    <div className="flex gap-3">
+                      <label className="flex-1">
+                        <input
+                          type="radio"
+                          name="enquiryType"
+                          value="buyer"
+                          checked={values.enquiryType === "buyer"}
+                          onChange={() => setFieldValue("enquiryType", "buyer")}
+                          className="hidden"
+                        />
+                        <div
+                          className={`w-full py-3 text-center border rounded-lg cursor-pointer transition-all ${
+                            values.enquiryType === "buyer"
+                              ? "bg-green-50 border-green-500 text-green-700 font-medium"
+                              : "border-gray-300 text-gray-600 hover:border-gray-400"
+                          }`}
+                        >
+                          Buyer
+                        </div>
+                      </label>
+
+                      <label className="flex-1">
+                        <input
+                          type="radio"
+                          name="enquiryType"
+                          value="seller"
+                          checked={values.enquiryType === "seller"}
+                          onChange={() =>
+                            setFieldValue("enquiryType", "seller")
+                          }
+                          className="hidden"
+                        />
+                        <div
+                          className={`w-full py-3 text-center border rounded-lg cursor-pointer transition-all ${
+                            values.enquiryType === "seller"
+                              ? "bg-green-50 border-green-500 text-green-700 font-medium"
+                              : "border-gray-300 text-gray-600 hover:border-gray-400"
+                          }`}
+                        >
+                          Seller
+                        </div>
+                      </label>
+                    </div>
+                    <ErrorMessage
+                      name="enquiryType"
+                      component="p"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+
+                  {/* Common Fields - ALL SAME AS BEFORE */}
                   <Field
                     name="name"
                     type="text"
                     placeholder="Your Name"
                     className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                      errors.name && touched.name ? "border-red-500" : "border-gray-500"
+                      errors.name && touched.name
+                        ? "border-red-500"
+                        : "border-gray-500"
                     }`}
                   />
-                  <ErrorMessage name="name" component="p" className="text-red-500 text-sm mt-1" />
+                  <ErrorMessage
+                    name="name"
+                    component="p"
+                    className="text-red-500 text-sm mt-1"
+                  />
 
                   <Field
                     name="email"
                     type="email"
                     placeholder="Your Email"
                     className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                      errors.email && touched.email ? "border-red-500" : "border-gray-500"
+                      errors.email && touched.email
+                        ? "border-red-500"
+                        : "border-gray-500"
                     }`}
                   />
-                  <ErrorMessage name="email" component="p" className="text-red-500 text-sm mt-1" />
+                  <ErrorMessage
+                    name="email"
+                    component="p"
+                    className="text-red-500 text-sm mt-1"
+                  />
 
                   <Field
                     name="phone"
@@ -143,13 +220,38 @@ export default function EnquireForm({
                     placeholder="Your Phone Number"
                     maxLength={10}
                     onInput={(e: React.FormEvent<HTMLInputElement>) =>
-                      (e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, ""))
+                      (e.currentTarget.value = e.currentTarget.value.replace(
+                        /[^0-9]/g,
+                        ""
+                      ))
                     }
                     className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                      errors.phone && touched.phone ? "border-red-500" : "border-gray-500"
+                      errors.phone && touched.phone
+                        ? "border-red-500"
+                        : "border-gray-500"
                     }`}
                   />
-                  <ErrorMessage name="phone" component="p" className="text-red-500 text-sm mt-1" />
+                  <ErrorMessage
+                    name="phone"
+                    component="p"
+                    className="text-red-500 text-sm mt-1"
+                  />
+
+                  {values.enquiryType === "seller" && (
+                    <>
+                      <Field
+                        name="scrapCategory"
+                        type="text"
+                        placeholder="Scrap Category"
+                        className="w-full px-4 py-2 border rounded-lg border-gray-500 focus:outline-none"
+                      />
+                      <ErrorMessage
+                        name="scrapCategory"
+                        component="p"
+                        className="text-red-500 text-sm"
+                      />
+                    </>
+                  )}
 
                   <Field
                     as="textarea"
@@ -158,13 +260,18 @@ export default function EnquireForm({
                     placeholder="Your Message"
                     className="w-full px-4 py-2 border rounded-lg border-gray-500 focus:outline-none"
                   />
-                  <ErrorMessage name="message" component="p" className="text-red-500 text-sm mt-1" />
+                  <ErrorMessage
+                    name="message"
+                    component="p"
+                    className="text-red-500 text-sm mt-1"
+                  />
 
                   <button
                     type="submit"
                     className="w-full py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-300 cursor-pointer"
                   >
-                    Submit
+                    Submit {values.enquiryType === "buyer" ? "Buyer" : "Seller"}{" "}
+                    Enquiry
                   </button>
                 </Form>
               )}

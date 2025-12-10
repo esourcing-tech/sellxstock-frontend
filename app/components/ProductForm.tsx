@@ -430,7 +430,6 @@ const ProductForm = ({ onSuccess }: { onSuccess: () => void }) => {
               <option value="tons" className="text-gray-900">tons</option>
               <option value="cubic meters" className="text-gray-900">cubic meters</option>
               <option value="square meters" className="text-gray-900">square meters</option>
-              <option value="square meters" className="text-gray-900">square meters</option>
               <option value="Metric Tonnes" className="text-gray-900"> Metric Tonnes</option>
               <option value="NOS" className="text-gray-900">NOS</option>
             </select>

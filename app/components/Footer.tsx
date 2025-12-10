@@ -22,7 +22,8 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-gray-200 py-16 relative overflow-hidden border-t border-gray-700">
+    <footer className="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-gray-200 py-10 md:py-12 relative overflow-hidden border-t border-gray-700">
+
       {/* ✅ Enhanced LocalBusiness Structured Data */}
       <script
         type="application/ld+json"
@@ -79,8 +80,8 @@ const Footer = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Main Footer Grid */}
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-12">
+        {/* Main Footer Grid - Fixed for Mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Company Info - SEO Optimized */}
           <div
             className="space-y-6"
@@ -175,84 +176,87 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links - SEO Optimized Internal Linking */}
-          <div
-            className="space-y-6"
-            itemScope
-            itemType="https://schema.org/SiteNavigationElement"
-          >
-            <h3 className="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Quick Links
-            </h3>
-            <ul className="text-gray-400 space-y-4">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
-                  itemProp="url"
-                >
-                  <FaHome className="mr-3 text-blue-400 group-hover:text-blue-300" />
-                  <span itemProp="name" className="text-sm">
-                    Home
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
-                  itemProp="url"
-                >
-                  <FaInfoCircle className="mr-3 text-green-400 group-hover:text-green-300" />
-                  <span itemProp="name" className="text-sm">
-                    About Us
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
-                  itemProp="url"
-                >
-                  <FaEnvelope className="mr-3 text-red-400 group-hover:text-red-300" />
-                  <span itemProp="name" className="text-sm">
-                    Contact
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Quick Links & Legal Combined - Fixed for Mobile */}
+          <div className="grid grid-cols-2 gap-6 md:gap-8 lg:col-span-2 md:col-span-1">
+            {/* Quick Links - SEO Optimized Internal Linking */}
+            <div
+              className="space-y-6"
+              itemScope
+              itemType="https://schema.org/SiteNavigationElement"
+            >
+              <h3 className="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                Quick Links
+              </h3>
+              <ul className="text-gray-400 space-y-3">
+                <li>
+                  <Link
+                    href="/"
+                    className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2 p-2 rounded-lg hover:bg-white/5"
+                    itemProp="url"
+                  >
+                    <FaHome className="mr-3 text-blue-400 group-hover:text-blue-300 flex-shrink-0" />
+                    <span itemProp="name" className="text-sm">
+                      Home
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2 p-2 rounded-lg hover:bg-white/5"
+                    itemProp="url"
+                  >
+                    <FaInfoCircle className="mr-3 text-green-400 group-hover:text-green-300 flex-shrink-0" />
+                    <span itemProp="name" className="text-sm">
+                      About Us
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact"
+                    className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2 p-2 rounded-lg hover:bg-white/5"
+                    itemProp="url"
+                  >
+                    <FaEnvelope className="mr-3 text-red-400 group-hover:text-red-300 flex-shrink-0" />
+                    <span itemProp="name" className="text-sm">
+                      Contact
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Legal & Business */}
-          <div className="space-y-6">
-            <h3 className="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Legal & Business
-            </h3>
-            <ul className="text-gray-400 space-y-4">
-              <li>
-                <Link
-                  href="/terms-and-conditions"
-                  className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
-                >
-                  <FaFileContract className="mr-3 text-purple-400 group-hover:text-purple-300" />
-                  <span className="text-sm">Terms & Conditions</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2"
-                >
-                  <FaShieldAlt className="mr-3 text-indigo-400 group-hover:text-indigo-300" />
-                  <span className="text-sm">Privacy Policy</span>
-                </Link>
-              </li>
-            </ul>
+            {/* Legal & Business */}
+            <div className="space-y-6">
+              <h3 className="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                Legal & Business
+              </h3>
+              <ul className="text-gray-400 space-y-3">
+                <li>
+                  <Link
+                    href="/terms-and-conditions"
+                    className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2 p-2 rounded-lg hover:bg-white/5"
+                  >
+                    <FaFileContract className="mr-3 text-purple-400 group-hover:text-purple-300 flex-shrink-0" />
+                    <span className="text-sm">Terms & Conditions</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="hover:text-white flex items-center group transition-all duration-300 hover:translate-x-2 p-2 rounded-lg hover:bg-white/5"
+                  >
+                    <FaShieldAlt className="mr-3 text-indigo-400 group-hover:text-indigo-300 flex-shrink-0" />
+                    <span className="text-sm">Privacy Policy</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Contact Info - Rich Snippet Ready */}
-          <div className="space-y-6">
+          <div className="space-y-6 md:col-span-2 lg:col-span-1">
             <h3 className="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
               Contact Info
             </h3>
@@ -281,7 +285,7 @@ const Footer = () => {
 
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <FaPhone className="text-green-400" />
+                  <FaPhone className="text-green-400 transform rotate-90" />
                   <div>
                     <span className="font-semibold text-gray-300">Phone:</span>
                     <a

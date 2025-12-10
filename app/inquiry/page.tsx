@@ -19,15 +19,18 @@ import type { Metadata } from "next";
 import EnquireForm from "../components/EnquireForm";
 
 export const metadata: Metadata = {
-  title: "Industrial Scrap Trading Platform | SellXStock - Premium Metal Exchange",
-  description: "Get premium competitive quotes from 500+ verified industrial scrap buyers. Best prices guaranteed with 24/7 professional service and secure transactions.",
+  title:
+    "Industrial Scrap Trading Platform | SellXStock - Premium Metal Exchange",
+  description:
+    "Get premium competitive quotes from 500+ verified industrial scrap buyers. Best prices guaranteed with 24/7 professional service and secure transactions.",
   metadataBase: new URL("https://sellxstock.com"),
   alternates: {
     canonical: "https://sellxstock.com/inquiry",
   },
   openGraph: {
     title: "Industrial Scrap Trading Platform | SellXStock Pro",
-    description: "Connect with India's largest industrial scrap buyers network. Get multiple competitive quotes with guaranteed best pricing and professional service.",
+    description:
+      "Connect with India's largest industrial scrap buyers network. Get multiple competitive quotes with guaranteed best pricing and professional service.",
     url: "https://sellxstock.com/inquiry",
     siteName: "SellXStock",
     images: [
@@ -43,36 +46,37 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Industrial Scrap Trading | SellXStock",
-    description: "Premium scrap trading platform with verified buyers and guaranteed best prices.",
+    description:
+      "Premium scrap trading platform with verified buyers and guaranteed best prices.",
     images: ["https://sellxstock.com/og-industrial-banner.jpg"],
   },
 };
 
 // Enhanced Industry Stats with Icons
 const industryStats = [
-  { 
-    value: "10,000+", 
-    label: "Industrial Partners", 
+  {
+    value: "10,000+",
+    label: "Industrial Partners",
     icon: <FaIndustry className="text-blue-400 text-lg" />,
-    color: "from-blue-500 to-cyan-500"
+    color: "from-blue-500 to-cyan-500",
   },
-  { 
-    value: "₹200Cr+", 
-    label: "Annual Turnover", 
+  {
+    value: "₹200Cr+",
+    label: "Annual Turnover",
     icon: <FaChartLine className="text-green-400 text-lg" />,
-    color: "from-green-500 to-emerald-500"
+    color: "from-green-500 to-emerald-500",
   },
-  { 
-    value: "500+", 
-    label: "Verified Buyers", 
+  {
+    value: "500+",
+    label: "Verified Buyers",
     icon: <FaShieldAlt className="text-purple-400 text-lg" />,
-    color: "from-purple-500 to-pink-500"
+    color: "from-purple-500 to-pink-500",
   },
-  { 
-    value: "24/7", 
-    label: "Support", 
+  {
+    value: "24/7",
+    label: "Support",
     icon: <FaClock className="text-amber-400 text-lg" />,
-    color: "from-amber-500 to-orange-500"
+    color: "from-amber-500 to-orange-500",
   },
 ];
 
@@ -81,14 +85,16 @@ const premiumFeatures = [
   {
     icon: <FaShieldAlt className="text-white text-xl" />,
     title: "Verified Industrial Buyers",
-    description: "500+ authenticated industrial buyers with complete GST and quality verification",
+    description:
+      "500+ authenticated industrial buyers with complete GST and quality verification",
     bgColor: "bg-gradient-to-br from-emerald-500 to-teal-600",
     borderColor: "border-emerald-100",
   },
   {
     icon: <FaTrophy className="text-white text-xl" />,
     title: "Best Price Guarantee",
-    description: "20-25% higher than market rates with our premium buyer network",
+    description:
+      "20-25% higher than market rates with our premium buyer network",
     bgColor: "bg-gradient-to-br from-blue-500 to-indigo-600",
     borderColor: "border-blue-100",
   },
@@ -102,7 +108,8 @@ const premiumFeatures = [
   {
     icon: <FaHandshake className="text-white text-xl" />,
     title: "Secure Transactions",
-    description: "Complete documentation & escrow protection for all transactions",
+    description:
+      "Complete documentation & escrow protection for all transactions",
     bgColor: "bg-gradient-to-br from-amber-500 to-orange-600",
     borderColor: "border-amber-100",
   },
@@ -110,14 +117,46 @@ const premiumFeatures = [
 
 // Industry Materials with Icons
 const materialsWeBuy = [
-  { name: "Steel & Iron Scrap", icon: <FaCog className="text-slate-600" />, category: "Ferrous" },
-  { name: "Aluminum Alloys", icon: <FaIndustry className="text-blue-500" />, category: "Non-Ferrous" },
-  { name: "Copper & Brass", icon: <FaChartLine className="text-amber-600" />, category: "Non-Ferrous" },
-  { name: "Stainless Steel", icon: <FaWarehouse className="text-gray-400" />, category: "Ferrous" },
-  { name: "Industrial Machinery", icon: <FaCog className="text-green-500" />, category: "Heavy" },
-  { name: "Electronic Waste", icon: <FaRecycle className="text-purple-500" />, category: "E-Waste" },
-  { name: "Automotive Scrap", icon: <FaTruck className="text-red-500" />, category: "Automotive" },
-  { name: "Construction Scrap", icon: <FaIndustry className="text-yellow-600" />, category: "Construction" },
+  {
+    name: "Steel & Iron Scrap",
+    icon: <FaCog className="text-slate-600" />,
+    category: "Ferrous",
+  },
+  {
+    name: "Aluminum Alloys",
+    icon: <FaIndustry className="text-blue-500" />,
+    category: "Non-Ferrous",
+  },
+  {
+    name: "Copper & Brass",
+    icon: <FaChartLine className="text-amber-600" />,
+    category: "Non-Ferrous",
+  },
+  {
+    name: "Stainless Steel",
+    icon: <FaWarehouse className="text-gray-400" />,
+    category: "Ferrous",
+  },
+  {
+    name: "Industrial Machinery",
+    icon: <FaCog className="text-green-500" />,
+    category: "Heavy",
+  },
+  {
+    name: "Electronic Waste",
+    icon: <FaRecycle className="text-purple-500" />,
+    category: "E-Waste",
+  },
+  {
+    name: "Automotive Scrap",
+    icon: <FaTruck className="text-red-500" />,
+    category: "Automotive",
+  },
+  {
+    name: "Construction Scrap",
+    icon: <FaIndustry className="text-yellow-600" />,
+    category: "Construction",
+  },
 ];
 
 // Industrial Process Steps
@@ -127,28 +166,28 @@ const processSteps = [
     title: "Submit Industrial Details",
     desc: "Provide comprehensive material specifications and quantities",
     icon: "📋",
-    color: "from-blue-500 to-cyan-500"
+    color: "from-blue-500 to-cyan-500",
   },
   {
     step: "02",
     title: "Receive Competitive Quotes",
     desc: "Get 8-10 verified offers from premium industrial buyers",
     icon: "💰",
-    color: "from-green-500 to-emerald-500"
+    color: "from-green-500 to-emerald-500",
   },
   {
     step: "03",
     title: "Select Industrial Partner",
     desc: "Choose from curated list of certified industrial partners",
     icon: "🏭",
-    color: "from-purple-500 to-pink-500"
+    color: "from-purple-500 to-pink-500",
   },
   {
     step: "04",
     title: "Complete Secure Transaction",
     desc: "Finalize with complete documentation and secure payment",
     icon: "🛡️",
-    color: "from-amber-500 to-orange-500"
+    color: "from-amber-500 to-orange-500",
   },
 ];
 
@@ -193,21 +232,20 @@ export default async function EnquirePage({
                 </h1>
 
                 <p className="text-xl text-blue-100 leading-relaxed max-w-2xl">
-                  Connect with India&apos;s largest network of verified industrial scrap buyers. 
-                  Get multiple competitive quotes with guaranteed premium pricing and professional service.
+                  Connect with India&apos;s largest network of verified
+                  industrial scrap buyers. Get multiple competitive quotes with
+                  guaranteed premium pricing and professional service.
                 </p>
               </div>
 
               {/* Enhanced Industry Stats */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {industryStats.map((stat, index) => (
-                  <div 
-                    key={index} 
+                  <div
+                    key={index}
                     className="text-center bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 hover:bg-white/10 transition-all duration-300 group"
                   >
-                    <div className="flex justify-center mb-2">
-                      {stat.icon}
-                    </div>
+                    <div className="flex justify-center mb-2">{stat.icon}</div>
                     <div className="text-xl lg:text-2xl font-bold text-white mb-1">
                       {stat.value}
                     </div>
@@ -223,7 +261,9 @@ export default async function EnquirePage({
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 group hover:bg-white/15 transition-all duration-300">
                   <div className="flex items-center gap-2 text-green-400 mb-2">
                     <FaCheckCircle />
-                    <span className="font-semibold text-sm">Free Industrial Valuation</span>
+                    <span className="font-semibold text-sm">
+                      Free Industrial Valuation
+                    </span>
                   </div>
                   <p className="text-blue-100 text-xs">
                     Professional assessment with detailed reporting
@@ -232,7 +272,9 @@ export default async function EnquirePage({
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 group hover:bg-white/15 transition-all duration-300">
                   <div className="flex items-center gap-2 text-cyan-400 mb-2">
                     <FaTrophy />
-                    <span className="font-semibold text-sm">Best Price Guarantee</span>
+                    <span className="font-semibold text-sm">
+                      Best Price Guarantee
+                    </span>
                   </div>
                   <p className="text-blue-100 text-xs">
                     20-25% higher than market rates
@@ -260,12 +302,15 @@ export default async function EnquirePage({
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Industrial Materials We 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600"> Process</span>
+              Industrial Materials We
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                {" "}
+                Process
+              </span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Comprehensive range of industrial scrap materials with professional handling, 
-              quality assessment, and premium pricing
+              Comprehensive range of industrial scrap materials with
+              professional handling, quality assessment, and premium pricing
             </p>
           </div>
 
@@ -295,10 +340,14 @@ export default async function EnquirePage({
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">SellXStock Pro?</span>
+              Why Choose{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                SellXStock Pro?
+              </span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Industry-leading platform with premium features designed for industrial scrap trading professionals
+              Industry-leading platform with premium features designed for
+              industrial scrap trading professionals
             </p>
           </div>
 
@@ -330,10 +379,14 @@ export default async function EnquirePage({
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Industrial <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Trading Process</span>
+              Industrial{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                Trading Process
+              </span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Streamlined 4-step professional process for industrial-grade scrap trading
+              Streamlined 4-step professional process for industrial-grade scrap
+              trading
             </p>
           </div>
 
@@ -343,25 +396,29 @@ export default async function EnquirePage({
                 {/* Connecting Line */}
                 {index < 3 && (
                   <div className="hidden lg:block absolute top-12 left-3/4 w-full h-1 bg-gray-200 -z-10">
-                    <div className={`h-full bg-gradient-to-r ${step.color} rounded-full`}></div>
+                    <div
+                      className={`h-full bg-gradient-to-r ${step.color} rounded-full`}
+                    ></div>
                   </div>
                 )}
-                
+
                 <div className="relative mb-6">
-                  <div className={`w-20 h-20 bg-gradient-to-br ${step.color} rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  <div
+                    className={`w-20 h-20 bg-gradient-to-br ${step.color} rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                  >
                     <span className="text-2xl">{step.icon}</span>
                   </div>
                   <div className="absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg border">
-                    <span className="text-xs font-bold text-gray-700">{step.step}</span>
+                    <span className="text-xs font-bold text-gray-700">
+                      {step.step}
+                    </span>
                   </div>
                 </div>
-                
+
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   {step.title}
                 </h3>
-                <p className="text-gray-600 text-sm">
-                  {step.desc}
-                </p>
+                <p className="text-gray-600 text-sm">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -370,86 +427,83 @@ export default async function EnquirePage({
 
       {/* Industrial CTA Section */}
       <section className="relative bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white py-20 overflow-hidden">
-  {/* Background Layer */}
-  <div className="absolute inset-0">
-    <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1605902711622-cfb43c44367f?auto=format&fit=crop&w=1400&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
-    <div className="absolute inset-0 bg-gradient-to-br from-emerald-700/40 via-teal-800/40 to-slate-900/80"></div>
-  </div>
+        {/* Background Layer */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1605902711622-cfb43c44367f?auto=format&fit=crop&w=1400&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-700/40 via-teal-800/40 to-slate-900/80"></div>
+        </div>
 
-  <div className="relative max-w-6xl mx-auto px-4">
-    <div className="text-center max-w-4xl mx-auto">
+        <div className="relative max-w-6xl mx-auto px-4">
+          <div className="text-center max-w-4xl mx-auto">
+            {/* Premium Badge */}
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-lg rounded-full px-5 py-2 mb-6 border border-emerald-300/20 shadow-lg">
+              <FaTrophy className="text-amber-300" />
+              <span className="text-sm font-semibold text-emerald-100 tracking-wide">
+                Premium Industrial Service
+              </span>
+            </div>
 
-      {/* Premium Badge */}
-      <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-lg rounded-full px-5 py-2 mb-6 border border-emerald-300/20 shadow-lg">
-        <FaTrophy className="text-amber-300" />
-        <span className="text-sm font-semibold text-emerald-100 tracking-wide">
-          Premium Industrial Service
-        </span>
-      </div>
+            {/* Heading */}
+            <h2 className="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">
+              Ready for
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 drop-shadow-[0_2px_10px_rgba(0,255,200,0.25)]">
+                Industrial Scrap Trading?
+              </span>
+            </h2>
 
-      {/* Heading */}
-      <h2 className="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">
-        Ready for  
-        <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 drop-shadow-[0_2px_10px_rgba(0,255,200,0.25)]">
-          Industrial Scrap Trading?
-        </span>
-      </h2>
+            {/* Sub-Heading */}
+            <p className="text-xl text-emerald-100/90 mb-10 leading-relaxed max-w-3xl mx-auto">
+              SellXStock connects you with verified industrial buyers across
+              India. Get the best prices, instant responses, and secure
+              enterprise-grade trading.
+            </p>
 
-      {/* Sub-Heading */}
-      <p className="text-xl text-emerald-100/90 mb-10 leading-relaxed max-w-3xl mx-auto">
-        SellXStock connects you with verified industrial buyers across India.  
-        Get the best prices, instant responses, and secure enterprise-grade trading.
-      </p>
+            {/* Trusted Badges */}
+            <div className="flex justify-center gap-4 mb-12 flex-nowrap">
+              {[
+                "GST Verified Businesses",
+                "Secure Escrow Payments",
+                "24/7 Industrial Support",
+                "Certified Quality Assurance",
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-full px-4 py-2 border border-emerald-200/20 whitespace-nowrap"
+                >
+                  <FaCheckCircle className="text-emerald-400 text-sm" />
+                  <span className="text-sm text-emerald-100 whitespace-nowrap">
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
 
-      {/* Trusted Badges */}
-      <div className="flex justify-center gap-4 mb-12 flex-nowrap">
-  {[
-    "GST Verified Businesses",
-    "Secure Escrow Payments",
-    "24/7 Industrial Support",
-    "Certified Quality Assurance",
-  ].map((item, index) => (
-    <div
-      key={index}
-      className="flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-full px-4 py-2 border border-emerald-200/20 whitespace-nowrap"
-    >
-      <FaCheckCircle className="text-emerald-400 text-sm" />
-      <span className="text-sm text-emerald-100 whitespace-nowrap">
-        {item}
-      </span>
-    </div>
-  ))}
-</div>
+            {/* Premium Form Container */}
+            <div
+              className="bg-white/10 rounded-3xl p-10 border border-emerald-300/20 shadow-2xl 
+               hover:shadow-emerald-400/20 
+               transition-all duration-500"
+            >
+              <div className="w-full flex justify-center items-start mx-auto">
+                <EnquireForm
+                  productId={productId}
+                  slug={slug}
+                  showWhatsapp={false}
+                  variant="inline"
+                />
+              </div>
+            </div>
 
-      {/* Premium Form Container */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-10 
-      border border-emerald-300/20 
-      shadow-2xl shadow-emerald-500/10 
-      hover:shadow-emerald-400/20 
-      transition-all duration-500">
-
-  <div className="w-full flex justify-center items-start mx-auto">
-    <EnquireForm
-      productId={productId}
-      slug={slug}
-      showWhatsapp={false}
-      variant="inline"
-    />
-  </div>
-
-</div>
-
-
-      {/* Bottom Note */}
-      <div className="mt-8 text-center">
-        <p className="text-emerald-200/80 text-sm tracking-wide">
-          Trusted by Industrial Plants, Manufacturing Units & Recycling Corporations Across India
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
+            {/* Bottom Note */}
+            <div className="mt-8 text-center">
+              <p className="text-emerald-200/80 text-sm tracking-wide">
+                Trusted by Industrial Plants, Manufacturing Units & Recycling
+                Corporations Across India
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

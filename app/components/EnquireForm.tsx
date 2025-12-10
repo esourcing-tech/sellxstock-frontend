@@ -26,7 +26,8 @@ interface EnquireFormProps {
   productId: string;
   slug: string;
   showWhatsapp?: boolean;
-  variant?: "floating" | "inline";
+  variant?: "floating" | "inline" | "cta";  // <-- Add CTA here
+   submitButtonText?: string;
 }
 
 export default function EnquireForm({

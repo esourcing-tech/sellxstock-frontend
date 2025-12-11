@@ -140,49 +140,94 @@ const Navbar = () => {
   };
 
   const handleInputChangeLocation = (value: string) => {
-    setLocation(value);
+  setLocation(value);
 
-    if (value.trim() === "") {
-      setLocationSuggestions([]);
-      setCoords({ lat: 0, lng: 0 });
-      setGlobalLocation("");
-    } else {
-      const filtered = locationDataIndiaCity.filter((loc) =>
-        loc.name.toLowerCase().includes(value.toLowerCase())
-      );
-      setLocationSuggestions(filtered.slice(0, 3));
+  if (!value.trim()) {
+    setLocationSuggestions([]);
+    setCoords({ lat: 0, lng: 0 });
+    setGlobalLocation("");
+    return;
+  }
 
-      const match = filtered.find(
-        (loc) => loc.name.toLowerCase() === value.toLowerCase()
-      );
-      if (match) {
-        setCoords({ lat: match.lat, lng: match.lng });
-        setGlobalLocation(match.name);
-      }
-    }
-  };
+  const filtered = locationDataIndiaCity.filter((loc) =>
+    loc.name.toLowerCase().includes(value.toLowerCase())
+  );
+
+  setLocationSuggestions(filtered.slice(0, 5));
+
+  // If typed exactly matches a city
+  const exact = filtered.find(
+    (loc) => loc.name.toLowerCase() === value.toLowerCase()
+  );
+
+  if (exact) {
+    setCoords({ lat: exact.lat, lng: exact.lng });
+    setGlobalLocation(exact.name);
+    setLocationSuggestions([]);
+  }
+};
+
+
 
   const handlePlacesChanged = () => {
-    const places = searchBoxRef.current?.getPlaces();
-    if (places && places.length > 0) {
-      const place = places[0];
-      const lat = place.geometry?.location?.lat() || 0;
-      const lng = place.geometry?.location?.lng() || 0;
-      setLocation(place.formatted_address || "");
-      let city = "";
-      const cityComponent = place.address_components?.find((c) =>
-        c.types.includes("locality")
-      );
-      if (cityComponent) {
-        city = cityComponent.long_name;
-      } else {
-        city = place.formatted_address || "";
-      }
-      setLocation(city);
-      setCoords({ lat, lng });
-      setGlobalLocation(city);
+  const places = searchBoxRef.current?.getPlaces();
+  const typedValue = location.trim();
+
+  console.log("🔍 Google Places Returned:", places);
+
+  // 1️⃣ CASE: USER PRESSED ENTER BUT GOOGLE DIDN'T RETURN ANY RESULT
+  if (!places || places.length === 0) {
+    console.log("⚠ No Google match, checking local database...");
+
+    // LOCAL CITY MATCH
+    const match = locationDataIndiaCity.find(
+      (loc) => loc.name.toLowerCase() === typedValue.toLowerCase()
+    );
+
+    if (match) {
+      console.log("📍 Local city match:", match.name);
+      setLocation(match.name);
+      setCoords({ lat: match.lat, lng: match.lng });
+      setGlobalLocation(match.name);
+      return;
     }
-  };
+
+    // FALLBACK — NEVER SHOW undefined
+    console.log("⚠ No match found, using typed value as city");
+    setLocation(typedValue);
+    setGlobalLocation(typedValue);
+    return;
+  }
+
+  // 2️⃣ CASE: GOOGLE RETURNED PLACE DATA
+  const place = places[0];
+  const lat = place.geometry?.location?.lat() || 0;
+  const lng = place.geometry?.location?.lng() || 0;
+
+  // Extract actual city name
+  let city = "";
+
+  const component =
+    place.address_components?.find((c) => c.types.includes("locality")) ||
+    place.address_components?.find((c) =>
+      c.types.includes("administrative_area_level_2")
+    ) ||
+    place.address_components?.find((c) =>
+      c.types.includes("administrative_area_level_1")
+    );
+
+  if (component) city = component.long_name;
+  else city = place.formatted_address || typedValue;
+
+  console.log("📍 Google resolved city:", city);
+
+  // FINAL SETTERS
+  setLocation(city);
+  setCoords({ lat, lng });
+  setGlobalLocation(city);
+  setLocationSuggestions([]);
+};
+
 
   const handleLogoClick = () => {
     setSearchQuery("");
@@ -195,6 +240,29 @@ const Navbar = () => {
       mobileCategoryOpen === categoryName ? null : categoryName
     );
   };
+
+  const handleManualLocationSubmit = () => {
+  const typedValue = location.trim();
+
+  // 1️⃣ Local match check
+  const match = locationDataIndiaCity.find(
+    (loc) => loc.name.toLowerCase() === typedValue.toLowerCase()
+  );
+
+  if (match) {
+    setCoords({ lat: match.lat, lng: match.lng });
+    setGlobalLocation(match.name);
+    setLocation(match.name);
+    setLocationSuggestions([]);
+    return;
+  }
+
+  
+
+  setLocationSuggestions([]);
+};
+
+  
 
   return (
     <LoadScript
@@ -294,6 +362,12 @@ const Navbar = () => {
                       onBlur={() =>
                         setTimeout(() => setIsLocationFocused(false), 200)
                       }
+                      onKeyDown={(e) => {
+  if (e.key === "Enter") {
+    handleManualLocationSubmit();
+  }
+}}
+
                       className="w-full border border-gray-300 rounded-xl pl-9 lg:pl-10 pr-3 lg:pr-4 py-2 lg:py-3 text-sm lg:text-base text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-400"
                     />
 
@@ -622,107 +696,162 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu */}
-          <AnimatePresence>
-            {mobileMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="lg:hidden bg-white border-t border-gray-200 overflow-hidden"
-              >
-                <div className="px-3 sm:px-4 py-4 space-y-4 max-h-[70vh] overflow-y-auto">
-                  <Link
-                    href="/"
-                    className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-b border-gray-100 text-base"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Home className="w-5 h-5" />
-                    Home
-                  </Link>
+<AnimatePresence>
+  {mobileMenuOpen && (
+    <motion.div
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: "auto" }}
+      exit={{ opacity: 0, height: 0 }}
+      transition={{ duration: 0.3 }}
+      className="lg:hidden bg-gradient-to-b from-white to-blue-50 border-t border-gray-200 overflow-hidden shadow-inner"
+    >
+      <div className="px-3 sm:px-4 py-4 space-y-3 max-h-[80vh] overflow-y-auto">
+        {/* Home Link */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 text-gray-800 hover:text-blue-700 hover:bg-blue-50 py-3 px-4 transition-all duration-200 rounded-xl text-base font-medium"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <Home className="w-5 h-5 text-blue-600" />
+          Home
+        </Link>
 
-                  <div className="space-y-2">
-                    <div className="font-semibold text-gray-800 mb-3 text-lg">
-                      Products
+        {/* Products Section - COMPACT DESIGN */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between px-2 py-1 mb-1">
+            <h3 className="font-bold text-gray-900 text-lg flex items-center gap-2">
+              <span>Products</span>
+              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                All Categories
+              </span>
+            </h3>
+          </div>
+
+          {/* Compact Categories List with Expand/Collapse */}
+          <div className="space-y-1">
+            {categories.map((category, index) => (
+              <div key={category.name} className="border border-gray-200 rounded-lg">
+                <button
+                  className="flex items-center justify-between w-full text-left px-4 py-3 bg-white hover:bg-gray-50 transition-colors rounded-lg"
+                  onClick={() => toggleMobileCategory(category.name)}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-gradient-to-br from-blue-100 to-blue-200 rounded flex items-center justify-center">
+                      <span className="text-xs font-bold text-blue-700">
+                        {index + 1}
+                      </span>
                     </div>
-                    {categories.map((category, index) => (
-                      <div
-                        key={category.name}
-                        className="border-l-2 border-blue-200 pl-3"
-                      >
-                        <button
-                          className="flex items-center justify-between w-full text-left text-gray-700 hover:text-blue-600 py-3 transition-colors text-base"
-                          onClick={() => toggleMobileCategory(category.name)}
-                        >
-                          <span className="font-medium capitalize">
-                            {category.name}
-                          </span>
-                          <motion.div
-                            animate={{
-                              rotate:
-                                mobileCategoryOpen === category.name ? 90 : 0,
-                            }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <ChevronRight className="w-4 h-4" />
-                          </motion.div>
-                        </button>
-
-                        <AnimatePresence>
-                          {mobileCategoryOpen === category.name && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.2 }}
-                              className="ml-3 space-y-1 overflow-hidden"
-                            >
-                              {category.subcategories.map(
-                                (subcategory, subIndex) => (
-                                  <motion.div
-                                    key={subcategory.name}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: subIndex * 0.05 }}
-                                  >
-                                    <Link
-                                      href={subcategory.href}
-                                      className="block text-sm text-gray-600 hover:text-blue-600 py-2 px-3 rounded-lg hover:bg-blue-50 transition-all duration-200"
-                                      onClick={() => setMobileMenuOpen(false)}
-                                    >
-                                      {subcategory.name}
-                                    </Link>
-                                  </motion.div>
-                                )
-                              )}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    ))}
+                    <span className="font-medium text-gray-800 capitalize">
+                      {category.name}
+                    </span>
                   </div>
-
-                  <Link
-                    href="/about"
-                    className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-t border-gray-100 text-base"
-                    onClick={() => setMobileMenuOpen(false)}
+                  <motion.div
+                    animate={{
+                      rotate: mobileCategoryOpen === category.name ? 90 : 0,
+                    }}
+                    transition={{ duration: 0.2 }}
                   >
-                    <Info className="w-5 h-5" />
-                    About
-                  </Link>
+                    <ChevronRight className="w-4 h-4 text-gray-500" />
+                  </motion.div>
+                </button>
 
-                  <Link
-                    href="/contact"
-                    className="flex items-center gap-3 text-gray-700 hover:text-blue-600 py-3 transition-colors border-t border-gray-100 text-base"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Phone className="w-5 h-5" />
-                    Contact
-                  </Link>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                {/* Collapsible Subcategories - LIMITED to 4 items */}
+                <AnimatePresence>
+                  {mobileCategoryOpen === category.name && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden border-t border-gray-100"
+                    >
+                      <div className="p-3 bg-gray-50">
+                        <div className="grid grid-cols-2 gap-1 mb-2">
+                          {category.subcategories.slice(0, 4).map((subcategory) => (
+                            <Link
+                              key={subcategory.name}
+                              href={subcategory.href}
+                              className="text-xs text-gray-600 hover:text-blue-700 hover:bg-blue-100 py-2 px-3 rounded-md transition-colors truncate"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {subcategory.name}
+                            </Link>
+                          ))}
+                        </div>
+                        
+                        {category.subcategories.length > 4 && (
+                          <Link
+                            href={`/products/category/${slugify(category.name)}`}
+                            className="text-xs text-blue-600 font-medium flex items-center justify-center gap-1 hover:text-blue-800"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            View all {category.subcategories.length} items
+                            <ChevronRight className="w-3 h-3" />
+                          </Link>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick Links - Now visible without scrolling */}
+        <div className="pt-2 space-y-2">
+          <h4 className="text-sm font-semibold text-gray-700 px-2">Quick Links</h4>
+          <div className="grid grid-cols-3 gap-2">
+            <Link
+              href="/about"
+              className="bg-white border border-gray-200 rounded-lg p-3 text-center hover:border-blue-300 hover:shadow-sm transition-all"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Info className="w-5 h-5 text-blue-600 mx-auto mb-1" />
+              <span className="text-xs font-medium text-gray-800">About</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="bg-white border border-gray-200 rounded-lg p-3 text-center hover:border-blue-300 hover:shadow-sm transition-all"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Phone className="w-5 h-5 text-blue-600 mx-auto mb-1" />
+              <span className="text-xs font-medium text-gray-800">Contact</span>
+            </Link>
+            <Link
+              href="/inquiry"
+              className="bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-3 text-center hover:border-blue-400 hover:shadow-sm transition-all"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <div className="w-5 h-5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-1">
+                <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z" clipRule="evenodd" />
+                </svg>
+              </div>
+              <span className="text-xs font-bold text-blue-700">Inquiry</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* CTA Button */}
+        <div className="pt-2">
+          <Link
+            href="/inquiry"
+            className="block w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-center font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <div className="flex items-center justify-center gap-2">
+              <span>Submit Inquiry</span>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
         </div>
       </motion.nav>
     </LoadScript>

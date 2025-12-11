@@ -759,51 +759,54 @@ const Navbar = () => {
         </div>
 
         {/* Categories - Simple List */}
-        <div className="space-y-1">
-          {categories.map((category) => (
-            <div key={category.name} className="border border-gray-100 rounded-lg">
-              <button
-                className="flex items-center justify-between w-full text-left px-3 py-2.5 hover:bg-gray-50 transition-colors"
-                onClick={() => toggleMobileCategory(category.name)}
-              >
-                <span className="text-gray-700 font-medium text-sm">
-                  {category.name}
-                </span>
-                <ChevronRight className={`w-4 h-4 text-gray-400 transition-transform ${
-                  mobileCategoryOpen === category.name ? 'rotate-90' : ''
-                }`} />
-              </button>
+       <div className="space-y-1 max-h-60 overflow-y-auto scroll-smooth custom-scrollbar">
+  {categories.map((category) => (
+    <div key={category.name} className="border border-gray-100 rounded-lg">
+      <button
+        className="flex items-center justify-between w-full text-left px-3 py-2.5 hover:bg-gray-50 transition-colors"
+        onClick={() => toggleMobileCategory(category.name)}
+      >
+        <span className="text-gray-700 font-medium text-sm">
+          {category.name}
+        </span>
+        <ChevronRight
+          className={`w-4 h-4 text-gray-400 transition-transform ${
+            mobileCategoryOpen === category.name ? "rotate-90" : ""
+          }`}
+        />
+      </button>
 
-              {/* Subcategories - Simple List */}
-              {mobileCategoryOpen === category.name && (
-                <div className="pl-4 pr-3 pb-2 pt-1 bg-gray-50">
-                  <div className="space-y-1">
-                    {category.subcategories.slice(0, 6).map((subcategory) => (
-                      <Link
-                        key={subcategory.name}
-                        href={subcategory.href}
-                        className="block text-sm text-gray-600 hover:text-blue-600 hover:bg-white py-1.5 px-3 rounded transition-colors"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        {subcategory.name}
-                      </Link>
-                    ))}
-                    
-                    {category.subcategories.length > 6 && (
-                      <Link
-                        href={`/products/category/${slugify(category.name)}`}
-                        className="block text-sm text-blue-600 font-medium py-1.5 px-3 rounded hover:bg-white transition-colors"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        View all {category.subcategories.length} items →
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
+      {/* Subcategories - Smooth Scroll List */}
+      {mobileCategoryOpen === category.name && (
+        <div className="pl-4 pr-3 pb-2 pt-1 bg-gray-50">
+          <div className="space-y-1 max-h-48 overflow-y-auto scroll-smooth custom-scrollbar">
+            {category.subcategories.map((subcategory) => (
+              <Link
+                key={subcategory.name}
+                href={subcategory.href}
+                className="block text-sm text-gray-600 hover:text-blue-600 hover:bg-white py-1.5 px-3 rounded transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {subcategory.name}
+              </Link>
+            ))}
+
+            {category.subcategories.length > 6 && (
+              <Link
+                href={`/products/category/${slugify(category.name)}`}
+                className="block text-sm text-blue-600 font-medium py-1.5 px-3 rounded hover:bg-white transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                View all {category.subcategories.length} items →
+              </Link>
+            )}
+          </div>
         </div>
+      )}
+    </div>
+  ))}
+</div>
+
       </div>
     </motion.div>
   )}

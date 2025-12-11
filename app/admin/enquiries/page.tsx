@@ -117,7 +117,7 @@ export default function AdminEnquiriesPage() {
             <p className="text-gray-600">All Buyer & Seller enquiries</p>
           </div>
 
-          <div className="mt-4 md:mt-0 bg-white px-4 py-2 rounded-lg shadow-sm border text-sm">
+          <div className="mt-4 md:mt-0 bg-white px-4 py-2 rounded-lg shadow-sm border text-sm text-gray-700">
             Total: <span className="font-semibold">{total}</span>
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function AdminEnquiriesPage() {
               placeholder="Search name, email, phone, message..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 border rounded-lg bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              className="w-full pl-10 pr-4 py-3 border rounded-lg bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-gray-800"
             />
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function AdminEnquiriesPage() {
                     <button
                       onClick={() => handleDelete(enq._id)}
                       disabled={deletingId === enq._id}
-                      className="bg-red-600 text-white text-sm py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-red-700 disabled:bg-red-400"
+                      className="bg-red-600 text-white text-sm py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-red-700 disabled:bg-red-400 cursor-pointer"
                     >
                       {deletingId === enq._id ? "Deleting..." : <><FiTrash2 /> Delete</>}
                     </button>
@@ -254,7 +254,7 @@ export default function AdminEnquiriesPage() {
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-4 py-2 border rounded-lg bg-white hover:bg-gray-100 disabled:opacity-50"
+                  className="px-4 py-2 border rounded-lg bg-white hover:bg-gray-100 disabled:opacity-50 text-gray-800 cursor-pointer"
                 >
                   Previous
                 </button>
@@ -266,7 +266,7 @@ export default function AdminEnquiriesPage() {
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-4 py-2 border rounded-lg bg-white hover:bg-gray-100 disabled:opacity-50"
+                  className="px-4 py-2 border rounded-lg bg-white hover:bg-gray-100 disabled:opacity-50 text-gray-800 cursor-pointer"
                 >
                   Next
                 </button>
